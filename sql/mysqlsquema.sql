@@ -1,10 +1,11 @@
--- Online Retail - Relational Schema 
+-- Online Retail - Relational Schema
+
 
 CREATE DATABASE IF NOT EXISTS online_retail;
 
 USE online_retail;
 
--- drop tables
+-- drop tables 
 DROP TABLE IF EXISTS invoice_lines;
 DROP TABLE IF EXISTS invoices;
 DROP TABLE IF EXISTS products;
@@ -17,13 +18,9 @@ CREATE TABLE countries (
     name VARCHAR(50) NOT NULL UNIQUE
 );
 
--- customers ( customer_id, country_id -> countries )
+-- customers ( customer_id )
 CREATE TABLE customers (
-    customer_id INT PRIMARY KEY,
-    country_id INT NOT NULL,
-
-    FOREIGN KEY (country_id)
-        REFERENCES countries(country_id)
+    customer_id INT PRIMARY KEY
 );
 
 -- products ( stock_code, description, stock )
@@ -35,14 +32,18 @@ CREATE TABLE products (
     CHECK (stock >= 0)
 );
 
--- invoices ( invoice_no, customer_id -> customers, invoice_date )
+-- invoices ( invoice_no, customer_id -> customers, country_id -> countries, invoice_date )
 CREATE TABLE invoices (
     invoice_no VARCHAR(10) PRIMARY KEY,
     customer_id INT NOT NULL,
+    country_id INT NOT NULL,
     invoice_date DATETIME NOT NULL,
 
     FOREIGN KEY (customer_id)
-        REFERENCES customers(customer_id)
+        REFERENCES customers(customer_id),
+
+    FOREIGN KEY (country_id)
+        REFERENCES countries(country_id)
 );
 
 -- invoice_lines ( line_id, invoice_no -> invoices, stock_code -> products, quantity, unit_price )
