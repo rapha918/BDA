@@ -6,12 +6,6 @@ __pycache__/
 
 .env
 
-data/raw/*
-data/processed/*
-
-!data/raw/README.md
-!data/processed/README.md
-
 .vscode/
 
 .DS_Store
