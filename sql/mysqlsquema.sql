@@ -59,8 +59,5 @@ CREATE TABLE invoice_lines (
         ON DELETE CASCADE,
 
     FOREIGN KEY (stock_code)
-        REFERENCES products(stock_code),
-
-    CHECK (quantity > 0),
-    CHECK (unit_price > 0)
+        REFERENCES products(stock_code)
 );
