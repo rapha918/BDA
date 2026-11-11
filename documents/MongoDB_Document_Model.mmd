@@ -1,0 +1,15 @@
+lowchart TB
+    C["CUSTOMERS<br/>_id: customer_id"]
+
+    P["PRODUCTS<br/>_id: stock_code<br/>description<br/>stock"]
+
+    I["INVOICES<br/>_id: invoice_no<br/>customer_id<br/>country<br/>invoice_date"]
+
+    O["ORDERS<br/>_id: invoice_no<br/>items: Array"]
+
+    E["EMBEDDED ITEMS<br/>stock_code<br/>quantity<br/>unit_price"]
+
+    C -.->|"customer_id reference"| I
+    I -.->|"same invoice_no (1:1)"| O
+    O -->|"embedded items"| E
+    E -.->|"stock_code reference"| P
