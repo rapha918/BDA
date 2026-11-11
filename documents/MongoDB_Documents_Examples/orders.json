@@ -1,0 +1,15 @@
+{
+  "_id": "536365",
+  "items": [
+    {
+      "stock_code": "84406B",
+      "quantity": 8,
+      "unit_price": 2.75
+    },
+    {
+      "stock_code": "21730",
+      "quantity": 6,
+      "unit_price": 4.25
+    }
+  ]
+}
