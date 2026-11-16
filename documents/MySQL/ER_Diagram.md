@@ -7,6 +7,9 @@ erDiagram
     ORDERS ||--|{ ORDER_LINES : contains
     PRODUCTS ||--o{ ORDER_LINES : referenced_by
     ORDERS ||--|| INVOICES : generates
+    LOCATIONS ||--o{ USERS : identifies
+    COUNTRIES ||--o{ LOCATIONS : contains
+    
 
     USERS {
         string user_id PK
@@ -43,3 +46,11 @@ erDiagram
         datetime invoice_date
         decimal total_amount
     }
+
+    LOCATIONS {
+        int location_id PK
+        string city
+        decimal latitude
+        decimal longitude
+    }
+```
