@@ -15,8 +15,8 @@ countries_validator = {
         "additionalProperties": False,
         "properties": {
             "_id": {"bsonType": "int", "description": "country_id (PK)"},
-            "name": {"bsonType": "string", "minLength": 1, "maxLength": 50,
-                     "description": "country name (UNIQUE)"}
+            "name": {"bsonType": "string", "minLength": 1, "maxLength": 60,
+                     "description": "VARCHAR(60) NOT NULL UNIQUE"}
         }
     }
 }
@@ -24,25 +24,25 @@ countries_validator = {
 locations_validator = {
     "$jsonSchema": {
         "bsonType": "object",
-        "required": ["_id", "city", "latitude", "longitude", "country_id"],
+        "required": ["_id", "country_id", "city", "latitude", "longitude"],
         "additionalProperties": False,
         "properties": {
             "_id": {"bsonType": "int", "description": "location_id (PK)"},
+            "country_id": {"bsonType": "int", "description": "FK -> countries._id"},
             "city": {"bsonType": "string", "minLength": 1, "maxLength": 100},
-            "latitude": {"bsonType": "double", "minimum": -90, "maximum": 90},
-            "longitude": {"bsonType": "double", "minimum": -180, "maximum": 180},
-            "country_id": {"bsonType": "int", "description": "FK -> countries._id"}
+            "latitude": {"bsonType": ["double", "null"], "minimum": -90, "maximum": 90},
+            "longitude": {"bsonType": ["double", "null"], "minimum": -180, "maximum": 180}
         }
     }
 }
 
-customers_validator = {
+users_validator = {
     "$jsonSchema": {
         "bsonType": "object",
         "required": ["_id", "name", "location_id"],
         "additionalProperties": False,
         "properties": {
-            "_id": {"bsonType": "int", "description": "customer_id (PK) = CustomerID"},
+            "_id": {"bsonType": "int", "description": "user_id (PK) = CustomerID"},
             "name": {"bsonType": "string", "minLength": 1, "maxLength": 100},
             "location_id": {"bsonType": "int", "description": "FK -> locations._id"}
         }
@@ -55,7 +55,7 @@ products_validator = {
         "required": ["_id", "description", "stock"],
         "additionalProperties": False,
         "properties": {
-            "_id": {"bsonType": "string", "minLength": 1, "maxLength": 12,
+            "_id": {"bsonType": "string", "minLength": 1, "maxLength": 20,
                     "description": "stock_code (PK)"},
             "description": {"bsonType": "string", "minLength": 1, "maxLength": 255},
             "stock": {"bsonType": "int", "minimum": 0, "description": "CHECK (stock >= 0)"}
@@ -66,18 +66,33 @@ products_validator = {
 orders_validator = {
     "$jsonSchema": {
         "bsonType": "object",
-        "required": ["_id", "customer_id", "country_id", "order_date", "canceled",
+        "required": ["_id", "user_id", "country_id", "order_date", "canceled",
                      "total_amount", "total_items"],
         "additionalProperties": False,
         "properties": {
-            "_id": {"bsonType": "string", "minLength": 1, "maxLength": 10,
-                    "description": "order_id (PK) = InvoiceNo"},
-            "customer_id": {"bsonType": "int", "description": "FK -> customers._id"},
+            "_id": {"bsonType": "int", "description": "order_id (PK)"},
+            "user_id": {"bsonType": "int", "description": "FK -> users._id"},
             "country_id": {"bsonType": "int", "description": "FK -> countries._id"},
             "order_date": {"bsonType": "date"},
             "canceled": {"bsonType": "bool"},
             "total_amount": {"bsonType": "decimal"},
             "total_items": {"bsonType": "int"}
+        }
+    }
+}
+
+invoices_validator = {
+    "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["_id", "order_id", "invoice_date", "total_amount"],
+        "additionalProperties": False,
+        "properties": {
+            # string, because the invoices of canceled orders start with "C" (ex: "C536379")
+            "_id": {"bsonType": "string", "minLength": 1, "maxLength": 20,
+                    "description": "invoice_no (PK) = InvoiceNo"},
+            "order_id": {"bsonType": "int", "description": "FK -> orders._id (UNIQUE, 1:1)"},
+            "invoice_date": {"bsonType": "date"},
+            "total_amount": {"bsonType": "decimal"}
         }
     }
 }
@@ -89,9 +104,8 @@ order_lines_validator = {
         "additionalProperties": False,
         "properties": {
             "_id": {"bsonType": "int", "description": "line_id (PK)"},
-            "order_id": {"bsonType": "string", "minLength": 1, "maxLength": 10,
-                         "description": "FK -> orders._id"},
-            "stock_code": {"bsonType": "string", "minLength": 1, "maxLength": 12,
+            "order_id": {"bsonType": "int", "description": "FK -> orders._id"},
+            "stock_code": {"bsonType": "string", "minLength": 1, "maxLength": 20,
                            "description": "FK -> products._id"},
             # CHECK (quantity <> 0): negative quantity = return
             "quantity": {"bsonType": "int", "not": {"enum": [0]}},
@@ -101,29 +115,14 @@ order_lines_validator = {
     }
 }
 
-invoices_validator = {
-    "$jsonSchema": {
-        "bsonType": "object",
-        "required": ["_id", "order_id", "invoice_date", "total_amount"],
-        "additionalProperties": False,
-        "properties": {
-            "_id": {"bsonType": "string", "minLength": 1, "description": "invoice_no (PK)"},
-            "order_id": {"bsonType": "string", "minLength": 1, "maxLength": 10,
-                         "description": "FK -> orders._id (UNIQUE, 1:1)"},
-            "invoice_date": {"bsonType": "date"},
-            "total_amount": {"bsonType": "decimal"}
-        }
-    }
-}
-
 validators = {
     "countries": countries_validator,
     "locations": locations_validator,
-    "customers": customers_validator,
+    "users": users_validator,
     "products": products_validator,
     "orders": orders_validator,
-    "order_lines": order_lines_validator,
     "invoices": invoices_validator,
+    "order_lines": order_lines_validator,
 }
 
 
@@ -132,7 +131,6 @@ validators = {
 # ----------------------------------------------------------------------
 
 for name, validator in validators.items():
-
     db[name].drop()
 
     db.create_collection(
@@ -149,7 +147,13 @@ for name, validator in validators.items():
 # ----------------------------------------------------------------------
 
 db["countries"].create_index("name", unique=True, name="uq_countries_name")
-db["invoices"].create_index("order_id", unique=True, name="uq_invoices_order_id")
+
+# uq_locations_country_city UNIQUE (country_id, city)
+db["locations"].create_index([("country_id", 1), ("city", 1)], unique=True,
+                             name="uq_locations_country_city")
+
+# uq_invoices_order UNIQUE (order_id)  -> 1:1 between orders and invoices
+db["invoices"].create_index("order_id", unique=True, name="uq_invoices_order")
 
 
 # ----------------------------------------------------------------------
