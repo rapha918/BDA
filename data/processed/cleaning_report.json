@@ -1,0 +1,17 @@
+{
+  "raw_rows": 541909,
+  "dropped_placeholder_customer": 135101,
+  "dropped_bad_debt_adjustments": 0,
+  "dropped_non_positive_price": 44,
+  "dropped_zero_quantity": 0,
+  "dropped_exact_duplicates": 5225,
+  "clean_rows": 401539,
+  "clean_invoices": 22183,
+  "rows_countries": 31,
+  "rows_locations": 283,
+  "rows_users": 2471,
+  "rows_products": 3419,
+  "rows_orders": 5666,
+  "rows_invoices": 5666,
+  "rows_order_lines": 100000
+}

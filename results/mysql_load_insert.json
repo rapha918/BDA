@@ -1,0 +1,35 @@
+{
+  "method": "insert",
+  "schema_seconds": 0.278,
+  "load_seconds_per_table": {
+    "countries": 0.007,
+    "locations": 0.012,
+    "users": 0.095,
+    "products": 0.122,
+    "orders": 0.22,
+    "invoices": 0.183,
+    "order_lines": 2.091
+  },
+  "load_seconds_total": 2.731,
+  "row_counts": {
+    "countries": 31,
+    "locations": 283,
+    "users": 2471,
+    "products": 3419,
+    "orders": 5666,
+    "invoices": 5666,
+    "order_lines": 100000
+  },
+  "fingerprint": {
+    "sum_line_amount": 2064669.16,
+    "sum_quantity": 1198123.0,
+    "sum_order_total_amount": 2064669.16,
+    "canceled_orders": 909.0,
+    "distinct_products_sold": 3419,
+    "locations_with_users": 101,
+    "distinct_active_users": 2471,
+    "min_order_date": "2010-12-01 08:26:00",
+    "max_order_date": "2011-12-09 12:20:00"
+  },
+  "all_checks_passed": true
+}
