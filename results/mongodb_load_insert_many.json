@@ -1,0 +1,36 @@
+{
+  "method": "insert_many",
+  "batch_size": 5000,
+  "load_seconds_per_table": {
+    "countries": 0.005,
+    "locations": 0.005,
+    "users": 0.041,
+    "products": 0.052,
+    "orders": 0.115,
+    "invoices": 0.106,
+    "order_lines": 1.07
+  },
+  "load_seconds_total": 1.395,
+  "row_counts": {
+    "countries": 31,
+    "locations": 283,
+    "users": 2471,
+    "products": 3419,
+    "orders": 5666,
+    "invoices": 5666,
+    "order_lines": 100000
+  },
+  "fingerprint": {
+    "sum_line_amount": 2064669.16,
+    "sum_quantity": 1198123.0,
+    "sum_order_total_amount": 2064669.16,
+    "canceled_orders": 909.0,
+    "distinct_products_sold": 3419,
+    "locations_with_users": 101,
+    "distinct_active_users": 2471,
+    "min_order_date": "2010-12-01 08:26:00",
+    "max_order_date": "2011-12-09 12:20:00"
+  },
+  "all_checks_passed": true,
+  "fingerprint_equal_to_mysql": null
+}
