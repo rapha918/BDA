@@ -1,7 +1,3 @@
-"""
-  python src/load_mysql.py
-  python src/load_mysql.py --method load_data
-"""
 import argparse
 import json
 import os
