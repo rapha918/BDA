@@ -8,7 +8,7 @@ erDiagram
     PRODUCTS ||--o{ ORDER_LINES : referenced_by
     ORDERS ||--|| INVOICES : generates
     LOCATIONS ||--o{ USERS : identifies
-    COUNTRIES ||--{ LOCATIONS : contains
+    COUNTRIES ||--|{ LOCATIONS : contains
     
 
     USERS {
