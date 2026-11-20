@@ -2,7 +2,7 @@
 ```bash
 
 python src/data-cleaning-preparation/prepare_data.py
-python src/load_mysql.py                # create schema, load, verify
+python src/load_mysql.py 
 ```
 `load_data` needs `SET GLOBAL local_infile = 1;` on the server. Run from the project root.
 Each run writes `results/mysql_load_<method>.json` (timings, counts, fingerprint).
