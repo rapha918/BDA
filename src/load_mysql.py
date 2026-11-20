@@ -1,3 +1,8 @@
+"""
+Usage:
+  python src/load_mysql.py
+  python src/load_mysql.py --method load_data
+"""
 import argparse
 import json
 import os
@@ -8,11 +13,12 @@ from pathlib import Path
 import mysql.connector
 import pandas as pd
 
+
 TABLES = [
     ("countries",   ["country_id", "name"]),
     ("locations",   ["location_id", "country_id", "city", "latitude", "longitude"]),
     ("users",       ["user_id", "name", "location_id"]),
-    ("products",    ["stock_code", "description", "stock"]),
+    ("products",    ["stock_code", "description", "current_price", "stock"]),
     ("orders",      ["order_id", "user_id", "country_id", "order_date",
                      "canceled", "total_amount", "total_items"]),
     ("invoices",    ["invoice_no", "order_id", "invoice_date", "total_amount"]),
@@ -38,7 +44,6 @@ def connect(database=None, local_infile=False):
 
 
 def run_schema(path):
-    """Execute a .sql file (statements separated by ';', no procedures)."""
     text = Path(path).read_text(encoding="utf-8")
     lines = [l for l in text.splitlines() if not l.strip().startswith("--")]
     statements = [s.strip() for s in "\n".join(lines).split(";") if s.strip()]
@@ -69,7 +74,7 @@ def load_insert(conn, table, cols, csv_path):
 
 
 def load_infile(conn, table, cols, csv_path):
-    path = Path(csv_path).resolve().as_posix()     
+    path = Path(csv_path).resolve().as_posix()
     nullable = NULLABLE.get(table, [])
     col_list = ", ".join(f"@{c}" if c in nullable else c for c in cols)
     set_clause = (" SET " + ", ".join(f"{c} = NULLIF(@{c}, '')" for c in nullable)
@@ -87,6 +92,7 @@ def load_infile(conn, table, cols, csv_path):
     return n
 
 
+# checks
 CHECKS = {
     "orders.total_amount != SUM(lines)": """
         SELECT COUNT(*) FROM orders o JOIN (
@@ -120,6 +126,12 @@ CHECKS = {
     "locations with coordinates out of range": """
         SELECT COUNT(*) FROM locations
         WHERE ABS(latitude) > 90 OR ABS(longitude) > 180""",
+    "products.current_price != price of latest order line": """
+        SELECT COUNT(*) FROM products p
+        JOIN order_lines l ON l.stock_code = p.stock_code
+        WHERE l.line_id = (SELECT MAX(line_id) FROM order_lines
+                           WHERE stock_code = p.stock_code)
+          AND l.unit_price <> p.current_price""",
     "orphan order_lines (FK sanity)": """
         SELECT COUNT(*) FROM order_lines l
         LEFT JOIN orders o USING (order_id) WHERE o.order_id IS NULL""",
@@ -136,6 +148,7 @@ INFO = {
 
 FINGERPRINT = {
     "sum_line_amount": "SELECT ROUND(SUM(quantity * unit_price), 2) FROM order_lines",
+    "sum_current_price": "SELECT ROUND(SUM(current_price), 2) FROM products",
     "sum_quantity": "SELECT SUM(quantity) FROM order_lines",
     "sum_order_total_amount": "SELECT SUM(total_amount) FROM orders",
     "canceled_orders": "SELECT SUM(canceled) FROM orders",
@@ -157,16 +170,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--method", choices=["insert", "load_data"], default="insert")
     ap.add_argument("--data-dir", default="data/processed")
-    ap.add_argument("--schema", default="sql/mysql_schema.sql")
+    ap.add_argument("--schema", default="sql/01_schema.sql")
     ap.add_argument("--results-dir", default="results")
     a = ap.parse_args()
 
+    # 1) schema 
     t0 = time.perf_counter()
     n = run_schema(a.schema)
     t_schema = time.perf_counter() - t0
     print(f"Schema created ({n} statements) in {t_schema:.2f}s")
 
-    # load 
+    # 2) load
     db = os.getenv("MYSQL_DATABASE", "online_retail")
     conn = connect(database=db, local_infile=(a.method == "load_data"))
     loader = load_insert if a.method == "insert" else load_infile
@@ -181,7 +195,7 @@ def main():
     total = round(time.perf_counter() - total0, 3)
     print(f"Total load time ({a.method}): {total}s")
 
-    # verify
+    # 3) verify 
     cur = conn.cursor()
     ok = True
     counts = {}
@@ -211,7 +225,7 @@ def main():
     cur.close()
     conn.close()
 
-    # save
+    # 4) save
     Path(a.results_dir).mkdir(exist_ok=True)
     out = Path(a.results_dir) / f"mysql_load_{a.method}.json"
     out.write_text(json.dumps({
