@@ -1,4 +1,4 @@
-# BDA 2026/2027 - Goal 2 (MySQL part)
+# BDA 2026/2027
 ```bash
 
 python src/data-cleaning-preparation/prepare_data.py
