@@ -1,8 +1,5 @@
 """
-Runs every data-preparation step in order. Same as running the files in
-src/prepare/ one by one from the project root.
-
-Usage:  python src/data-preparation/prepare_data.py
+python src/data-prep/prepare_data.py
 """
 import json
 import sys
@@ -10,26 +7,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "prepare"))
 
-import clean_retail         
+import build_tables       
+import clean_retail        
 import common               
-import countries          
-import invoices         
-import locations        
-import order_lines  
-import orders         
-import products   
-import users         
 
-# order matters
+
 STEPS = [
     ("clean + sample retail data", clean_retail),
-    ("countries", countries),
-    ("locations", locations),
-    ("users", users),
-    ("products", products),
-    ("orders", orders),
-    ("invoices", invoices),
-    ("order_lines", order_lines),
+    ("build the seven tables", build_tables),
 ]
 TABLES = ["countries", "locations", "users", "products",
           "orders", "invoices", "order_lines"]

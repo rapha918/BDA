@@ -1,3 +1,6 @@
+"""
+cleans the raw CSV, samples the 100,000 lines and writes data/interim/retail_sample.csv
+"""
 import json
 
 import pandas as pd
@@ -16,12 +19,12 @@ def run(a):
                                    "Description": str})
     report["raw_rows"] = len(df)
 
-    #clean
+    #  clean
     for c in ["InvoiceNo", "StockCode", "Description", "Country"]:
         df[c] = df[c].str.strip()
-    df["StockCode"] = df["StockCode"].str.upper()      
+    df["StockCode"] = df["StockCode"].str.upper()    
 
-
+    
     df["price_cents"] = (df.UnitPrice * 100).round().astype("int64")
 
     def step(name, mask_keep):
@@ -43,7 +46,7 @@ def run(a):
     report["clean_rows"] = len(df)
     report["clean_invoices"] = int(df.InvoiceNo.nunique())
 
-    # sample
+    #  sample
     sizes = df.groupby("InvoiceNo").size()
     shuffled = sizes.sample(frac=1, random_state=a.seed)
     cum = shuffled.cumsum()
@@ -60,7 +63,7 @@ def run(a):
     df = df[df.InvoiceNo.isin(chosen)]
     assert len(df) == a.target
 
-    #write
+    #  write
     df[SAMPLE_COLUMNS].to_csv(folder(a.interim) / "retail_sample.csv",
                               index=False, date_format="%Y-%m-%d %H:%M:%S")
     (folder(a.out) / "cleaning_report.json").write_text(json.dumps(report, indent=2))

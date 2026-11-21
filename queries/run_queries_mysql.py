@@ -1,0 +1,64 @@
+import argparse
+import csv
+import json
+import os
+import statistics
+import time
+from pathlib import Path
+
+from load_mysql import connect
+
+
+def read_queries(path):
+    queries = []
+    for chunk in Path(path).read_text(encoding="utf-8").split(";"):
+        sql = "\n".join(l for l in chunk.splitlines()
+                        if not l.strip().startswith("--")).strip()
+        if sql and not sql.upper().startswith("USE "):
+            queries.append(sql)
+    return queries
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--file", default="queries/mysql_queries.sql")
+    ap.add_argument("--repeat", type=int, default=3)
+    ap.add_argument("--only", type=int, nargs="*", help="query numbers, e.g. 3 6")
+    ap.add_argument("--out", default="results/queries_mysql")
+    ap.add_argument("--times", default="results/mysql_query_times.json")
+    a = ap.parse_args()
+
+    queries = read_queries(a.file)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    conn = connect(database=os.getenv("MYSQL_DATABASE", "online_retail"))
+    cur = conn.cursor()
+
+    summary = {}
+    print(f"{'query':<6}{'rows':>7}{'min s':>10}{'avg s':>10}   all runs")
+    for n, sql in enumerate(queries, start=1):
+        if a.only and n not in a.only:
+            continue
+        times = []
+        for _ in range(a.repeat):
+            t = time.perf_counter()
+            cur.execute(sql)
+            rows = cur.fetchall()
+            times.append(round(time.perf_counter() - t, 4))
+        with open(out / f"q{n}.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(cur.column_names)
+            w.writerows(rows)
+        summary[f"Q{n}"] = {"rows": len(rows), "seconds": times}
+        print(f"Q{n:<5}{len(rows):>7}{min(times):>10.4f}"
+              f"{statistics.mean(times):>10.4f}   {times}")
+
+    cur.close()
+    conn.close()
+    Path(a.times).parent.mkdir(exist_ok=True)
+    Path(a.times).write_text(json.dumps(summary, indent=2))
+    print(f"\nSaved {a.times} and {out}/q*.csv")
+
+
+if __name__ == "__main__":
+    main()

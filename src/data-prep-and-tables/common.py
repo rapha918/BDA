@@ -1,6 +1,5 @@
 """
-  data/interim/    intermediate files (cleaned sample, key maps)
-  data/processed/  final CSVs, one per table (loaded into MySQL and MongoDB)
+holds the shared settings and helpers, and src/prepare_data.py runs the two steps in order.
 """
 import argparse
 from pathlib import Path
