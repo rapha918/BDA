@@ -45,7 +45,8 @@ try_insert("locations", {"_id": -2, "country_id": C, "city": "Unknown",
                          "latitude": None, "longitude": None}, True,
            "location without coordinates (NULL)")
 try_insert("users", {"_id": U, "name": "Test User", "location_id": L}, True, "valid user")
-try_insert("products", {"_id": P, "description": "TEST PRODUCT", "stock": 10}, True, "valid product")
+try_insert("products", {"_id": P, "description": "TEST PRODUCT",
+                        "current_price": Decimal128("2.55"), "stock": 10}, True, "valid product")
 try_insert("orders", {"_id": O, "user_id": U, "country_id": C, "order_date": date,
                       "canceled": False, "total_amount": Decimal128("5.10"),
                       "total_items": 2}, True, "valid order")
@@ -77,10 +78,18 @@ try_insert("locations", {"_id": -5, "country_id": C, "city": "Y",
 try_insert("users", {"_id": -2, "name": "", "location_id": L}, False, "empty name")
 try_insert("users", {"_id": -3, "name": "X"}, False, "missing location_id (NOT NULL)")
 
-try_insert("products", {"_id": "TEST_P2", "description": "X", "stock": -1}, False,
+try_insert("products", {"_id": "TEST_P2", "description": "X",
+                        "current_price": Decimal128("1.00"), "stock": -1}, False,
            "negative stock (CHECK)")
-try_insert("products", {"_id": "TEST_P3", "description": "X", "stock": 5, "price": 1}, False,
+try_insert("products", {"_id": "TEST_P3", "description": "X",
+                        "current_price": Decimal128("1.00"), "stock": 5, "price": 1}, False,
            "extra field (column that does not exist)")
+try_insert("products", {"_id": "TEST_P4", "description": "X",
+                        "current_price": Decimal128("0"), "stock": 5}, False,
+           "current_price = 0 (CHECK)")
+try_insert("products", {"_id": "TEST_P5", "description": "X",
+                        "current_price": 2.55, "stock": 5}, False,
+           "current_price as double, not decimal")
 
 try_insert("orders", {"_id": -2, "user_id": U, "country_id": C, "order_date": "2011-12-09",
                       "canceled": False, "total_amount": Decimal128("1"), "total_items": 1},
@@ -120,7 +129,7 @@ try_insert("order_lines", {"_id": -6, "order_id": -999, "stock_code": P,
 db["countries"].delete_many({"_id": {"$in": [-1, -2, -3, "1"]}})
 db["locations"].delete_many({"_id": {"$in": [-1, -2, -3, -4, -5]}})
 db["users"].delete_many({"_id": {"$in": [-1, -2, -3]}})
-db["products"].delete_many({"_id": {"$in": ["TEST_P", "TEST_P2", "TEST_P3"]}})
+db["products"].delete_many({"_id": {"$in": ["TEST_P", "TEST_P2", "TEST_P3", "TEST_P4", "TEST_P5"]}})
 db["orders"].delete_many({"_id": {"$in": [-1, -2, -3, "C536379"]}})
 db["invoices"].delete_many({"_id": {"$in": ["TEST_I", "TEST_I2"]}})
 db["order_lines"].delete_many({"_id": {"$in": [-1, -2, -3, -4, -5, -6]}})

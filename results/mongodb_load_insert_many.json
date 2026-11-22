@@ -2,15 +2,15 @@
   "method": "insert_many",
   "batch_size": 5000,
   "load_seconds_per_table": {
-    "countries": 0.005,
-    "locations": 0.005,
-    "users": 0.041,
-    "products": 0.052,
-    "orders": 0.115,
-    "invoices": 0.106,
-    "order_lines": 1.07
+    "countries": 0.008,
+    "locations": 0.006,
+    "users": 0.023,
+    "products": 0.046,
+    "orders": 0.167,
+    "invoices": 0.135,
+    "order_lines": 1.434
   },
-  "load_seconds_total": 1.395,
+  "load_seconds_total": 1.821,
   "row_counts": {
     "countries": 31,
     "locations": 283,
@@ -31,6 +31,5 @@
     "min_order_date": "2010-12-01 08:26:00",
     "max_order_date": "2011-12-09 12:20:00"
   },
-  "all_checks_passed": true,
-  "fingerprint_equal_to_mysql": null
+  "all_checks_passed": true
 }

@@ -2,9 +2,9 @@
 import pandas as pd
 
 # Load datasets
-df = pd.read_csv("data/Online Retail.csv")
-names_df = pd.read_excel("data/names.xlsx", header=None, names=["name"])
-locations_df = pd.read_csv("data/worldcities.csv")
+df = pd.read_csv("data/raw/Online_Retail.csv")
+names_df = pd.read_excel("data/raw/names.xlsx", header=None, names=["name"])
+locations_df = pd.read_csv("data/raw/worldcities.csv")
 
 
 # ==========================

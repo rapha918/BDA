@@ -52,12 +52,14 @@ users_validator = {
 products_validator = {
     "$jsonSchema": {
         "bsonType": "object",
-        "required": ["_id", "description", "stock"],
+        "required": ["_id", "description", "current_price", "stock"],
         "additionalProperties": False,
         "properties": {
             "_id": {"bsonType": "string", "minLength": 1, "maxLength": 20,
                     "description": "stock_code (PK)"},
             "description": {"bsonType": "string", "minLength": 1, "maxLength": 255},
+            "current_price": {"bsonType": "decimal", "minimum": 0, "exclusiveMinimum": True,
+                              "description": "CHECK (current_price > 0)"},
             "stock": {"bsonType": "int", "minimum": 0, "description": "CHECK (stock >= 0)"}
         }
     }
