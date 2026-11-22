@@ -1,8 +1,4 @@
-"""
-Usage:
-  python src/load_mysql.py
-  python src/load_mysql.py --method load_data
-"""
+
 import argparse
 import json
 import os
@@ -12,6 +8,16 @@ from pathlib import Path
 
 import mysql.connector
 import pandas as pd
+
+def find_root():
+    here = Path(__file__).resolve().parent
+    for p in [here, *here.parents]:
+        if (p / "sql" / "mysql_schema.sql").exists():
+            return p
+    return here.parent
+
+
+ROOT = find_root()
 
 
 TABLES = [
@@ -38,12 +44,15 @@ def connect(database=None, local_infile=False):
         user=os.getenv("MYSQL_USER", "root"),
         password=os.getenv("MYSQL_PASSWORD", ""),
         database=database,
+        charset="utf8mb4",
+        collation="utf8mb4_unicode_ci", 
         allow_local_infile=local_infile,
         autocommit=False,
     )
 
 
 def run_schema(path):
+ 
     text = Path(path).read_text(encoding="utf-8")
     lines = [l for l in text.splitlines() if not l.strip().startswith("--")]
     statements = [s.strip() for s in "\n".join(lines).split(";") if s.strip()]
@@ -74,7 +83,7 @@ def load_insert(conn, table, cols, csv_path):
 
 
 def load_infile(conn, table, cols, csv_path):
-    path = Path(csv_path).resolve().as_posix()
+    path = Path(csv_path).resolve().as_posix()    
     nullable = NULLABLE.get(table, [])
     col_list = ", ".join(f"@{c}" if c in nullable else c for c in cols)
     set_clause = (" SET " + ", ".join(f"{c} = NULLIF(@{c}, '')" for c in nullable)
@@ -92,7 +101,7 @@ def load_infile(conn, table, cols, csv_path):
     return n
 
 
-# checks
+#  checks
 CHECKS = {
     "orders.total_amount != SUM(lines)": """
         SELECT COUNT(*) FROM orders o JOIN (
@@ -169,9 +178,9 @@ def scalar(cur, sql):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--method", choices=["insert", "load_data"], default="insert")
-    ap.add_argument("--data-dir", default="data/processed")
-    ap.add_argument("--schema", default="sql/01_schema.sql")
-    ap.add_argument("--results-dir", default="results")
+    ap.add_argument("--data-dir", default=str(ROOT / "data" / "processed"))
+    ap.add_argument("--schema", default=str(ROOT / "sql" / "mysql_schema.sql"))
+    ap.add_argument("--results-dir", default=str(ROOT / "results"))
     a = ap.parse_args()
 
     # 1) schema 
@@ -180,7 +189,7 @@ def main():
     t_schema = time.perf_counter() - t0
     print(f"Schema created ({n} statements) in {t_schema:.2f}s")
 
-    # 2) load
+    # 2) load 
     db = os.getenv("MYSQL_DATABASE", "online_retail")
     conn = connect(database=db, local_infile=(a.method == "load_data"))
     loader = load_insert if a.method == "insert" else load_infile
@@ -225,8 +234,8 @@ def main():
     cur.close()
     conn.close()
 
-    # 4) save
-    Path(a.results_dir).mkdir(exist_ok=True)
+    # 4) save 
+    Path(a.results_dir).mkdir(parents=True, exist_ok=True)
     out = Path(a.results_dir) / f"mysql_load_{a.method}.json"
     out.write_text(json.dumps({
         "method": a.method, "schema_seconds": round(t_schema, 3),

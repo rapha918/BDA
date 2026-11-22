@@ -1,16 +1,16 @@
 {
   "method": "insert",
-  "schema_seconds": 0.176,
+  "schema_seconds": 0.278,
   "load_seconds_per_table": {
-    "countries": 0.006,
-    "locations": 0.009,
-    "users": 0.028,
-    "products": 0.04,
-    "orders": 0.1,
-    "invoices": 0.088,
-    "order_lines": 1.72
+    "countries": 0.015,
+    "locations": 0.012,
+    "users": 0.093,
+    "products": 0.125,
+    "orders": 0.221,
+    "invoices": 0.174,
+    "order_lines": 2.139
   },
-  "load_seconds_total": 1.992,
+  "load_seconds_total": 2.78,
   "row_counts": {
     "countries": 31,
     "locations": 283,
@@ -22,6 +22,7 @@
   },
   "fingerprint": {
     "sum_line_amount": 2064669.16,
+    "sum_current_price": 12925.62,
     "sum_quantity": 1198123.0,
     "sum_order_total_amount": 2064669.16,
     "canceled_orders": 909.0,

@@ -41,10 +41,12 @@ CREATE TABLE users (
 
 
 CREATE TABLE products (
-    stock_code  VARCHAR(20)  NOT NULL,
-    description VARCHAR(255) NOT NULL,
-    stock       INT          NOT NULL DEFAULT 0,
+    stock_code    VARCHAR(20)   NOT NULL,
+    description   VARCHAR(255)  NOT NULL,
+    current_price DECIMAL(10,2) NOT NULL,
+    stock         INT           NOT NULL DEFAULT 0,
     CONSTRAINT pk_products PRIMARY KEY (stock_code),
+    CONSTRAINT ck_products_price CHECK (current_price > 0),
     CONSTRAINT ck_products_stock CHECK (stock >= 0)
 ) ENGINE=InnoDB;
 

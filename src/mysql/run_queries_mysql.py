@@ -3,10 +3,28 @@ import csv
 import json
 import os
 import statistics
+import sys
 import time
 from pathlib import Path
 
-from load_mysql import connect
+HERE = Path(__file__).resolve().parent
+ROOT = next((p for p in [HERE, *HERE.parents]
+             if (p / "sql" / "mysql_schema.sql").exists()), HERE.parent)
+
+
+for _d in (ROOT / "src" / "mysql", ROOT / "src"):
+    if (_d / "load_mysql.py").exists():
+        sys.path.insert(0, str(_d))
+        break
+
+
+def locate(name):
+    for d in (HERE, ROOT / "queries", ROOT / "sql", ROOT / "src" / "mysql"):
+        if (d / name).exists():
+            return str(d / name)
+    return str(HERE / name)
+
+from load_mysql import connect  
 
 
 def read_queries(path):
@@ -21,11 +39,11 @@ def read_queries(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--file", default="queries/mysql_queries.sql")
+    ap.add_argument("--file", default=locate("mysql_queries.sql"))
     ap.add_argument("--repeat", type=int, default=3)
     ap.add_argument("--only", type=int, nargs="*", help="query numbers, e.g. 3 6")
-    ap.add_argument("--out", default="results/queries_mysql")
-    ap.add_argument("--times", default="results/mysql_query_times.json")
+    ap.add_argument("--out", default=str(ROOT / "results" / "queries_mysql"))
+    ap.add_argument("--times", default=str(ROOT / "results" / "mysql_query_times.json"))
     a = ap.parse_args()
 
     queries = read_queries(a.file)
@@ -55,7 +73,7 @@ def main():
 
     cur.close()
     conn.close()
-    Path(a.times).parent.mkdir(exist_ok=True)
+    Path(a.times).parent.mkdir(parents=True, exist_ok=True)
     Path(a.times).write_text(json.dumps(summary, indent=2))
     print(f"\nSaved {a.times} and {out}/q*.csv")
 
