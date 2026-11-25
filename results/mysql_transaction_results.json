@@ -1,0 +1,78 @@
+{
+  "1 - INSERT 1 - SUCCESS - place an order and reduce the stock of its products": {
+    "expected": "success",
+    "ok": true,
+    "verdict": "PASSED - worked, then rolled back (dry run), database identical to before",
+    "error": null,
+    "before": {
+      "orders": 5666,
+      "order_lines": 100000,
+      "invoices": 5666,
+      "total_stock": 18867102
+    },
+    "after": {
+      "orders": 5666,
+      "order_lines": 100000,
+      "invoices": 5666,
+      "total_stock": 18867102
+    },
+    "seconds": 0.2494
+  },
+  "2 - INSERT 2 - FAILURE - failed order, not enough stock": {
+    "expected": "failure",
+    "ok": true,
+    "verdict": "PASSED - the error (error 3819) rolled everything back, the database is identical to before",
+    "error": "3819 (HY000): Check constraint 'ck_products_stock' is violated.",
+    "before": {
+      "orders": 5666,
+      "order_lines": 100000,
+      "invoices": 5666,
+      "total_stock": 18867102
+    },
+    "after": {
+      "orders": 5666,
+      "order_lines": 100000,
+      "invoices": 5666,
+      "total_stock": 18867102
+    },
+    "seconds": 0.0221
+  },
+  "3 - EXTRA - FAILURE - not enough stock for the last of three products": {
+    "expected": "failure",
+    "ok": true,
+    "verdict": "PASSED - the error (error 3819) rolled everything back, the database is identical to before",
+    "error": "3819 (HY000): Check constraint 'ck_products_stock' is violated.",
+    "before": {
+      "orders": 5666,
+      "order_lines": 100000,
+      "invoices": 5666,
+      "total_stock": 18867102
+    },
+    "after": {
+      "orders": 5666,
+      "order_lines": 100000,
+      "invoices": 5666,
+      "total_stock": 18867102
+    },
+    "seconds": 0.0162
+  },
+  "4 - EXTRA - FAILURE - the last product does not exist": {
+    "expected": "failure",
+    "ok": true,
+    "verdict": "PASSED - the error (error 1048) rolled everything back, the database is identical to before",
+    "error": "1048 (23000): Column 'unit_price' cannot be null",
+    "before": {
+      "orders": 5666,
+      "order_lines": 100000,
+      "invoices": 5666,
+      "total_stock": 18867102
+    },
+    "after": {
+      "orders": 5666,
+      "order_lines": 100000,
+      "invoices": 5666,
+      "total_stock": 18867102
+    },
+    "seconds": 0.0164
+  }
+}
