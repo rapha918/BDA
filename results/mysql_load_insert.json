@@ -1,16 +1,16 @@
 {
   "method": "insert",
-  "schema_seconds": 0.197,
+  "schema_seconds": 0.157,
   "load_seconds_per_table": {
-    "countries": 0.018,
-    "locations": 0.014,
-    "users": 0.093,
-    "products": 0.114,
-    "orders": 0.219,
-    "invoices": 0.159,
-    "order_lines": 1.705
+    "countries": 0.01,
+    "locations": 0.011,
+    "users": 0.028,
+    "products": 0.045,
+    "orders": 0.091,
+    "invoices": 0.083,
+    "order_lines": 1.774
   },
-  "load_seconds_total": 2.322,
+  "load_seconds_total": 2.043,
   "row_counts": {
     "countries": 31,
     "locations": 283,

@@ -21,7 +21,7 @@ def next_int_id(collection):
 # ======================================================================
 # 1. INSERT - Create a new order (orders, order_lines, invoices)
 # ======================================================================
-def op_insert_order():
+def op_insert_1():
     print("\n--- INSERT: Create a new order ---")
     user_id = 17419
     country_id = 2
@@ -83,9 +83,64 @@ def op_insert_order():
     print(f"Created Order _id={new_order_id} | total_items={total_items} | total_amount={total_amount:.2f}")
     print(f"Created Invoice _id={new_invoice_no} and {len(order_lines_docs)} order_lines.")
 
+# ======================================================================
+# 2. INSERT 2 - Create a failed new order (insufficient stock)
+# ======================================================================
+def op_insert_2():
+    print("\n--- INSERT 2: Create a failed new order ---")
+    user_id = 17430
+    country_id = 30
+    order_date = datetime(2026, 11, 24, 9, 5, 0)
+    canceled = False
+    stock_code = "20772"
+    qty = 1200
+
+    prod = db["products"].find_one({"_id": stock_code})
+    if not prod:
+        print(f"FAILED: Product {stock_code} not found. Order was NOT created.")
+        return
+
+    if prod["stock"] < qty:
+        print(
+            f"FAILED: Insufficient stock for product {stock_code} "
+            f"(requested: {qty}, available: {prod['stock']}). Order was NOT created."
+        )
+        return
+
+    new_order_id = next_int_id(db["orders"])
+    next_line_id = next_int_id(db["order_lines"])
+    new_invoice_no = f"INV_{new_order_id}"
+
+    price = prod["current_price"].to_decimal()
+    total_amount = price * qty
+
+    db["orders"].insert_one({
+        "_id": new_order_id,
+        "user_id": user_id,
+        "country_id": country_id,
+        "order_date": order_date,
+        "canceled": canceled,
+        "total_amount": to_dec(total_amount),
+        "total_items": qty,
+    })
+    db["order_lines"].insert_one({
+        "_id": next_line_id,
+        "order_id": new_order_id,
+        "stock_code": stock_code,
+        "quantity": qty,
+        "unit_price": to_dec(price),
+    })
+    db["invoices"].insert_one({
+        "_id": new_invoice_no,
+        "order_id": new_order_id,
+        "invoice_date": order_date,
+        "total_amount": to_dec(total_amount),
+    })
+
+    print(f"Created Order _id={new_order_id} | total_items={qty} | total_amount={total_amount:.2f}")
 
 # ======================================================================
-# 2. UPDATE 1 - Change quantity of a product in an order
+# 3. UPDATE 1 - Change quantity of a product in an order
 #    Order ID: 592 / Stock Code: 22969 / new quantity: 16
 # ======================================================================
 def op_update_1():
@@ -130,7 +185,7 @@ def op_update_1():
 
 
 # ======================================================================
-# 3. UPDATE 2 - Cancel an order (Order ID: 131)
+# 4. UPDATE 2 - Cancel an order (Order ID: 131)
 # ======================================================================
 def op_update_2():
     print("\n--- UPDATE 2: Cancel Order 131 ---")
@@ -169,7 +224,7 @@ def op_update_2():
 
 
 # ======================================================================
-# 4. UPDATE 3 - Change the location of a user
+# 5. UPDATE 3 - Change the location of a user
 #    User ID: 12517 / new Location ID: 118
 # ======================================================================
 def op_update_3():
@@ -190,7 +245,7 @@ def op_update_3():
 
 
 # ======================================================================
-# 5. DELETE - Delete an order and associated data (Order ID: 5644)
+# 6. DELETE - Delete an order and associated data (Order ID: 5644)
 # ======================================================================
 def op_delete_order():
     print("\n--- DELETE: Delete Order 5644 and associated data ---")
@@ -204,7 +259,8 @@ def op_delete_order():
 
 
 if __name__ == "__main__":
-    op_insert_order()
+    op_insert_1()
+    op_insert_2()
     op_update_1()
     op_update_2()
     op_update_3()
