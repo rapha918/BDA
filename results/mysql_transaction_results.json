@@ -16,7 +16,7 @@
       "invoices": 5666,
       "total_stock": 18867102
     },
-    "seconds": 0.2494
+    "seconds": 0.5119
   },
   "2 - INSERT 2 - FAILURE - failed order, not enough stock": {
     "expected": "failure",
@@ -35,7 +35,7 @@
       "invoices": 5666,
       "total_stock": 18867102
     },
-    "seconds": 0.0221
+    "seconds": 0.04
   },
   "3 - EXTRA - FAILURE - not enough stock for the last of three products": {
     "expected": "failure",
@@ -54,7 +54,7 @@
       "invoices": 5666,
       "total_stock": 18867102
     },
-    "seconds": 0.0162
+    "seconds": 0.043
   },
   "4 - EXTRA - FAILURE - the last product does not exist": {
     "expected": "failure",
@@ -73,6 +73,6 @@
       "invoices": 5666,
       "total_stock": 18867102
     },
-    "seconds": 0.0164
+    "seconds": 0.0409
   }
 }
