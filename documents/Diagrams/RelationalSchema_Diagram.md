@@ -34,14 +34,15 @@ erDiagram
     ORDER_LINES {
         int line_id PK
         int order_id FK
-        string stock_code FK
+        string product_id FK
         int quantity
         decimal unit_price
     }
 
     PRODUCTS {
-        string stock_code PK
+        string product_id PK
         string description
+        decimal current_price
         int stock
     }
 

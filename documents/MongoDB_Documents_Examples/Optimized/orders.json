@@ -1,15 +1,30 @@
 {
   "_id": "536365",
+  "order_date": "2010-12-01T08:26:00",
+  "canceled": false,
+  "country": "United Kingdom",
+  "customer": {
+    "customer_id": 17850,
+    "name": "Jane Doe"
+  },
+  "invoice": {
+    "invoice_id": "INV-536365",
+    "invoice_date": "2010-12-01T08:30:00"
+  },
   "items": [
     {
       "stock_code": "84406B",
+      "description": "CREAM CUPID HEARTS COAT HANGER",
       "quantity": 8,
       "unit_price": 2.75
     },
     {
       "stock_code": "21730",
+      "description": "GLASS STAR FROSTED T-LIGHT HOLDER",
       "quantity": 6,
       "unit_price": 4.25
     }
-  ]
+  ],
+  "total_items": 14,
+  "total_amount": 47.50
 }

@@ -1,0 +1,32 @@
+{
+    "INSERT - create a new order": {
+        "result": "SUCCESS",
+        "error": null,
+        "seconds": 0.0542
+    },
+    "INSERT - insufficient stock": {
+        "result": "EXPECTED FAILURE",
+        "error": null,
+        "seconds": 0.001
+    },
+    "UPDATE quantity": {
+        "result": "SUCCESS",
+        "error": null,
+        "seconds": 0.0441
+    },
+    "UPDATE location": {
+        "result": "SUCCESS",
+        "error": null,
+        "seconds": 0.008
+    },
+    "UPDATE cancel": {
+        "result": "SUCCESS",
+        "error": null,
+        "seconds": 0.0069
+    },
+    "DELETE": {
+        "result": "SUCCESS",
+        "error": null,
+        "seconds": 0.0171
+    }
+}

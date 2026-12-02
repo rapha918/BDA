@@ -1,0 +1,9 @@
+{
+  "_id": "536365",
+  "order_date": "2010-12-01",
+  "canceled": false,
+  "customer_id": 17850,
+  "country_id": 1,
+  "total_items": 40,
+  "total_amount": 139.12
+}
