@@ -1,8 +1,8 @@
-### Document Model Optimized
+### Document Model
 
 ```mermaid
 erDiagram
-    CUSTOMERS {
+    USERS {
         int _id PK
         string name
         int location_id "ref: locations._id"
@@ -25,7 +25,7 @@ erDiagram
         string _id PK
         date order_date
         boolean canceled
-        int customer_id "ref: customers._id"
+        int user_id "ref: user._id"
         int country_id "ref: countries._id"
         int total_items
         Decimal128 total_amount
@@ -34,7 +34,7 @@ erDiagram
     ORDER_LINES {
         int _id PK
         string order_id "ref: orders._id"
-        string stock_code "ref: products._id"
+        string product_id "ref: products._id"
         int quantity
         Decimal128 unit_price
     }
@@ -42,6 +42,7 @@ erDiagram
     PRODUCTS {
         string _id PK
         string description
+        Decimal128 current_price
         int stock
     }
 
@@ -52,8 +53,8 @@ erDiagram
         Decimal128 total_amount
     }
 
-    CUSTOMERS ||--o{ ORDERS : "places"
-    LOCATIONS ||--o{ CUSTOMERS : "identifies"
+    USERS ||--o{ ORDERS : "places"
+    LOCATIONS ||--o{ USERS : "identifies"
     COUNTRIES ||--o{ LOCATIONS : "contains"
     COUNTRIES ||--o{ ORDERS : "associated with"
     ORDERS ||--|{ ORDER_LINES : "contains"

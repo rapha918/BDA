@@ -1,0 +1,43 @@
+{
+    "database": "online_retail_optimized",
+    "load_method": "insert_many",
+    "batch_size": 5000,
+    "load_times_seconds": {
+        "users": 0.239,
+        "locations": 0.0287,
+        "countries": 0.0184,
+        "products": 0.0971,
+        "orders": 0.9918
+    },
+    "total_load_time_seconds": 1.375,
+    "counts": {
+        "users": 2471,
+        "locations": 283,
+        "countries": 31,
+        "products": 3419,
+        "orders": 5666
+    },
+    "fingerprint": {
+        "line_count": 100000,
+        "sum_quantity": 1198123,
+        "sum_line_amount": "2064669.16",
+        "sum_order_total_amount": "2064669.16",
+        "canceled_orders": 909,
+        "distinct_products_sold": 3419,
+        "locations_with_users": 101,
+        "distinct_active_users": 2471,
+        "min_order_date": "2010-12-01T08:26:00",
+        "max_order_date": "2011-12-09T12:20:00"
+    },
+    "checks": {
+        "users": true,
+        "locations": true,
+        "countries": true,
+        "products": true,
+        "orders": true,
+        "order_lines": true,
+        "invoices": true
+    },
+    "all_checks_passed": true,
+    "total_execution_time_seconds": 2.1507
+}

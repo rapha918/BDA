@@ -1,4 +1,4 @@
-### ETL
+### ETL (Extract, Transform, Load)
 
 ```mermaid
 flowchart TD

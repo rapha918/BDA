@@ -1,0 +1,82 @@
+{
+    "SCENARIO 1 - Valid order": {
+        "expected": "success",
+        "ok": true,
+        "verdict": "PASSED - transaction committed",
+        "error": null,
+        "order_id": 5668,
+        "before": {
+            "orders": 5666,
+            "item_lines": 99965,
+            "invoices": 5666,
+            "total_stock": 18867102
+        },
+        "after": {
+            "orders": 5667,
+            "item_lines": 99968,
+            "invoices": 5667,
+            "total_stock": 18867090
+        },
+        "seconds": 0.0489
+    },
+    "SCENARIO 2 - Insufficient stock": {
+        "expected": "failure",
+        "ok": true,
+        "verdict": "PASSED - transaction rolled back",
+        "error": "Insufficient stock for product 20772. Available: 1197, requested: 1200.",
+        "order_id": null,
+        "before": {
+            "orders": 5667,
+            "item_lines": 99968,
+            "invoices": 5667,
+            "total_stock": 18867090
+        },
+        "after": {
+            "orders": 5667,
+            "item_lines": 99968,
+            "invoices": 5667,
+            "total_stock": 18867090
+        },
+        "seconds": 0.0524
+    },
+    "SCENARIO 3 - Third product insufficient stock": {
+        "expected": "failure",
+        "ok": true,
+        "verdict": "PASSED - transaction rolled back",
+        "error": "Insufficient stock for product 23152. Available: 8987, requested: 8988.",
+        "order_id": null,
+        "before": {
+            "orders": 5667,
+            "item_lines": 99968,
+            "invoices": 5667,
+            "total_stock": 18867090
+        },
+        "after": {
+            "orders": 5667,
+            "item_lines": 99968,
+            "invoices": 5667,
+            "total_stock": 18867090
+        },
+        "seconds": 0.0036
+    },
+    "SCENARIO 4 - Non-existent product": {
+        "expected": "failure",
+        "ok": true,
+        "verdict": "PASSED - transaction rolled back",
+        "error": "Product NO-SUCH-PRODUCT does not exist.",
+        "order_id": null,
+        "before": {
+            "orders": 5667,
+            "item_lines": 99968,
+            "invoices": 5667,
+            "total_stock": 18867090
+        },
+        "after": {
+            "orders": 5667,
+            "item_lines": 99968,
+            "invoices": 5667,
+            "total_stock": 18867090
+        },
+        "seconds": 0.0019
+    }
+}

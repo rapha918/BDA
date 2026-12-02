@@ -1,57 +1,8 @@
-### Document Model
+### Document Model Optimized
 
 ```mermaid
 erDiagram
-    CUSTOMERS {
-        int _id PK
-        string name
-        int location_id "ref: locations._id"
-    }
-
-    LOCATIONS {
-        int _id PK
-        string city
-        decimal latitude
-        decimal longitude
-        int country_id
-    }
-
-    ORDERS {
-        string _id PK
-        date order_date
-        boolean canceled
-        string country
-        object customer "embedded ref: customer_id, name"
-        array items "embedded ORDER_ITEM[]"
-        object invoice "embedded: { code, created_at }"
-        int total_items "computed"
-        Decimal128 total_amount "computed"
-    }
-
-    PRODUCTS {
-        string _id PK
-        string stock_code
-        string description
-        int stock
-    }
-
-    ORDER_ITEM {
-        string stock_code "FK ref products._id"
-        string description "snapshot"
-        int quantity
-        Decimal128 unit_price "snapshot"
-    }
-
-    CUSTOMERS ||--o{ ORDERS : "places"
-    LOCATIONS ||--o{ CUSTOMERS : "identifies"
-    ORDERS ||--o{ ORDER_ITEM : "embeds"
-    PRODUCTS ||--o{ ORDER_ITEM : "referenced by stock_code"
-```
-
-
-```mermaid
-erDiagram
-    CUSTOMERS {
+    USERS {
         int _id PK
         string name
         int location_id "ref: locations._id"
@@ -75,7 +26,7 @@ erDiagram
         date order_date
         boolean canceled
         string country "denormalized"
-        object customer "embedded: { customer_id, name }"
+        object user "embedded: { user_id, name, location_id }"
         array items "embedded ORDER_ITEM[]"
         object invoice "embedded: { code, created_at }"
         int total_items "computed"
@@ -86,17 +37,18 @@ erDiagram
         string _id PK
         string description
         int stock
+        Decimal128 current_price
     }
 
     ORDER_ITEM {
-        string stock_code
-        string description
+        string product_id "ref: products._id"
+        string description "denormalized"
         int quantity
         Decimal128 unit_price
     }
 
-    CUSTOMERS ||--o{ ORDERS : "places"
-    LOCATIONS ||--o{ CUSTOMERS : "identifies"
+    USERS ||--o{ ORDERS : "places"
+    LOCATIONS ||--o{ USERS : "identifies"
     COUNTRIES ||--o{ LOCATIONS : "contains"
     ORDERS ||--o{ ORDER_ITEM : "embeds"
     PRODUCTS ||--o{ ORDER_ITEM : "referenced by stock_code"

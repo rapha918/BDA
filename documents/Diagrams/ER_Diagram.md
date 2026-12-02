@@ -36,8 +36,9 @@ erDiagram
     }
 
     PRODUCTS {
-        string stock_code PK
+        string product_id PK
         string description
+        decimal current_price
         int stock
     }
 
