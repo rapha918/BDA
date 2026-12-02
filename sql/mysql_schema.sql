@@ -19,6 +19,7 @@ CREATE TABLE locations (
     city        VARCHAR(100)  NOT NULL,
     latitude    DECIMAL(9,6)  NULL,
     longitude   DECIMAL(9,6)  NULL,
+    coordinates POINT        NOT NULL SRID 0,
     CONSTRAINT pk_locations PRIMARY KEY (location_id),
     CONSTRAINT uq_locations_country_city UNIQUE (country_id, city),
     CONSTRAINT fk_locations_country FOREIGN KEY (country_id)
@@ -27,6 +28,16 @@ CREATE TABLE locations (
     CONSTRAINT ck_locations_lat CHECK (latitude  IS NULL OR latitude  BETWEEN  -90 AND  90),
     CONSTRAINT ck_locations_lon CHECK (longitude IS NULL OR longitude BETWEEN -180 AND 180)
 ) ENGINE=InnoDB;
+
+CREATE TRIGGER trg_locations_coordinates_insert
+BEFORE INSERT ON locations
+FOR EACH ROW
+SET NEW.coordinates = POINT(COALESCE(NEW.longitude, 0), COALESCE(NEW.latitude, 0));
+
+CREATE TRIGGER trg_locations_coordinates_update
+BEFORE UPDATE ON locations
+FOR EACH ROW
+SET NEW.coordinates = POINT(COALESCE(NEW.longitude, 0), COALESCE(NEW.latitude, 0));
 
 
 CREATE TABLE users (

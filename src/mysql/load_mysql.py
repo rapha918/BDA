@@ -135,6 +135,10 @@ CHECKS = {
     "locations with coordinates out of range": """
         SELECT COUNT(*) FROM locations
         WHERE ABS(latitude) > 90 OR ABS(longitude) > 180""",
+    "locations.coordinates != latitude/longitude": """
+        SELECT COUNT(*) FROM locations
+        WHERE ROUND(ST_X(coordinates), 6) <> COALESCE(longitude, 0)
+           OR ROUND(ST_Y(coordinates), 6) <> COALESCE(latitude, 0)""",
     "products.current_price != price of latest order line": """
         SELECT COUNT(*) FROM products p
         JOIN order_lines l ON l.stock_code = p.stock_code

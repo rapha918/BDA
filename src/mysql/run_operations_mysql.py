@@ -1,4 +1,3 @@
-
 import argparse
 import json
 import os
@@ -18,7 +17,6 @@ for _d in (ROOT / "src" / "mysql", ROOT / "src"):
 
 
 def locate(name):
-  
     for d in (HERE, ROOT / "queries", ROOT / "sql", ROOT / "src" / "mysql"):
         if (d / name).exists():
             return str(d / name)
@@ -34,24 +32,44 @@ SKIP_CHECKS = {
 
 
 def parse(path):
-   
     ops = []
+    cur = {"name": None, "first_comment": None, "statements": []}
+
+    def close():
+        nonlocal cur
+        name = cur["name"] or cur["first_comment"] or f"operation {len(ops) + 1}"
+        ops.append({"name": name, "statements": cur["statements"]})
+        cur = {"name": None, "first_comment": None, "statements": []}
+
     for chunk in Path(path).read_text(encoding="utf-8").split(";"):
         lines = chunk.splitlines()
         comments = [l.strip() for l in lines if l.strip().startswith("--")]
         sql = "\n".join(l for l in lines if not l.strip().startswith("--")).strip()
-        name = label = None
+        label = None
         for c in comments:
             m = re.match(r"--\s*@operation\s+(.*)", c)
             if m:
-                name = m.group(1)
+                cur["name"] = m.group(1)
+                continue
             m = re.match(r"--\s*@show\s+(.*)", c)
             if m:
                 label = m.group(1)
-        if name:
-            ops.append({"name": name, "statements": []})
-        if sql and not sql.upper().startswith("USE "):
-            ops[-1]["statements"].append((label, sql))
+                continue
+            text = c.lstrip("-").strip()
+            if text and not text.startswith("=") and cur["first_comment"] is None:
+                cur["first_comment"] = text[:70]
+        if not sql:
+            continue
+        if sql.upper().startswith("USE "):         
+            cur = {"name": None, "first_comment": None, "statements": []}
+            continue
+        cur["statements"].append((label, sql))
+        if sql.upper() == "COMMIT":
+            close()
+    if cur["statements"]:                       
+        close()
+    if not ops:
+        raise SystemExit(f"{path}\n  contains no operations (no statements found)")
     return ops
 
 
@@ -110,6 +128,9 @@ def run_operation(conn, op, commit):
         conn.rollback()
         print(f"  ERROR: {e}")
         result = "FAILED, ROLLED BACK"
+    if result == "FAILED":                    
+        conn.rollback()
+        result = "NO COMMIT IN THIS OPERATION, ROLLED BACK"
     elapsed = round(time.perf_counter() - t0, 4)
     print(f"  -> {result} in {elapsed}s")
     cur.close()

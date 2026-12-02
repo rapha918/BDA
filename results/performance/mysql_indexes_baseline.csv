@@ -1,0 +1,16 @@
+table,index,unique,columns
+countries,PRIMARY,True,country_id
+countries,uq_countries_name,True,name
+invoices,PRIMARY,True,invoice_no
+invoices,uq_invoices_order,True,order_id
+locations,PRIMARY,True,location_id
+locations,uq_locations_country_city,True,"country_id, city"
+order_lines,PRIMARY,True,line_id
+order_lines,fk_lines_order,False,order_id
+order_lines,fk_lines_product,False,stock_code
+orders,PRIMARY,True,order_id
+orders,fk_orders_country,False,country_id
+orders,fk_orders_user,False,user_id
+products,PRIMARY,True,stock_code
+users,PRIMARY,True,user_id
+users,fk_users_location,False,location_id

@@ -1,0 +1,1055 @@
+{
+  "environment": {
+    "mysql": "8.0.46-0ubuntu0.24.04.5",
+    "innodb_buffer_pool_mb": 128,
+    "cpus_visible": 24,
+    "python": "3.12.3",
+    "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "date": "2026-12-02T12:26:33",
+    "repeat": 7,
+    "dml_repeat": 3,
+    "dml_ops": 2000,
+    "dml_orders": 300
+  },
+  "baseline": {
+    "indexes": [
+      {
+        "table": "countries",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "country_id"
+      },
+      {
+        "table": "countries",
+        "index": "uq_countries_name",
+        "unique": true,
+        "columns": "name"
+      },
+      {
+        "table": "invoices",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "invoice_no"
+      },
+      {
+        "table": "invoices",
+        "index": "uq_invoices_order",
+        "unique": true,
+        "columns": "order_id"
+      },
+      {
+        "table": "locations",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "location_id"
+      },
+      {
+        "table": "locations",
+        "index": "uq_locations_country_city",
+        "unique": true,
+        "columns": "country_id, city"
+      },
+      {
+        "table": "order_lines",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "line_id"
+      },
+      {
+        "table": "order_lines",
+        "index": "fk_lines_order",
+        "unique": false,
+        "columns": "order_id"
+      },
+      {
+        "table": "order_lines",
+        "index": "fk_lines_product",
+        "unique": false,
+        "columns": "stock_code"
+      },
+      {
+        "table": "orders",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "order_id"
+      },
+      {
+        "table": "orders",
+        "index": "fk_orders_country",
+        "unique": false,
+        "columns": "country_id"
+      },
+      {
+        "table": "orders",
+        "index": "fk_orders_user",
+        "unique": false,
+        "columns": "user_id"
+      },
+      {
+        "table": "products",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "stock_code"
+      },
+      {
+        "table": "users",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "user_id"
+      },
+      {
+        "table": "users",
+        "index": "fk_users_location",
+        "unique": false,
+        "columns": "location_id"
+      }
+    ],
+    "sizes": {
+      "countries": {
+        "rows": 31,
+        "data_bytes": 16384,
+        "index_bytes": 16384
+      },
+      "invoices": {
+        "rows": 5666,
+        "data_bytes": 294912,
+        "index_bytes": 131072
+      },
+      "locations": {
+        "rows": 283,
+        "data_bytes": 16384,
+        "index_bytes": 16384
+      },
+      "order_lines": {
+        "rows": 99955,
+        "data_bytes": 4734976,
+        "index_bytes": 5275648
+      },
+      "orders": {
+        "rows": 5666,
+        "data_bytes": 311296,
+        "index_bytes": 262144
+      },
+      "products": {
+        "rows": 3419,
+        "data_bytes": 262144,
+        "index_bytes": 0
+      },
+      "users": {
+        "rows": 2471,
+        "data_bytes": 114688,
+        "index_bytes": 65536
+      }
+    },
+    "queries": {
+      "Q1": {
+        "rows": 1,
+        "digest": "24a91270db863011601f8a489eb498e0",
+        "median_ms": 0.657,
+        "mean_ms": 0.665,
+        "min_ms": 0.62,
+        "stdev_ms": 0.037,
+        "runs_ms": [
+          0.693,
+          0.673,
+          0.626,
+          0.735,
+          0.647,
+          0.657,
+          0.62
+        ]
+      },
+      "Q2": {
+        "rows": 170,
+        "digest": "6688b177553458110bb2a60e40f0ee31",
+        "median_ms": 0.956,
+        "mean_ms": 0.983,
+        "min_ms": 0.934,
+        "stdev_ms": 0.048,
+        "runs_ms": [
+          1.031,
+          0.956,
+          0.944,
+          1.074,
+          0.991,
+          0.949,
+          0.934
+        ]
+      },
+      "Q3": {
+        "rows": 519,
+        "digest": "81bd24d30ea841731b4d8fa500cfe52e",
+        "median_ms": 3.234,
+        "mean_ms": 3.284,
+        "min_ms": 3.13,
+        "stdev_ms": 0.136,
+        "runs_ms": [
+          3.566,
+          3.226,
+          3.13,
+          3.374,
+          3.286,
+          3.234,
+          3.172
+        ]
+      },
+      "Q4": {
+        "rows": 6,
+        "digest": "eede7ea39e2dca90ca22f148836df777",
+        "median_ms": 8.563,
+        "mean_ms": 8.66,
+        "min_ms": 8.44,
+        "stdev_ms": 0.209,
+        "runs_ms": [
+          8.477,
+          8.44,
+          8.533,
+          9.083,
+          8.77,
+          8.563,
+          8.753
+        ]
+      },
+      "Q5": {
+        "rows": 100,
+        "digest": "e9af55b4abc024f08fc65ffe3fdeb1f8",
+        "median_ms": 330.139,
+        "mean_ms": 333.588,
+        "min_ms": 323.47,
+        "stdev_ms": 10.392,
+        "runs_ms": [
+          330.828,
+          335.978,
+          329.644,
+          330.139,
+          323.47,
+          327.481,
+          357.577
+        ]
+      },
+      "Q6": {
+        "rows": 1,
+        "digest": "e4e07cccaa7d6aa86ab2141f45577172",
+        "median_ms": 4.202,
+        "mean_ms": 4.238,
+        "min_ms": 4.011,
+        "stdev_ms": 0.163,
+        "runs_ms": [
+          4.32,
+          4.49,
+          4.011,
+          4.078,
+          4.151,
+          4.413,
+          4.202
+        ]
+      },
+      "Q7": {
+        "rows": 3,
+        "digest": "bdc4e1aa61da32aef93f2bda88658bfa",
+        "median_ms": 1.012,
+        "mean_ms": 1.038,
+        "min_ms": 0.93,
+        "stdev_ms": 0.098,
+        "runs_ms": [
+          1.012,
+          0.93,
+          0.982,
+          1.167,
+          1.018,
+          0.954,
+          1.203
+        ]
+      }
+    },
+    "dml": {
+      "insert_order_with_5_lines_and_invoice": {
+        "operations_per_run": 300,
+        "median_ms": 0.561,
+        "mean_ms": 0.567,
+        "min_ms": 0.548,
+        "stdev_ms": 0.019,
+        "runs_ms": [
+          0.594,
+          0.561,
+          0.548
+        ]
+      },
+      "update_order_total": {
+        "operations_per_run": 2000,
+        "median_ms": 0.153,
+        "mean_ms": 0.153,
+        "min_ms": 0.153,
+        "stdev_ms": 0.001,
+        "runs_ms": [
+          0.155,
+          0.153,
+          0.153
+        ]
+      },
+      "update_line_quantity": {
+        "operations_per_run": 2000,
+        "median_ms": 0.149,
+        "mean_ms": 0.147,
+        "min_ms": 0.143,
+        "stdev_ms": 0.003,
+        "runs_ms": [
+          0.143,
+          0.149,
+          0.149
+        ]
+      },
+      "delete_line": {
+        "operations_per_run": 2000,
+        "median_ms": 0.138,
+        "mean_ms": 0.138,
+        "min_ms": 0.138,
+        "stdev_ms": 0.0,
+        "runs_ms": [
+          0.138,
+          0.138,
+          0.138
+        ]
+      }
+    }
+  },
+  "indexed": {
+    "indexes": [
+      {
+        "table": "countries",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "country_id"
+      },
+      {
+        "table": "countries",
+        "index": "uq_countries_name",
+        "unique": true,
+        "columns": "name"
+      },
+      {
+        "table": "invoices",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "invoice_no"
+      },
+      {
+        "table": "invoices",
+        "index": "idx_invoices_total",
+        "unique": false,
+        "columns": "total_amount"
+      },
+      {
+        "table": "invoices",
+        "index": "uq_invoices_order",
+        "unique": true,
+        "columns": "order_id"
+      },
+      {
+        "table": "locations",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "location_id"
+      },
+      {
+        "table": "locations",
+        "index": "uq_locations_country_city",
+        "unique": true,
+        "columns": "country_id, city"
+      },
+      {
+        "table": "order_lines",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "line_id"
+      },
+      {
+        "table": "order_lines",
+        "index": "fk_lines_product",
+        "unique": false,
+        "columns": "stock_code"
+      },
+      {
+        "table": "order_lines",
+        "index": "idx_lines_order_cover",
+        "unique": false,
+        "columns": "order_id, stock_code, quantity, unit_price"
+      },
+      {
+        "table": "orders",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "order_id"
+      },
+      {
+        "table": "orders",
+        "index": "fk_orders_country",
+        "unique": false,
+        "columns": "country_id"
+      },
+      {
+        "table": "orders",
+        "index": "fk_orders_user",
+        "unique": false,
+        "columns": "user_id"
+      },
+      {
+        "table": "orders",
+        "index": "idx_orders_canceled_date_cover",
+        "unique": false,
+        "columns": "canceled, order_date, user_id, country_id, total_amount"
+      },
+      {
+        "table": "products",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "stock_code"
+      },
+      {
+        "table": "products",
+        "index": "idx_products_stock",
+        "unique": false,
+        "columns": "stock"
+      },
+      {
+        "table": "users",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "user_id"
+      },
+      {
+        "table": "users",
+        "index": "fk_users_location",
+        "unique": false,
+        "columns": "location_id"
+      }
+    ],
+    "sizes": {
+      "countries": {
+        "rows": 31,
+        "data_bytes": 16384,
+        "index_bytes": 16384
+      },
+      "invoices": {
+        "rows": 5666,
+        "data_bytes": 294912,
+        "index_bytes": 262144
+      },
+      "locations": {
+        "rows": 283,
+        "data_bytes": 16384,
+        "index_bytes": 16384
+      },
+      "order_lines": {
+        "rows": 97475,
+        "data_bytes": 4734976,
+        "index_bytes": 7356416
+      },
+      "orders": {
+        "rows": 5666,
+        "data_bytes": 311296,
+        "index_bytes": 442368
+      },
+      "products": {
+        "rows": 3419,
+        "data_bytes": 262144,
+        "index_bytes": 81920
+      },
+      "users": {
+        "rows": 2471,
+        "data_bytes": 114688,
+        "index_bytes": 65536
+      }
+    },
+    "queries": {
+      "Q1": {
+        "rows": 1,
+        "digest": "24a91270db863011601f8a489eb498e0",
+        "median_ms": 0.111,
+        "mean_ms": 0.134,
+        "min_ms": 0.103,
+        "stdev_ms": 0.032,
+        "runs_ms": [
+          0.189,
+          0.16,
+          0.111,
+          0.11,
+          0.156,
+          0.106,
+          0.103
+        ]
+      },
+      "Q2": {
+        "rows": 170,
+        "digest": "6688b177553458110bb2a60e40f0ee31",
+        "median_ms": 0.649,
+        "mean_ms": 0.648,
+        "min_ms": 0.6,
+        "stdev_ms": 0.035,
+        "runs_ms": [
+          0.706,
+          0.649,
+          0.61,
+          0.68,
+          0.659,
+          0.633,
+          0.6
+        ]
+      },
+      "Q3": {
+        "rows": 519,
+        "digest": "81bd24d30ea841731b4d8fa500cfe52e",
+        "median_ms": 2.527,
+        "mean_ms": 2.566,
+        "min_ms": 2.512,
+        "stdev_ms": 0.06,
+        "runs_ms": [
+          2.647,
+          2.663,
+          2.573,
+          2.527,
+          2.512,
+          2.522,
+          2.517
+        ]
+      },
+      "Q4": {
+        "rows": 6,
+        "digest": "eede7ea39e2dca90ca22f148836df777",
+        "median_ms": 9.754,
+        "mean_ms": 9.859,
+        "min_ms": 9.642,
+        "stdev_ms": 0.259,
+        "runs_ms": [
+          10.451,
+          9.724,
+          9.872,
+          9.909,
+          9.659,
+          9.754,
+          9.642
+        ]
+      },
+      "Q5": {
+        "rows": 100,
+        "digest": "e9af55b4abc024f08fc65ffe3fdeb1f8",
+        "median_ms": 320.245,
+        "mean_ms": 322.985,
+        "min_ms": 316.04,
+        "stdev_ms": 8.229,
+        "runs_ms": [
+          320.266,
+          318.32,
+          320.245,
+          316.04,
+          317.292,
+          327.379,
+          341.354
+        ]
+      },
+      "Q6": {
+        "rows": 1,
+        "digest": "e4e07cccaa7d6aa86ab2141f45577172",
+        "median_ms": 2.692,
+        "mean_ms": 2.717,
+        "min_ms": 2.647,
+        "stdev_ms": 0.067,
+        "runs_ms": [
+          2.674,
+          2.697,
+          2.692,
+          2.673,
+          2.843,
+          2.647,
+          2.794
+        ]
+      },
+      "Q7": {
+        "rows": 3,
+        "digest": "bdc4e1aa61da32aef93f2bda88658bfa",
+        "median_ms": 0.902,
+        "mean_ms": 0.919,
+        "min_ms": 0.874,
+        "stdev_ms": 0.048,
+        "runs_ms": [
+          0.987,
+          0.999,
+          0.902,
+          0.875,
+          0.903,
+          0.894,
+          0.874
+        ]
+      }
+    },
+    "dml": {
+      "insert_order_with_5_lines_and_invoice": {
+        "operations_per_run": 300,
+        "median_ms": 0.603,
+        "mean_ms": 0.602,
+        "min_ms": 0.578,
+        "stdev_ms": 0.019,
+        "runs_ms": [
+          0.625,
+          0.603,
+          0.578
+        ]
+      },
+      "update_order_total": {
+        "operations_per_run": 2000,
+        "median_ms": 0.165,
+        "mean_ms": 0.166,
+        "min_ms": 0.164,
+        "stdev_ms": 0.002,
+        "runs_ms": [
+          0.168,
+          0.165,
+          0.164
+        ]
+      },
+      "update_line_quantity": {
+        "operations_per_run": 2000,
+        "median_ms": 0.177,
+        "mean_ms": 0.176,
+        "min_ms": 0.17,
+        "stdev_ms": 0.004,
+        "runs_ms": [
+          0.17,
+          0.179,
+          0.177
+        ]
+      },
+      "delete_line": {
+        "operations_per_run": 2000,
+        "median_ms": 0.138,
+        "mean_ms": 0.137,
+        "min_ms": 0.135,
+        "stdev_ms": 0.002,
+        "runs_ms": [
+          0.139,
+          0.138,
+          0.135
+        ]
+      }
+    }
+  },
+  "optimized": {
+    "indexes": [
+      {
+        "table": "countries",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "country_id"
+      },
+      {
+        "table": "countries",
+        "index": "uq_countries_name",
+        "unique": true,
+        "columns": "name"
+      },
+      {
+        "table": "invoices",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "invoice_no"
+      },
+      {
+        "table": "invoices",
+        "index": "idx_invoices_total",
+        "unique": false,
+        "columns": "total_amount"
+      },
+      {
+        "table": "invoices",
+        "index": "uq_invoices_order",
+        "unique": true,
+        "columns": "order_id"
+      },
+      {
+        "table": "locations",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "location_id"
+      },
+      {
+        "table": "locations",
+        "index": "uq_locations_country_city",
+        "unique": true,
+        "columns": "country_id, city"
+      },
+      {
+        "table": "order_lines",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "line_id"
+      },
+      {
+        "table": "order_lines",
+        "index": "fk_lines_product",
+        "unique": false,
+        "columns": "stock_code"
+      },
+      {
+        "table": "order_lines",
+        "index": "idx_lines_order_cover",
+        "unique": false,
+        "columns": "order_id, stock_code, quantity, unit_price"
+      },
+      {
+        "table": "orders",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "order_id"
+      },
+      {
+        "table": "orders",
+        "index": "fk_orders_country",
+        "unique": false,
+        "columns": "country_id"
+      },
+      {
+        "table": "orders",
+        "index": "fk_orders_user",
+        "unique": false,
+        "columns": "user_id"
+      },
+      {
+        "table": "orders",
+        "index": "idx_orders_canceled_date_cover",
+        "unique": false,
+        "columns": "canceled, order_date, user_id, country_id, total_amount"
+      },
+      {
+        "table": "products",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "stock_code"
+      },
+      {
+        "table": "products",
+        "index": "idx_products_stock",
+        "unique": false,
+        "columns": "stock"
+      },
+      {
+        "table": "users",
+        "index": "PRIMARY",
+        "unique": true,
+        "columns": "user_id"
+      },
+      {
+        "table": "users",
+        "index": "fk_users_location",
+        "unique": false,
+        "columns": "location_id"
+      }
+    ],
+    "sizes": {
+      "countries": {
+        "rows": 31,
+        "data_bytes": 16384,
+        "index_bytes": 16384
+      },
+      "invoices": {
+        "rows": 5666,
+        "data_bytes": 294912,
+        "index_bytes": 278528
+      },
+      "locations": {
+        "rows": 283,
+        "data_bytes": 16384,
+        "index_bytes": 16384
+      },
+      "order_lines": {
+        "rows": 99996,
+        "data_bytes": 4734976,
+        "index_bytes": 10076160
+      },
+      "orders": {
+        "rows": 5666,
+        "data_bytes": 311296,
+        "index_bytes": 475136
+      },
+      "products": {
+        "rows": 3419,
+        "data_bytes": 262144,
+        "index_bytes": 81920
+      },
+      "users": {
+        "rows": 2471,
+        "data_bytes": 114688,
+        "index_bytes": 65536
+      }
+    },
+    "queries": {
+      "Q1": {
+        "rows": 1,
+        "digest": "24a91270db863011601f8a489eb498e0",
+        "median_ms": 0.093,
+        "mean_ms": 0.1,
+        "min_ms": 0.091,
+        "stdev_ms": 0.016,
+        "runs_ms": [
+          0.138,
+          0.101,
+          0.093,
+          0.093,
+          0.091,
+          0.092,
+          0.091
+        ]
+      },
+      "Q2": {
+        "rows": 170,
+        "digest": "6688b177553458110bb2a60e40f0ee31",
+        "median_ms": 0.612,
+        "mean_ms": 0.606,
+        "min_ms": 0.566,
+        "stdev_ms": 0.032,
+        "runs_ms": [
+          0.661,
+          0.612,
+          0.638,
+          0.612,
+          0.584,
+          0.571,
+          0.566
+        ]
+      },
+      "Q3": {
+        "rows": 519,
+        "digest": "81bd24d30ea841731b4d8fa500cfe52e",
+        "median_ms": 2.559,
+        "mean_ms": 2.573,
+        "min_ms": 2.538,
+        "stdev_ms": 0.032,
+        "runs_ms": [
+          2.602,
+          2.587,
+          2.552,
+          2.538,
+          2.544,
+          2.559,
+          2.631
+        ]
+      },
+      "Q4": {
+        "rows": 6,
+        "digest": "f1ee49b4e45582b947e4c33140bd958d",
+        "median_ms": 1.658,
+        "mean_ms": 1.691,
+        "min_ms": 1.639,
+        "stdev_ms": 0.055,
+        "runs_ms": [
+          1.753,
+          1.658,
+          1.639,
+          1.642,
+          1.649,
+          1.787,
+          1.709
+        ]
+      },
+      "Q5": {
+        "rows": 100,
+        "digest": "e9af55b4abc024f08fc65ffe3fdeb1f8",
+        "median_ms": 156.44,
+        "mean_ms": 156.98,
+        "min_ms": 154.898,
+        "stdev_ms": 1.471,
+        "runs_ms": [
+          156.44,
+          154.898,
+          157.197,
+          158.752,
+          155.864,
+          156.343,
+          159.364
+        ]
+      },
+      "Q6": {
+        "rows": 1,
+        "digest": "e4e07cccaa7d6aa86ab2141f45577172",
+        "median_ms": 2.752,
+        "mean_ms": 2.804,
+        "min_ms": 2.668,
+        "stdev_ms": 0.143,
+        "runs_ms": [
+          2.87,
+          3.116,
+          2.815,
+          2.709,
+          2.696,
+          2.668,
+          2.752
+        ]
+      },
+      "Q7": {
+        "rows": 3,
+        "digest": "bdc4e1aa61da32aef93f2bda88658bfa",
+        "median_ms": 0.91,
+        "mean_ms": 0.914,
+        "min_ms": 0.854,
+        "stdev_ms": 0.036,
+        "runs_ms": [
+          0.91,
+          0.879,
+          0.952,
+          0.948,
+          0.951,
+          0.902,
+          0.854
+        ]
+      }
+    },
+    "dml": null
+  },
+  "indexes_added": [
+    {
+      "table": "invoices",
+      "name": "idx_invoices_total",
+      "sql": "CREATE INDEX idx_invoices_total ON invoices (total_amount)",
+      "why": "Q1 asks for MAX(total_amount). With this index MySQL reads the largest value from the end of the index instead of scanning every invoice."
+    },
+    {
+      "table": "products",
+      "name": "idx_products_stock",
+      "sql": "CREATE INDEX idx_products_stock ON products (stock)",
+      "why": "Q2 filters stock < 1500 and sorts by stock then stock_code. The index keeps entries in (stock, primary key) order, so MySQL reads only the matching range, already sorted, and never reads the table."
+    },
+    {
+      "table": "orders",
+      "name": "idx_orders_canceled_date_cover",
+      "sql": "CREATE INDEX idx_orders_canceled_date_cover\n    ON orders (canceled, order_date, user_id, country_id, total_amount)",
+      "why": "Q3, Q4 and Q6 select non-cancelled orders in a date range. canceled is an equality and order_date a range, so they come first. user_id, country_id and total_amount are the other columns those queries read, so the query is answered from the index alone (a covering index)."
+    },
+    {
+      "table": "order_lines",
+      "name": "idx_lines_order_cover",
+      "sql": "CREATE INDEX idx_lines_order_cover\n    ON order_lines (order_id, stock_code, quantity, unit_price)",
+      "why": "Q5 finds qualifying orders and then reads their lines. The existing foreign key index only holds order_id, so every line needs a second read of the table. This index also holds stock_code, quantity and unit_price, which are all the columns Q5 uses. Note: order_id is the foreign key column, so InnoDB silently drops its own automatic index fk_lines_order and uses this one instead. The extra storage is therefore smaller than the size of this index. To drop it again, the benchmark first recreates fk_lines_order (otherwise MySQL error 1553)."
+    }
+  ],
+  "comparison": {
+    "indexed": {
+      "Q1": {
+        "rows_a": 1,
+        "rows_b": 1,
+        "different_values": 0,
+        "max_numeric_diff": {},
+        "examples": [],
+        "verdict": "identical"
+      },
+      "Q2": {
+        "rows_a": 170,
+        "rows_b": 170,
+        "different_values": 0,
+        "max_numeric_diff": {},
+        "examples": [],
+        "verdict": "identical"
+      },
+      "Q3": {
+        "rows_a": 519,
+        "rows_b": 519,
+        "different_values": 0,
+        "max_numeric_diff": {},
+        "examples": [],
+        "verdict": "identical"
+      },
+      "Q4": {
+        "rows_a": 6,
+        "rows_b": 6,
+        "different_values": 0,
+        "max_numeric_diff": {},
+        "examples": [],
+        "verdict": "identical"
+      },
+      "Q5": {
+        "rows_a": 100,
+        "rows_b": 100,
+        "different_values": 0,
+        "max_numeric_diff": {},
+        "examples": [],
+        "verdict": "identical"
+      },
+      "Q6": {
+        "rows_a": 1,
+        "rows_b": 1,
+        "different_values": 0,
+        "max_numeric_diff": {},
+        "examples": [],
+        "verdict": "identical"
+      },
+      "Q7": {
+        "rows_a": 3,
+        "rows_b": 3,
+        "different_values": 0,
+        "max_numeric_diff": {},
+        "examples": [],
+        "verdict": "identical"
+      }
+    },
+    "optimized": {
+      "Q1": {
+        "rows_a": 1,
+        "rows_b": 1,
+        "different_values": 0,
+        "max_numeric_diff": {},
+        "examples": [],
+        "verdict": "identical"
+      },
+      "Q2": {
+        "rows_a": 170,
+        "rows_b": 170,
+        "different_values": 0,
+        "max_numeric_diff": {},
+        "examples": [],
+        "verdict": "identical"
+      },
+      "Q3": {
+        "rows_a": 519,
+        "rows_b": 519,
+        "different_values": 0,
+        "max_numeric_diff": {},
+        "examples": [],
+        "verdict": "identical"
+      },
+      "Q4": {
+        "rows_a": 6,
+        "rows_b": 6,
+        "different_values": 0,
+        "max_numeric_diff": {
+          "coefficient_of_variation": 1.4083070709602907e-07,
+          "std_dev_gbp": 2.2737367544323206e-13
+        },
+        "examples": [],
+        "verdict": "equal within numeric tolerance"
+      },
+      "Q5": {
+        "rows_a": 100,
+        "rows_b": 100,
+        "different_values": 0,
+        "max_numeric_diff": {},
+        "examples": [],
+        "verdict": "identical"
+      },
+      "Q6": {
+        "rows_a": 1,
+        "rows_b": 1,
+        "different_values": 0,
+        "max_numeric_diff": {},
+        "examples": [],
+        "verdict": "identical"
+      },
+      "Q7": {
+        "rows_a": 3,
+        "rows_b": 3,
+        "different_values": 0,
+        "max_numeric_diff": {},
+        "examples": [],
+        "verdict": "identical"
+      }
+    }
+  },
+  "data_unchanged": true
+}
