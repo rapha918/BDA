@@ -237,7 +237,7 @@ def bench_dml(conn, cur, repeat, n_ops, n_orders, seed):
 def _dml_runs(conn, cur, runs, repeat, n_ops, n_orders, rng, base_date,
               order_ids, line_ids, products, user_ids, country_ids):
     for rep in range(repeat):
-        # --- insert: order + 5 lines + invoice per operation
+        # insert: order + 5 lines + invoice per operation
         t = time.perf_counter()
         for i in range(n_orders):
             picked = rng.sample(products, 5)
@@ -258,7 +258,7 @@ def _dml_runs(conn, cur, runs, repeat, n_ops, n_orders, rng, base_date,
         runs["insert_order_with_5_lines_and_invoice"].append((time.perf_counter() - t, n_orders))
         conn.rollback()
 
-        # --- update an order total (this column is inside the covering index)
+        # update an order total (this column is inside the covering index)
         ids = rng.sample(order_ids, min(n_ops, len(order_ids)))
         t = time.perf_counter()
         for oid in ids:
@@ -267,7 +267,7 @@ def _dml_runs(conn, cur, runs, repeat, n_ops, n_orders, rng, base_date,
         runs["update_order_total"].append((time.perf_counter() - t, len(ids)))
         conn.rollback()
 
-        # --- update a line quantity (also inside a covering index)
+        #  update a line quantity (also inside a covering index)
         ids = rng.sample(line_ids, min(n_ops, len(line_ids)))
         t = time.perf_counter()
         for lid in ids:
@@ -295,7 +295,7 @@ def run_rows(cur, sql):
 
 
 def snapshot(conn, cur, queries, a, tag, plans_dir, store, dml=True):
-    sizes = table_sizes(cur)        # before any DML: rolled back inserts would inflate the sizes
+    sizes = table_sizes(cur)       
     print(f"\n[{tag.upper()}] queries")
     q = bench_queries(cur, queries, a.repeat, tag, plans_dir, store)
     d = None
@@ -515,9 +515,9 @@ def main():
             res["optimized"] = snapshot(conn, cur, optimized, a, "optimized", plans, store, dml=False)
         finished = True
     finally:
-        conn.rollback()                 # DDL below would otherwise COMMIT open changes
+        conn.rollback()                 
         if not finished and not a.keep_indexes:
-            restore_baseline(conn, cur, indexes)      # the run failed half way
+            restore_baseline(conn, cur, indexes)    
 
     res["indexes_added"] = indexes
     res["comparison"] = {}
