@@ -384,8 +384,8 @@ q7 = [
     {"$project": {
         "_id": 0,
         "city": "$_id",
-        "distance_km": {"$round": ["$distance_km", 2]},
-        "registered_customers": {"$size": "$customers"},
+        "distance_km": 1,
+        "customer_count": {"$size": "$customers"},
     }},
     {"$sort": {"distance_km": 1, "city": 1}},
 ]

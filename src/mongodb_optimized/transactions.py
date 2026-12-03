@@ -191,10 +191,23 @@ transaction_results = {}
 
 
 # --------------------------------------------------
+# Cleanup helper (keeps DB clean after Scenario 1)
+# --------------------------------------------------
+
+def cleanup_order(order_id, product_list):
+    if order_id is None:
+        return
+    orders.delete_one({"_id": order_id})
+    for stock_code, quantity in product_list:
+        products.update_one({"_id": stock_code}, {"$inc": {"stock": quantity}})
+    print(f"[Cleanup] Removed test order {order_id} and restored product stock.")
+
+
+# --------------------------------------------------
 # Run a transaction
 # --------------------------------------------------
 
-def run_transaction(description, product_list, expected="success"):
+def run_transaction(description, user_id, country_id, order_date, product_list, expected="success"):
     before = get_database_snapshot()
     start = time.perf_counter()
 
@@ -206,9 +219,9 @@ def run_transaction(description, product_list, expected="success"):
         with client.start_session() as session:
             with session.start_transaction():
                 order_id = create_order(
-                    user_id=17419,
-                    country_id=2,
-                    order_date=datetime(2026, 11, 20, 8, 32),
+                    user_id=user_id,
+                    country_id=country_id,
+                    order_date=order_date,
                     product_list=product_list,
                     session=session
                 )
@@ -243,30 +256,41 @@ def run_transaction(description, product_list, expected="success"):
         "seconds": seconds
     }
 
+    return order_id
+
 
 # --------------------------------------------------
-# Scenario 1 - Successful transaction
+# Scenario 1 - Successful transaction (with cleanup)
 # --------------------------------------------------
 
 def scenario_1():
-    run_transaction(
+    items = [
+        ("10135", 2),
+        ("21661", 4),
+        ("23152", 6)
+    ]
+    order_id = run_transaction(
         "SCENARIO 1 - Valid order",
-        [
-            ("10135", 2),
-            ("21661", 4),
-            ("23152", 6)
-        ]
+        user_id=17419,
+        country_id=2,
+        order_date=datetime(2026, 11, 20, 8, 32),
+        product_list=items,
+        expected="success"
     )
+    cleanup_order(order_id, items)
 
 
 # --------------------------------------------------
-# Scenario 2 - Insufficient stock
+# Scenario 2 - Insufficient stock (User 17430, Country 30)
 # --------------------------------------------------
 
 def scenario_2():
     run_transaction(
         "SCENARIO 2 - Insufficient stock",
-        [
+        user_id=17430,
+        country_id=30,
+        order_date=datetime(2026, 11, 24, 9, 5),
+        product_list=[
             ("20772", 1200)
         ],
         expected="failure"
@@ -288,7 +312,10 @@ def scenario_3():
 
     run_transaction(
         "SCENARIO 3 - Third product insufficient stock",
-        [
+        user_id=17419,
+        country_id=2,
+        order_date=datetime(2026, 11, 20, 8, 32),
+        product_list=[
             ("10135", 2),
             ("21661", 4),
             ("23152", unavailable_quantity)
@@ -304,7 +331,10 @@ def scenario_3():
 def scenario_4():
     run_transaction(
         "SCENARIO 4 - Non-existent product",
-        [
+        user_id=17419,
+        country_id=2,
+        order_date=datetime(2026, 11, 20, 8, 32),
+        product_list=[
             ("10135", 2),
             ("21661", 4),
             ("NO-SUCH-PRODUCT", 6)

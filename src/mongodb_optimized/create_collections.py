@@ -196,6 +196,15 @@ db["orders"].create_index(
     name="idx_orders_items_stock_code"
 )
 
+# Compound index for Q3, Q4, Q5, Q6 (filter by canceled + order_date range)
+db["orders"].create_index(
+    [("canceled", 1), ("order_date", 1)],
+    name="idx_orders_canceled_date"
+)
+
+# Index for Q7 (lookup country by name)
+db["countries"].create_index("name", name="idx_countries_name")
+
 
 # ----------------------------------------------------------------------
 # Verify collections and indexes

@@ -169,8 +169,14 @@ q5 = [
         "increase_pp": {"$subtract": ["$pairs.curr.share", "$pairs.prev.share"]},
     }},
     {"$match": {"increase_pp": {"$gt": 0}}},
-    {"$sort": {"increase_pp": -1, "stock_code": 1}},
-    {"$limit": 10},
+    {"$sort": {"curr_month": 1, "increase_pp": -1, "stock_code": 1}},
+    {"$group": {
+        "_id": "$curr_month",
+        "products": {"$push": "$$ROOT"},
+    }},
+    {"$project": {"products": {"$slice": ["$products", 10]}}},
+    {"$unwind": "$products"},
+    {"$replaceRoot": {"newRoot": "$products"}},
     {"$lookup": {"from": "products", "localField": "stock_code", "foreignField": "_id", "as": "prod"}},
     {"$unwind": "$prod"},
     {"$project": {
@@ -182,6 +188,7 @@ q5 = [
         "share_curr": 1,
         "increase_pp": 1,
     }},
+    {"$sort": {"curr_month": 1, "increase_pp": -1, "stock_code": 1}},
 ]
 
 
