@@ -1,22 +1,22 @@
 {
-  "INSERT - create a new order with 3 lines and its invoice": {
+  "operation 1": {
     "result": "ROLLED BACK (dry run)",
-    "seconds": 0.1922
+    "seconds": 0.3082
   },
-  "UPDATE quantity - change the quantity of a product in an order": {
+  "operation 2": {
     "result": "ROLLED BACK (dry run)",
-    "seconds": 0.1774
+    "seconds": 0.4037
   },
-  "UPDATE location - change the location of a user": {
+  "operation 3": {
     "result": "ROLLED BACK (dry run)",
-    "seconds": 0.1755
+    "seconds": 0.3396
   },
-  "UPDATE cancel - cancel an order": {
+  "operation 4": {
     "result": "ROLLED BACK (dry run)",
-    "seconds": 0.1781
+    "seconds": 0.3176
   },
-  "DELETE - delete an order and its associated data": {
+  "operation 5": {
     "result": "ROLLED BACK (dry run)",
-    "seconds": 0.1735
+    "seconds": 0.2352
   }
 }

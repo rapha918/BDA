@@ -4,20 +4,20 @@
         "ok": true,
         "verdict": "PASSED - transaction committed",
         "error": null,
-        "order_id": 5668,
+        "order_id": 5667,
         "before": {
             "orders": 5666,
-            "item_lines": 99965,
+            "item_lines": 100000,
             "invoices": 5666,
             "total_stock": 18867102
         },
         "after": {
             "orders": 5667,
-            "item_lines": 99968,
+            "item_lines": 100003,
             "invoices": 5667,
             "total_stock": 18867090
         },
-        "seconds": 0.0489
+        "seconds": 0.0084
     },
     "SCENARIO 2 - Insufficient stock": {
         "expected": "failure",
@@ -26,38 +26,38 @@
         "error": "Insufficient stock for product 20772. Available: 1197, requested: 1200.",
         "order_id": null,
         "before": {
-            "orders": 5667,
-            "item_lines": 99968,
-            "invoices": 5667,
-            "total_stock": 18867090
+            "orders": 5666,
+            "item_lines": 100000,
+            "invoices": 5666,
+            "total_stock": 18867102
         },
         "after": {
-            "orders": 5667,
-            "item_lines": 99968,
-            "invoices": 5667,
-            "total_stock": 18867090
+            "orders": 5666,
+            "item_lines": 100000,
+            "invoices": 5666,
+            "total_stock": 18867102
         },
-        "seconds": 0.0524
+        "seconds": 0.0021
     },
     "SCENARIO 3 - Third product insufficient stock": {
         "expected": "failure",
         "ok": true,
         "verdict": "PASSED - transaction rolled back",
-        "error": "Insufficient stock for product 23152. Available: 8987, requested: 8988.",
+        "error": "Insufficient stock for product 23152. Available: 8993, requested: 8994.",
         "order_id": null,
         "before": {
-            "orders": 5667,
-            "item_lines": 99968,
-            "invoices": 5667,
-            "total_stock": 18867090
+            "orders": 5666,
+            "item_lines": 100000,
+            "invoices": 5666,
+            "total_stock": 18867102
         },
         "after": {
-            "orders": 5667,
-            "item_lines": 99968,
-            "invoices": 5667,
-            "total_stock": 18867090
+            "orders": 5666,
+            "item_lines": 100000,
+            "invoices": 5666,
+            "total_stock": 18867102
         },
-        "seconds": 0.0036
+        "seconds": 0.0035
     },
     "SCENARIO 4 - Non-existent product": {
         "expected": "failure",
@@ -66,17 +66,17 @@
         "error": "Product NO-SUCH-PRODUCT does not exist.",
         "order_id": null,
         "before": {
-            "orders": 5667,
-            "item_lines": 99968,
-            "invoices": 5667,
-            "total_stock": 18867090
+            "orders": 5666,
+            "item_lines": 100000,
+            "invoices": 5666,
+            "total_stock": 18867102
         },
         "after": {
-            "orders": 5667,
-            "item_lines": 99968,
-            "invoices": 5667,
-            "total_stock": 18867090
+            "orders": 5666,
+            "item_lines": 100000,
+            "invoices": 5666,
+            "total_stock": 18867102
         },
-        "seconds": 0.0019
+        "seconds": 0.0032
     }
 }

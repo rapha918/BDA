@@ -1,3 +1,3 @@
--> Sort: p.stock, p.stock_code  (cost=346 rows=3419) (actual time=0.489..0.493 rows=170 loops=1)
-    -> Filter: (p.stock < 1500)  (cost=346 rows=3419) (actual time=0.0118..0.448 rows=170 loops=1)
-        -> Table scan on p  (cost=346 rows=3419) (actual time=0.0107..0.342 rows=3419 loops=1)
+-> Sort: p.stock, p.stock_code  (cost=346 rows=3419) (actual time=0.61..0.615 rows=170 loops=1)
+    -> Filter: (p.stock < 1500)  (cost=346 rows=3419) (actual time=0.0159..0.557 rows=170 loops=1)
+        -> Table scan on p  (cost=346 rows=3419) (actual time=0.0144..0.457 rows=3419 loops=1)

@@ -5,6 +5,7 @@ invoices,PRIMARY,True,invoice_no
 invoices,idx_invoices_total,False,total_amount
 invoices,uq_invoices_order,True,order_id
 locations,PRIMARY,True,location_id
+locations,idx_locations_coordinates,False,coordinates
 locations,uq_locations_country_city,True,"country_id, city"
 order_lines,PRIMARY,True,line_id
 order_lines,fk_lines_product,False,stock_code
