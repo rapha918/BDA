@@ -126,7 +126,7 @@ orders_validator = {
                         "unit_price": {
                             "bsonType": "decimal",
                             "minimum": 0,
-                            "exclusiveMinimum": True    
+                            "exclusiveMinimum": True
                         }
                     }
                 }
@@ -176,38 +176,7 @@ for name, validator in validators.items():
 
 
 # ----------------------------------------------------------------------
-# Create indexes
-# ----------------------------------------------------------------------
-
-db["users"].create_index("location_id", name="idx_users_location")
-
-db["locations"].create_index("country_id", name="idx_locations_country")
-
-db["orders"].create_index(
-    "user.user_id",
-    name="idx_orders_user"
-)
-
-db["orders"].create_index("order_date", name="idx_orders_date")
-
-# Multikey index: items is an array of embedded documents
-db["orders"].create_index(
-    "items.stock_code",
-    name="idx_orders_items_stock_code"
-)
-
-# Compound index for Q3, Q4, Q5, Q6 (filter by canceled + order_date range)
-db["orders"].create_index(
-    [("canceled", 1), ("order_date", 1)],
-    name="idx_orders_canceled_date"
-)
-
-# Index for Q7 (lookup country by name)
-db["countries"].create_index("name", name="idx_countries_name")
-
-
-# ----------------------------------------------------------------------
-# Verify collections and indexes
+# Verify collections (only default _id_ indexes exist at this stage)
 # ----------------------------------------------------------------------
 
 print("\nCollections:")

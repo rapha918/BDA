@@ -1,0 +1,560 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "online_retail.countries",
+          "parsedQuery": {
+            "name": {
+              "$eq": "United Kingdom"
+            }
+          },
+          "indexFilterSet": false,
+          "queryHash": "7CE7742C",
+          "planCacheShapeHash": "7CE7742C",
+          "planCacheKey": "2BBBE7E4",
+          "optimizationTimeMillis": 0,
+          "optimizationTimeMicros": 188,
+          "cursorType": "regular",
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "EXPRESS_IXSCAN",
+            "keyPattern": {
+              "name": 1
+            },
+            "indexName": "uq_countries_name",
+            "projection": {
+              "_id": 1
+            },
+            "projectionCovered": false
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 1,
+          "executionTimeMillis": 2,
+          "executionTimeMicros": 2204,
+          "totalKeysExamined": 1,
+          "totalDocsExamined": 1,
+          "executionStages": {
+            "isCached": false,
+            "stage": "EXPRESS_IXSCAN",
+            "keyPattern": {
+              "name": 1
+            },
+            "indexName": "uq_countries_name",
+            "projection": {
+              "_id": 1
+            },
+            "projectionCovered": false,
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "keysExamined": 1,
+            "docsExamined": 1
+          }
+        }
+      },
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 0
+    },
+    {
+      "$lookup": {
+        "from": "locations",
+        "as": "uk_locs",
+        "localField": "_id",
+        "foreignField": "country_id"
+      },
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 1,
+      "totalDocsExamined": 10,
+      "totalKeysExamined": 10,
+      "collectionScans": 0,
+      "indexesUsed": [
+        "uq_locations_country_city"
+      ],
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$addFields": {
+        "manchester": {
+          "$arrayElemAt": [
+            {
+              "$filter": {
+                "input": "$uk_locs",
+                "as": "loc",
+                "cond": {
+                  "$eq": [
+                    "$$loc.city",
+                    {
+                      "$const": "Manchester"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "$const": 0
+            }
+          ]
+        }
+      },
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 1,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$unwind": {
+        "path": "$uk_locs"
+      },
+      "nReturned": 10,
+      "executionTimeMillisEstimate": 1
+    },
+    {
+      "$match": {
+        "$and": [
+          {
+            "uk_locs.city": {
+              "$not": {
+                "$eq": "Manchester"
+              }
+            }
+          },
+          {
+            "uk_locs.latitude": {
+              "$not": {
+                "$eq": null
+              }
+            }
+          },
+          {
+            "uk_locs.longitude": {
+              "$not": {
+                "$eq": null
+              }
+            }
+          }
+        ]
+      },
+      "nReturned": 9,
+      "executionTimeMillisEstimate": 1,
+      "expressionEvaluationPeakMemoryBytes": 512
+    },
+    {
+      "$addFields": {
+        "dlat": {
+          "$degreesToRadians": [
+            {
+              "$subtract": [
+                "$uk_locs.latitude",
+                "$manchester.latitude"
+              ]
+            }
+          ]
+        },
+        "dlon": {
+          "$degreesToRadians": [
+            {
+              "$subtract": [
+                "$uk_locs.longitude",
+                "$manchester.longitude"
+              ]
+            }
+          ]
+        },
+        "lat1": {
+          "$degreesToRadians": [
+            "$manchester.latitude"
+          ]
+        },
+        "lat2": {
+          "$degreesToRadians": [
+            "$uk_locs.latitude"
+          ]
+        }
+      },
+      "nReturned": 9,
+      "executionTimeMillisEstimate": 1,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$addFields": {
+        "a": {
+          "$add": [
+            {
+              "$pow": [
+                {
+                  "$sin": [
+                    {
+                      "$divide": [
+                        "$dlat",
+                        {
+                          "$const": 2
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$const": 2
+                }
+              ]
+            },
+            {
+              "$multiply": [
+                {
+                  "$cos": [
+                    "$lat1"
+                  ]
+                },
+                {
+                  "$cos": [
+                    "$lat2"
+                  ]
+                },
+                {
+                  "$pow": [
+                    {
+                      "$sin": [
+                        {
+                          "$divide": [
+                            "$dlon",
+                            {
+                              "$const": 2
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "$const": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "nReturned": 9,
+      "executionTimeMillisEstimate": 1,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$addFields": {
+        "distance_km": {
+          "$multiply": [
+            {
+              "$const": 12742.0
+            },
+            {
+              "$asin": [
+                {
+                  "$sqrt": [
+                    "$a"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "nReturned": 9,
+      "executionTimeMillisEstimate": 1,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$match": {
+        "distance_km": {
+          "$lte": 100
+        }
+      },
+      "nReturned": 3,
+      "executionTimeMillisEstimate": 1,
+      "expressionEvaluationPeakMemoryBytes": 512
+    },
+    {
+      "$lookup": {
+        "from": "users",
+        "as": "city_users",
+        "localField": "uk_locs._id",
+        "foreignField": "location_id"
+      },
+      "nReturned": 3,
+      "executionTimeMillisEstimate": 2,
+      "totalDocsExamined": 217,
+      "totalKeysExamined": 217,
+      "collectionScans": 0,
+      "indexesUsed": [
+        "idx_users_location"
+      ],
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$project": {
+        "distance_km": true,
+        "city": "$uk_locs.city",
+        "customer_count": {
+          "$size": [
+            "$city_users"
+          ]
+        },
+        "_id": false
+      },
+      "nReturned": 3,
+      "executionTimeMillisEstimate": 2,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$match": {
+        "customer_count": {
+          "$gt": 0
+        }
+      },
+      "nReturned": 3,
+      "executionTimeMillisEstimate": 2,
+      "expressionEvaluationPeakMemoryBytes": 512
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "distance_km": 1,
+          "city": 1
+        }
+      },
+      "totalDataSizeSortedBytesEstimate": 1047,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 3,
+      "executionTimeMillisEstimate": 2,
+      "peakTrackedMemBytes": 1047
+    }
+  ],
+  "queryShapeHash": "1620876A6AF2042D8FFC1A4F0F8806AAA19A7057EDE77E04C2D521318943F10B",
+  "peakTrackedMemBytes": 2583,
+  "serverInfo": {
+    "host": "LAPTOP-BCMMUCP1",
+    "port": 27017,
+    "version": "9.0.2",
+    "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "command": {
+    "aggregate": "countries",
+    "pipeline": [
+      {
+        "$match": {
+          "name": "United Kingdom"
+        }
+      },
+      {
+        "$lookup": {
+          "from": "locations",
+          "localField": "_id",
+          "foreignField": "country_id",
+          "as": "uk_locs"
+        }
+      },
+      {
+        "$addFields": {
+          "manchester": {
+            "$arrayElemAt": [
+              {
+                "$filter": {
+                  "input": "$uk_locs",
+                  "as": "loc",
+                  "cond": {
+                    "$eq": [
+                      "$$loc.city",
+                      "Manchester"
+                    ]
+                  }
+                }
+              },
+              0
+            ]
+          }
+        }
+      },
+      {
+        "$unwind": "$uk_locs"
+      },
+      {
+        "$match": {
+          "uk_locs.city": {
+            "$ne": "Manchester"
+          },
+          "uk_locs.latitude": {
+            "$ne": null
+          },
+          "uk_locs.longitude": {
+            "$ne": null
+          }
+        }
+      },
+      {
+        "$addFields": {
+          "dlat": {
+            "$degreesToRadians": {
+              "$subtract": [
+                "$uk_locs.latitude",
+                "$manchester.latitude"
+              ]
+            }
+          },
+          "dlon": {
+            "$degreesToRadians": {
+              "$subtract": [
+                "$uk_locs.longitude",
+                "$manchester.longitude"
+              ]
+            }
+          },
+          "lat1": {
+            "$degreesToRadians": "$manchester.latitude"
+          },
+          "lat2": {
+            "$degreesToRadians": "$uk_locs.latitude"
+          }
+        }
+      },
+      {
+        "$addFields": {
+          "a": {
+            "$add": [
+              {
+                "$pow": [
+                  {
+                    "$sin": {
+                      "$divide": [
+                        "$dlat",
+                        2
+                      ]
+                    }
+                  },
+                  2
+                ]
+              },
+              {
+                "$multiply": [
+                  {
+                    "$cos": "$lat1"
+                  },
+                  {
+                    "$cos": "$lat2"
+                  },
+                  {
+                    "$pow": [
+                      {
+                        "$sin": {
+                          "$divide": [
+                            "$dlon",
+                            2
+                          ]
+                        }
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$addFields": {
+          "distance_km": {
+            "$multiply": [
+              12742.0,
+              {
+                "$asin": {
+                  "$sqrt": "$a"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$match": {
+          "distance_km": {
+            "$lte": 100
+          }
+        }
+      },
+      {
+        "$lookup": {
+          "from": "users",
+          "localField": "uk_locs._id",
+          "foreignField": "location_id",
+          "as": "city_users"
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "city": "$uk_locs.city",
+          "distance_km": 1,
+          "customer_count": {
+            "$size": "$city_users"
+          }
+        }
+      },
+      {
+        "$match": {
+          "customer_count": {
+            "$gt": 0
+          }
+        }
+      },
+      {
+        "$sort": {
+          "distance_km": 1,
+          "city": 1
+        }
+      }
+    ],
+    "cursor": {},
+    "allowDiskUse": true,
+    "$db": "online_retail"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796421809,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796421809,
+      "i": 3
+    }
+  }
+}

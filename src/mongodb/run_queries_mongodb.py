@@ -28,8 +28,9 @@ def run_query(title, collection, pipeline, limit_print=10):
 # Q1: Highest total amount recorded on a single invoice (GBP)
 # ======================================================================
 q1 = [
-    {"$group": {"_id": None, "highest_invoice_amount": {"$max": "$total_amount"}}},
-    {"$project": {"_id": 0, "highest_invoice_amount": {"$toDouble": "$highest_invoice_amount"}}},
+    {"$sort": {"total_amount": -1}}, 
+    {"$limit": 1},
+    {"$project": {"_id": 0, "highest_invoice_amount": {"$toDouble": "$total_amount"}}},
 ]
 
 
@@ -71,7 +72,7 @@ q3 = [
 q4 = [
     {"$match": {
         "canceled": False,
-        "order_date": {"$gte": DATE_JAN_2011, "$lt": DATE_DEC_2011},
+        # no date restriction (same as MySQL Q4)
     }},
     {"$lookup": {"from": "invoices", "localField": "_id", "foreignField": "order_id", "as": "inv"}},
     {"$unwind": "$inv"},
@@ -198,7 +199,7 @@ q5 = [
 q6 = [
     {"$match": {
         "canceled": False,
-        "order_date": {"$gte": DATE_JAN_2011, "$lt": DATE_DEC_2011},
+        "order_date": {"$lt": DATE_DEC_2011},  # full history before 1 Dec 2011 (same as MySQL Q6)
     }},
     {"$group": {
         "_id": "$user_id",

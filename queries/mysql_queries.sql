@@ -61,6 +61,8 @@ ORDER BY avg_invoice_value_gbp DESC, c.name ASC;
 --     with the largest positive increase in merchandise-revenue share
 --     compared with the previous month. January supplies the baseline.
 --     Product revenue = SUM(quantity * unit_price) over non-cancelled orders.
+--     Only merchandise: stock codes starting with a digit (postage, manual
+--     adjustments, discounts, fees and charges are not products).
 --     Monthly total revenue includes all product merchandise before applying
 --     the requirement of at least 10 distinct orders in each compared month.
 --     Increase is measured in percentage points.
@@ -76,6 +78,7 @@ WITH merch AS (
     WHERE o.canceled = 0
       AND o.order_date >= '2011-01-01'
       AND o.order_date <  '2011-12-01'
+      AND l.stock_code REGEXP '^[0-9]'   -- merchandise only (excludes POST, M, D, C2, DOT, CRUK, BANK CHARGES)
 ),
 month_total AS (
     SELECT sales_month,

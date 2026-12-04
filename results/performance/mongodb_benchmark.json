@@ -1,0 +1,330 @@
+{
+  "database": "online_retail",
+  "mongodb": "9.0.2",
+  "date": "2026-12-04T22:03:31",
+  "method": "explain(executionStats) + 1 timed run per query and phase",
+  "automatic_indexes": {
+    "countries": [
+      "_id_",
+      "uq_countries_name"
+    ],
+    "locations": [
+      "_id_",
+      "uq_locations_country_city"
+    ],
+    "users": [
+      "_id_"
+    ],
+    "products": [
+      "_id_"
+    ],
+    "orders": [
+      "_id_"
+    ],
+    "invoices": [
+      "_id_",
+      "uq_invoices_order"
+    ],
+    "order_lines": [
+      "_id_"
+    ]
+  },
+  "indexes_added": [
+    {
+      "collection": "invoices",
+      "keys": [
+        [
+          "total_amount",
+          -1
+        ]
+      ],
+      "name": "idx_invoices_total",
+      "why": "Q1: MAX(total_amount) is read from the end of the index."
+    },
+    {
+      "collection": "products",
+      "keys": [
+        [
+          "stock",
+          1
+        ]
+      ],
+      "name": "idx_products_stock",
+      "why": "Q2: stock < 1500, already sorted by stock."
+    },
+    {
+      "collection": "orders",
+      "keys": [
+        [
+          "canceled",
+          1
+        ],
+        [
+          "order_date",
+          1
+        ]
+      ],
+      "name": "idx_orders_canceled_date",
+      "why": "Q3, Q5, Q6: canceled = false (equality) and a date range."
+    },
+    {
+      "collection": "orders",
+      "keys": [
+        [
+          "user_id",
+          1
+        ],
+        [
+          "order_date",
+          -1
+        ]
+      ],
+      "name": "idx_orders_user_date",
+      "why": "Not used by Q1-Q7 (kept to show in the plans that an unused index only costs space)."
+    },
+    {
+      "collection": "locations",
+      "keys": [
+        [
+          "country_id",
+          1
+        ],
+        [
+          "city",
+          1
+        ]
+      ],
+      "name": "idx_locations_country_city",
+      "why": "Q7: $lookup of the locations of a country."
+    },
+    {
+      "collection": "order_lines",
+      "keys": [
+        [
+          "order_id",
+          1
+        ]
+      ],
+      "name": "idx_lines_order",
+      "why": "Q5: $lookup orders -> order_lines (without it, each lookup scans 100,000 lines)."
+    },
+    {
+      "collection": "invoices",
+      "keys": [
+        [
+          "order_id",
+          1
+        ]
+      ],
+      "name": "idx_invoices_order",
+      "why": "Q4: $lookup orders -> invoices."
+    },
+    {
+      "collection": "users",
+      "keys": [
+        [
+          "location_id",
+          1
+        ]
+      ],
+      "name": "idx_users_location",
+      "why": "Q7: $lookup locations -> users."
+    }
+  ],
+  "index_storage_kb": {
+    "baseline": 4904.0,
+    "indexed": 5784.0
+  },
+  "baseline": {
+    "Q1": {
+      "rows": 1,
+      "ms": 2.13,
+      "plan": {
+        "scan": "COLLSCAN",
+        "indexes_used": [],
+        "docs_examined": 5666,
+        "keys_examined": 0,
+        "collection_scans": 0
+      }
+    },
+    "Q2": {
+      "rows": 170,
+      "ms": 1.75,
+      "plan": {
+        "scan": "COLLSCAN",
+        "indexes_used": [],
+        "docs_examined": 3419,
+        "keys_examined": 0,
+        "collection_scans": 0
+      }
+    },
+    "Q3": {
+      "rows": 519,
+      "ms": 11.81,
+      "plan": {
+        "scan": "COLLSCAN",
+        "indexes_used": [
+          "_id_"
+        ],
+        "docs_examined": 6185,
+        "keys_examined": 519,
+        "collection_scans": 0
+      }
+    },
+    "Q4": {
+      "rows": 6,
+      "ms": 263.27,
+      "plan": {
+        "scan": "COLLSCAN",
+        "indexes_used": [
+          "_id_",
+          "uq_invoices_order"
+        ],
+        "docs_examined": 10430,
+        "keys_examined": 4764,
+        "collection_scans": 0
+      }
+    },
+    "Q5": {
+      "rows": 100,
+      "ms": 140204.38,
+      "plan": {
+        "scan": "COLLSCAN",
+        "indexes_used": [
+          "_id_"
+        ],
+        "docs_examined": 422205766,
+        "keys_examined": 100,
+        "collection_scans": 4222
+      }
+    },
+    "Q6": {
+      "rows": 1,
+      "ms": 10.3,
+      "plan": {
+        "scan": "COLLSCAN",
+        "indexes_used": [
+          "_id_"
+        ],
+        "docs_examined": 5669,
+        "keys_examined": 3,
+        "collection_scans": 0
+      }
+    },
+    "Q7": {
+      "rows": 3,
+      "ms": 3.28,
+      "plan": {
+        "scan": "",
+        "indexes_used": [
+          "uq_countries_name",
+          "uq_locations_country_city"
+        ],
+        "docs_examined": 7424,
+        "keys_examined": 11,
+        "collection_scans": 3
+      }
+    }
+  },
+  "indexed": {
+    "Q1": {
+      "rows": 1,
+      "ms": 0.58,
+      "plan": {
+        "scan": "IXSCAN",
+        "indexes_used": [
+          "idx_invoices_total"
+        ],
+        "docs_examined": 0,
+        "keys_examined": 1,
+        "collection_scans": 0
+      }
+    },
+    "Q2": {
+      "rows": 170,
+      "ms": 1.31,
+      "plan": {
+        "scan": "IXSCAN",
+        "indexes_used": [
+          "idx_products_stock"
+        ],
+        "docs_examined": 170,
+        "keys_examined": 170,
+        "collection_scans": 0
+      }
+    },
+    "Q3": {
+      "rows": 519,
+      "ms": 32.57,
+      "plan": {
+        "scan": "IXSCAN",
+        "indexes_used": [
+          "_id_",
+          "idx_orders_canceled_date"
+        ],
+        "docs_examined": 1199,
+        "keys_examined": 1199,
+        "collection_scans": 0
+      }
+    },
+    "Q4": {
+      "rows": 6,
+      "ms": 270.33,
+      "plan": {
+        "scan": "IXSCAN",
+        "indexes_used": [
+          "_id_",
+          "idx_orders_canceled_date",
+          "uq_invoices_order"
+        ],
+        "docs_examined": 9521,
+        "keys_examined": 9521,
+        "collection_scans": 0
+      }
+    },
+    "Q5": {
+      "rows": 100,
+      "ms": 873.69,
+      "plan": {
+        "scan": "IXSCAN",
+        "indexes_used": [
+          "_id_",
+          "idx_lines_order",
+          "idx_orders_canceled_date"
+        ],
+        "docs_examined": 91898,
+        "keys_examined": 91898,
+        "collection_scans": 0
+      }
+    },
+    "Q6": {
+      "rows": 1,
+      "ms": 12.11,
+      "plan": {
+        "scan": "IXSCAN",
+        "indexes_used": [
+          "_id_",
+          "idx_orders_canceled_date"
+        ],
+        "docs_examined": 4550,
+        "keys_examined": 4550,
+        "collection_scans": 0
+      }
+    },
+    "Q7": {
+      "rows": 3,
+      "ms": 1.58,
+      "plan": {
+        "scan": "",
+        "indexes_used": [
+          "idx_users_location",
+          "uq_countries_name",
+          "uq_locations_country_city"
+        ],
+        "docs_examined": 228,
+        "keys_examined": 228,
+        "collection_scans": 0
+      }
+    }
+  }
+}

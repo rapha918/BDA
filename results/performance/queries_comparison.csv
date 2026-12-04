@@ -1,0 +1,8 @@
+query,rows_mysql,rows_mongodb,rows_mongodb_optimized,mysql_baseline_ms,mysql_indexed_ms,mysql_rewritten_ms,mongodb_baseline_ms,mongodb_indexed_ms,mongodb_scan_indexed,mongodb_docs_examined_baseline,mongodb_docs_examined_indexed,mongodb_opt_baseline_ms,mongodb_opt_indexed_ms,mongodb_opt_scan_indexed,mongodb_opt_docs_examined_indexed
+Q1,1,1,1,0.788,0.076,0.076,2.13,0.58,IXSCAN,5666,0,2.5,5.47,COLLSCAN,5666
+Q2,170,170,170,0.881,0.239,0.28,1.75,1.31,IXSCAN,3419,170,1.82,1.81,IXSCAN,170
+Q3,519,519,519,2.58,1.791,1.832,11.81,32.57,IXSCAN,6185,1199,4.9,9.86,IXSCAN,680
+Q4,6,6,6,10.5,11.602,2.064,263.27,270.33,IXSCAN,10430,9521,4.6,10.79,IXSCAN,4757
+Q5,100,100,100,1014.698,771.937,355.79,140204.38,873.69,IXSCAN,422205766,91898,413.67,444.54,IXSCAN,4221
+Q6,1,1,1,4.969,3.604,3.311,10.3,12.11,IXSCAN,5669,4550,17.75,9.34,IXSCAN,4549
+Q7,3,3,3,0.992,0.986,0.967,3.28,1.58,,7424,228,3.53,2.1,IXSCAN,315

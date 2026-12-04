@@ -71,7 +71,7 @@ q3 = [
 q4 = [
     {"$match": {
         "canceled": False,
-        "order_date": {"$gte": DATE_JAN_2011, "$lt": DATE_DEC_2011},
+        # no date restriction (same as MySQL Q4)
     }},
     {"$group": {
         "_id": "$country",
@@ -223,7 +223,7 @@ q5 = [
 q6 = [
     {"$match": {
         "canceled": False,
-        "order_date": {"$gte": DATE_JAN_2011, "$lt": DATE_DEC_2011},
+        "order_date": {"$lt": DATE_DEC_2011},  # full history before 1 Dec 2011 (same as MySQL Q6)
     }},
     {"$group": {
         "_id": "$user.user_id",

@@ -1,0 +1,252 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "online_retail.products",
+          "parsedQuery": {
+            "stock": {
+              "$lt": 1500
+            }
+          },
+          "indexFilterSet": false,
+          "queryHash": "8B3274AB",
+          "planCacheShapeHash": "8B3274AB",
+          "planCacheKey": "736CC979",
+          "optimizationTimeMillis": 0,
+          "optimizationTimeMicros": 115,
+          "cursorType": "regular",
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "SORT",
+            "sortPattern": {
+              "stock": 1,
+              "_id": 1
+            },
+            "memLimit": 104857600,
+            "type": "simple",
+            "inputStage": {
+              "stage": "PROJECTION_SIMPLE",
+              "transformBy": {
+                "_id": 1,
+                "stock": 1
+              },
+              "inputStage": {
+                "stage": "FETCH",
+                "nss": "online_retail.products",
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "nss": "online_retail.products",
+                  "keyPattern": {
+                    "stock": 1
+                  },
+                  "indexName": "idx_products_stock",
+                  "isMultiKey": false,
+                  "multiKeyPaths": {
+                    "stock": []
+                  },
+                  "isUnique": false,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "stock": [
+                      "[-inf, 1500)"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 170,
+          "executionTimeMillis": 0,
+          "executionTimeMicros": 738,
+          "totalKeysExamined": 170,
+          "totalDocsExamined": 170,
+          "executionStages": {
+            "isCached": false,
+            "stage": "SORT",
+            "nReturned": 170,
+            "executionTimeMillisEstimate": 0,
+            "works": 342,
+            "advanced": 170,
+            "needTime": 171,
+            "needYield": 0,
+            "saveState": 4,
+            "restoreState": 3,
+            "isEOF": 1,
+            "sortPattern": {
+              "stock": 1,
+              "_id": 1
+            },
+            "memLimit": 104857600,
+            "type": "simple",
+            "totalDataSizeSorted": 22990,
+            "usedDisk": false,
+            "spills": 0,
+            "spilledRecords": 0,
+            "spilledBytes": 0,
+            "spilledDataStorageSize": 0,
+            "peakTrackedMemBytes": 22990,
+            "inputStage": {
+              "stage": "PROJECTION_SIMPLE",
+              "nReturned": 170,
+              "executionTimeMillisEstimate": 0,
+              "works": 171,
+              "advanced": 170,
+              "needTime": 0,
+              "needYield": 0,
+              "saveState": 4,
+              "restoreState": 3,
+              "isEOF": 1,
+              "transformBy": {
+                "_id": 1,
+                "stock": 1
+              },
+              "inputStage": {
+                "stage": "FETCH",
+                "nReturned": 170,
+                "executionTimeMillisEstimate": 0,
+                "works": 171,
+                "advanced": 170,
+                "needTime": 0,
+                "needYield": 0,
+                "saveState": 4,
+                "restoreState": 3,
+                "isEOF": 1,
+                "nss": "online_retail.products",
+                "docsExamined": 170,
+                "alreadyHasObj": 0,
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "nReturned": 170,
+                  "executionTimeMillisEstimate": 0,
+                  "works": 171,
+                  "advanced": 170,
+                  "needTime": 0,
+                  "needYield": 0,
+                  "saveState": 4,
+                  "restoreState": 3,
+                  "isEOF": 1,
+                  "nss": "online_retail.products",
+                  "keyPattern": {
+                    "stock": 1
+                  },
+                  "indexName": "idx_products_stock",
+                  "isMultiKey": false,
+                  "multiKeyPaths": {
+                    "stock": []
+                  },
+                  "isUnique": false,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "stock": [
+                      "[-inf, 1500)"
+                    ]
+                  },
+                  "keysExamined": 170,
+                  "seeks": 1,
+                  "dupsTested": 0,
+                  "dupsDropped": 0,
+                  "peakTrackedMemBytes": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "nReturned": 170,
+      "executionTimeMillisEstimate": 1
+    },
+    {
+      "$project": {
+        "stock_code": "$_id",
+        "available_units": "$stock",
+        "_id": false
+      },
+      "nReturned": 170,
+      "executionTimeMillisEstimate": 1,
+      "expressionEvaluationPeakMemoryBytes": 0
+    }
+  ],
+  "queryShapeHash": "1B972C892BEEF128968D31964D87FEFBEF807D9967825518EEB2AA65150C86E0",
+  "peakTrackedMemBytes": 22990,
+  "serverInfo": {
+    "host": "LAPTOP-BCMMUCP1",
+    "port": 27017,
+    "version": "9.0.2",
+    "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "command": {
+    "aggregate": "products",
+    "pipeline": [
+      {
+        "$match": {
+          "stock": {
+            "$lt": 1500
+          }
+        }
+      },
+      {
+        "$sort": {
+          "stock": 1,
+          "_id": 1
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "stock_code": "$_id",
+          "available_units": "$stock"
+        }
+      }
+    ],
+    "cursor": {},
+    "allowDiskUse": true,
+    "$db": "online_retail"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796421809,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796421809,
+      "i": 3
+    }
+  }
+}

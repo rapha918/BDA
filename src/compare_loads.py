@@ -19,7 +19,21 @@ def main():
 
     # 1. Check Consistency (Fingerprint)
     print("=== CONSISTENCY CHECK ===")
-    is_consistent = mysql_data["fingerprint"] == mongo_data["fingerprint"]
+    # Compare only the values that both fingerprints have (MySQL also has sum_current_price).
+    # Numbers are compared with a tolerance of 0.005 (rounding of the sums), the rest as text.
+    my_fp, mo_fp = mysql_data["fingerprint"], mongo_data["fingerprint"]
+    is_consistent = True
+    for key in my_fp:
+        if key not in mo_fp:
+            print(f"  (skipped) {key}: only in MySQL")
+            continue
+        a, b = my_fp[key], mo_fp[key]
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+            same = abs(a - b) < 0.005
+        else:
+            same = str(a) == str(b)
+        is_consistent &= same
+        print(f"  {'OK  ' if same else 'DIFF'} {key}: mysql={a} mongodb={b}")
     print(f"Are the data mathematically identical in both engines? {'YES' if is_consistent else 'NO'}\n")
 
     # 2. Compare Data Ingestion Times

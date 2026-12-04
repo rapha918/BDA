@@ -1,0 +1,356 @@
+{
+  "explainVersion": "2",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "online_retail_optimized.orders",
+          "parsedQuery": {
+            "canceled": {
+              "$eq": false
+            }
+          },
+          "indexFilterSet": false,
+          "queryHash": "2AE3E0ED",
+          "planCacheShapeHash": "2AE3E0ED",
+          "planCacheKey": "607D6765",
+          "optimizationTimeMillis": 0,
+          "optimizationTimeMicros": 394,
+          "cursorType": "regular",
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "queryPlan": {
+              "stage": "MATCH",
+              "planNodeId": 4,
+              "filter": {
+                "invoice_count": {
+                  "$gte": 20
+                }
+              },
+              "inputStage": {
+                "stage": "GROUP",
+                "planNodeId": 3,
+                "inputStage": {
+                  "stage": "COLLSCAN",
+                  "planNodeId": 1,
+                  "filter": {
+                    "canceled": {
+                      "$eq": false
+                    }
+                  },
+                  "nss": "online_retail_optimized.orders",
+                  "direction": "forward"
+                }
+              }
+            },
+            "slotBasedPlan": {
+              "slots": "$$RESULT=s14 env: {  }",
+              "stages": "[4] filter {traverseF(s6, lambda(l4.0) { ((move(l4.0) >= 20) ?: false) }, false)} \n[3] project [s14 = newObj(\"_id\", s12, \"invoice_count\", s6, \"average_invoice_value\", s8, \"standard_deviation\", s13)] \n[3] project [s13 = stdDevPopFinalize(s11)] \n[3] group [s12] [s6 = _internalCount::accumulate(s6, 1), s8 = _internalArithmeticAverage::accumulate(s8, s4), s11 = aggStdDev(s4)] spillSlots[s7, s9, s10] mergingExprs[_internalCount::merge(s7), _internalArithmeticAverage::merge(s9), aggMergeStdDevs(s10)] \n[3] project [s12 = (s3 ?: null)] \n[1] filter {traverseF(s5, lambda(l2.0) { ((move(l2.0) == false) ?: false) }, false)} \n[1] scan generic [s1 = record, s2 = recordId] [s3 = country, s4 = total_amount, s5 = canceled] @\"88a74894-2035-40d0-ac52-1c2f53414435\" "
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 6,
+          "executionTimeMillis": 4,
+          "executionTimeMicros": 4983,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 5666,
+          "executionStages": {
+            "stage": "filter",
+            "planNodeId": 4,
+            "nReturned": 6,
+            "executionTimeMillisEstimate": 0,
+            "opens": 1,
+            "closes": 1,
+            "saveState": 2,
+            "restoreState": 1,
+            "isEOF": 1,
+            "numTested": 30,
+            "filter": "traverseF(s6, lambda(l4.0) { ((move(l4.0) >= 20) ?: false) }, false) ",
+            "inputStage": {
+              "stage": "project",
+              "planNodeId": 3,
+              "nReturned": 30,
+              "executionTimeMillisEstimate": 0,
+              "opens": 1,
+              "closes": 1,
+              "saveState": 2,
+              "restoreState": 1,
+              "isEOF": 1,
+              "projections": {
+                "14": "newObj(\"_id\", s12, \"invoice_count\", s6, \"average_invoice_value\", s8, \"standard_deviation\", s13) "
+              },
+              "inputStage": {
+                "stage": "project",
+                "planNodeId": 3,
+                "nReturned": 30,
+                "executionTimeMillisEstimate": 0,
+                "opens": 1,
+                "closes": 1,
+                "saveState": 2,
+                "restoreState": 1,
+                "isEOF": 1,
+                "projections": {
+                  "13": "stdDevPopFinalize(s11) "
+                },
+                "inputStage": {
+                  "stage": "group",
+                  "planNodeId": 3,
+                  "nReturned": 30,
+                  "executionTimeMillisEstimate": 0,
+                  "opens": 1,
+                  "closes": 1,
+                  "saveState": 2,
+                  "restoreState": 1,
+                  "isEOF": 1,
+                  "groupBySlots": [
+                    12
+                  ],
+                  "expressions": {
+                    "6": "_internalCount::accumulate(s6, 1) ",
+                    "8": "_internalArithmeticAverage::accumulate(s8, s4) ",
+                    "11": "aggStdDev(s4) ",
+                    "initExprs": {
+                      "6": null,
+                      "8": null,
+                      "11": null,
+                      "mergingExprs": {
+                        "7": "_internalCount::merge(s7) ",
+                        "9": "_internalArithmeticAverage::merge(s9) ",
+                        "10": "aggMergeStdDevs(s10) "
+                      }
+                    }
+                  },
+                  "usedDisk": false,
+                  "spills": 0,
+                  "spilledBytes": 0,
+                  "spilledRecords": 0,
+                  "spilledDataStorageSize": 0,
+                  "peakTrackedMemBytes": 7680,
+                  "inputStage": {
+                    "stage": "project",
+                    "planNodeId": 3,
+                    "nReturned": 4757,
+                    "executionTimeMillisEstimate": 0,
+                    "opens": 1,
+                    "closes": 2,
+                    "saveState": 2,
+                    "restoreState": 1,
+                    "isEOF": 1,
+                    "projections": {
+                      "12": "(s3 ?: null) "
+                    },
+                    "inputStage": {
+                      "stage": "filter",
+                      "planNodeId": 1,
+                      "nReturned": 4757,
+                      "executionTimeMillisEstimate": 0,
+                      "opens": 1,
+                      "closes": 2,
+                      "saveState": 2,
+                      "restoreState": 1,
+                      "isEOF": 1,
+                      "numTested": 5666,
+                      "filter": "traverseF(s5, lambda(l2.0) { ((move(l2.0) == false) ?: false) }, false) ",
+                      "inputStage": {
+                        "stage": "scan",
+                        "planNodeId": 1,
+                        "nReturned": 5666,
+                        "executionTimeMillisEstimate": 0,
+                        "opens": 1,
+                        "closes": 1,
+                        "saveState": 2,
+                        "restoreState": 1,
+                        "isEOF": 1,
+                        "numReads": 5666,
+                        "recordSlot": 1,
+                        "recordIdSlot": 2,
+                        "scanFieldNames": [
+                          "country",
+                          "total_amount",
+                          "canceled"
+                        ],
+                        "scanFieldSlots": [
+                          3,
+                          4,
+                          5
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nReturned": 6,
+      "executionTimeMillisEstimate": 1
+    },
+    {
+      "$project": {
+        "invoice_count": true,
+        "country": "$_id",
+        "average_invoice_value": {
+          "$convert": {
+            "input": "$average_invoice_value",
+            "to": {
+              "$const": "double"
+            }
+          }
+        },
+        "standard_deviation": {
+          "$convert": {
+            "input": "$standard_deviation",
+            "to": {
+              "$const": "double"
+            }
+          }
+        },
+        "coefficient_of_variation": {
+          "$multiply": [
+            {
+              "$const": 100
+            },
+            {
+              "$divide": [
+                "$standard_deviation",
+                "$average_invoice_value"
+              ]
+            }
+          ]
+        },
+        "_id": false
+      },
+      "nReturned": 6,
+      "executionTimeMillisEstimate": 1,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "average_invoice_value": -1,
+          "country": 1
+        }
+      },
+      "totalDataSizeSortedBytesEstimate": 4474,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 6,
+      "executionTimeMillisEstimate": 1,
+      "peakTrackedMemBytes": 4474
+    }
+  ],
+  "queryShapeHash": "EF5AB42BEC928200DB175BCE93109A16718B585BAD47F30E074E442D24B5694E",
+  "peakTrackedMemBytes": 7680,
+  "serverInfo": {
+    "host": "LAPTOP-BCMMUCP1",
+    "port": 27017,
+    "version": "9.0.2",
+    "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "command": {
+    "aggregate": "orders",
+    "pipeline": [
+      {
+        "$match": {
+          "canceled": false
+        }
+      },
+      {
+        "$group": {
+          "_id": "$country",
+          "invoice_count": {
+            "$sum": 1
+          },
+          "average_invoice_value": {
+            "$avg": "$total_amount"
+          },
+          "standard_deviation": {
+            "$stdDevPop": "$total_amount"
+          }
+        }
+      },
+      {
+        "$match": {
+          "invoice_count": {
+            "$gte": 20
+          }
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "country": "$_id",
+          "invoice_count": 1,
+          "average_invoice_value": {
+            "$toDouble": "$average_invoice_value"
+          },
+          "standard_deviation": {
+            "$toDouble": "$standard_deviation"
+          },
+          "coefficient_of_variation": {
+            "$multiply": [
+              100,
+              {
+                "$divide": [
+                  "$standard_deviation",
+                  "$average_invoice_value"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$sort": {
+          "average_invoice_value": -1,
+          "country": 1
+        }
+      }
+    ],
+    "cursor": {},
+    "allowDiskUse": true,
+    "$db": "online_retail_optimized"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796421876,
+        "i": 9
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796421876,
+      "i": 9
+    }
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "explainVersion": "2",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "online_retail_optimized.orders",
+          "parsedQuery": {
+            "$and": [
+              {
+                "canceled": {
+                  "$eq": false
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2011-12-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "order_date": {
+                  "$gte": {
+                    "$date": "2011-11-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "total_amount": {
+                  "$gte": 100
+                }
+              }
+            ]
+          },
+          "indexFilterSet": false,
+          "queryHash": "CF08BED7",
+          "planCacheShapeHash": "CF08BED7",
+          "planCacheKey": "FC3EABD5",
+          "optimizationTimeMillis": 0,
+          "optimizationTimeMicros": 360,
+          "cursorType": "regular",
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "queryPlan": {
+              "stage": "GROUP",
+              "planNodeId": 3,
+              "inputStage": {
+                "stage": "COLLSCAN",
+                "planNodeId": 1,
+                "filter": {
+                  "$and": [
+                    {
+                      "canceled": {
+                        "$eq": false
+                      }
+                    },
+                    {
+                      "order_date": {
+                        "$lt": {
+                          "$date": "2011-12-01T00:00:00Z"
+                        }
+                      }
+                    },
+                    {
+                      "order_date": {
+                        "$gte": {
+                          "$date": "2011-11-01T00:00:00Z"
+                        }
+                      }
+                    },
+                    {
+                      "total_amount": {
+                        "$gte": 100
+                      }
+                    }
+                  ]
+                },
+                "nss": "online_retail_optimized.orders",
+                "direction": "forward"
+              }
+            },
+            "slotBasedPlan": {
+              "slots": "$$RESULT=s15 env: {  }",
+              "stages": "[3] project [s15 = newObj(\"_id\", s13, \"name\", s9, \"highest_november_order_value\", s14)] \n[3] project [s14 = (s12 ?: null)] \n[3] group [s13] [s9 = _internalFirst::accumulate(s9, s7), s12 = max(fillType(s3, 1088, Nothing))] spillSlots[s10, s11] mergingExprs[_internalFirst::merge(s10), max(fillType(s11, 1088, Nothing))] \n[3] project [s13 = (s8 ?: null)] \n[3] extract_field_paths inputs[s3 = Get(total_amount)/Id, s4 = Get(user)/Id] outputs[s7 = Get(user)/Traverse/Get(name)/Id, s8 = Get(user)/Traverse/Get(user_id)/Id] \n[1] filter {(traverseF(s5, lambda(l5.0) { ((move(l5.0) == false) ?: false) }, false) && traverseF(s6, lambda(l6.0) { ((move(l6.0) < Date(1322697600000)) ?: false) }, false) && traverseF(s6, lambda(l7.0) { ((move(l7.0) >= Date(1320105600000)) ?: false) }, false) && traverseF(s3, lambda(l8.0) { ((move(l8.0) >= 100) ?: false) }, false))} \n[1] scan generic [s1 = record, s2 = recordId] [s3 = total_amount, s4 = user, s5 = canceled, s6 = order_date] @\"88a74894-2035-40d0-ac52-1c2f53414435\" "
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 519,
+          "executionTimeMillis": 5,
+          "executionTimeMicros": 5044,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 5666,
+          "executionStages": {
+            "stage": "project",
+            "planNodeId": 3,
+            "nReturned": 519,
+            "executionTimeMillisEstimate": 2,
+            "opens": 1,
+            "closes": 1,
+            "saveState": 6,
+            "restoreState": 5,
+            "isEOF": 1,
+            "projections": {
+              "15": "newObj(\"_id\", s13, \"name\", s9, \"highest_november_order_value\", s14) "
+            },
+            "inputStage": {
+              "stage": "project",
+              "planNodeId": 3,
+              "nReturned": 519,
+              "executionTimeMillisEstimate": 2,
+              "opens": 1,
+              "closes": 1,
+              "saveState": 6,
+              "restoreState": 5,
+              "isEOF": 1,
+              "projections": {
+                "14": "(s12 ?: null) "
+              },
+              "inputStage": {
+                "stage": "group",
+                "planNodeId": 3,
+                "nReturned": 519,
+                "executionTimeMillisEstimate": 2,
+                "opens": 1,
+                "closes": 1,
+                "saveState": 6,
+                "restoreState": 5,
+                "isEOF": 1,
+                "groupBySlots": [
+                  13
+                ],
+                "expressions": {
+                  "9": "_internalFirst::accumulate(s9, s7) ",
+                  "12": "max(fillType(s3, 1088, Nothing)) ",
+                  "initExprs": {
+                    "9": null,
+                    "12": null,
+                    "mergingExprs": {
+                      "10": "_internalFirst::merge(s10) ",
+                      "11": "max(fillType(s11, 1088, Nothing)) "
+                    }
+                  }
+                },
+                "usedDisk": false,
+                "spills": 0,
+                "spilledBytes": 0,
+                "spilledRecords": 0,
+                "spilledDataStorageSize": 0,
+                "peakTrackedMemBytes": 33900,
+                "inputStage": {
+                  "stage": "project",
+                  "planNodeId": 3,
+                  "nReturned": 601,
+                  "executionTimeMillisEstimate": 2,
+                  "opens": 1,
+                  "closes": 2,
+                  "saveState": 6,
+                  "restoreState": 5,
+                  "isEOF": 1,
+                  "projections": {
+                    "13": "(s8 ?: null) "
+                  },
+                  "inputStage": {
+                    "stage": "extract_field_paths",
+                    "planNodeId": 3,
+                    "nReturned": 601,
+                    "executionTimeMillisEstimate": 2,
+                    "opens": 1,
+                    "closes": 2,
+                    "saveState": 6,
+                    "restoreState": 5,
+                    "isEOF": 1,
+                    "inputStage": {
+                      "stage": "filter",
+                      "planNodeId": 1,
+                      "nReturned": 601,
+                      "executionTimeMillisEstimate": 2,
+                      "opens": 1,
+                      "closes": 2,
+                      "saveState": 6,
+                      "restoreState": 5,
+                      "isEOF": 1,
+                      "numTested": 5666,
+                      "filter": "(traverseF(s5, lambda(l5.0) { ((move(l5.0) == false) ?: false) }, false) && traverseF(s6, lambda(l6.0) { ((move(l6.0) < Date(1322697600000)) ?: false) }, false) && traverseF(s6, lambda(l7.0) { ((move(l7.0) >= Date(1320105600000)) ?: false) }, false) && traverseF(s3, lambda(l8.0) { ((move(l8.0) >= 100) ?: false) }, false)) ",
+                      "inputStage": {
+                        "stage": "scan",
+                        "planNodeId": 1,
+                        "nReturned": 5666,
+                        "executionTimeMillisEstimate": 0,
+                        "opens": 1,
+                        "closes": 1,
+                        "saveState": 6,
+                        "restoreState": 5,
+                        "isEOF": 1,
+                        "numReads": 5666,
+                        "recordSlot": 1,
+                        "recordIdSlot": 2,
+                        "scanFieldNames": [
+                          "total_amount",
+                          "user",
+                          "canceled",
+                          "order_date"
+                        ],
+                        "scanFieldSlots": [
+                          3,
+                          4,
+                          5,
+                          6
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nReturned": 519,
+      "executionTimeMillisEstimate": 5
+    },
+    {
+      "$project": {
+        "name": true,
+        "customer_id": "$_id",
+        "highest_november_order_value": {
+          "$convert": {
+            "input": "$highest_november_order_value",
+            "to": {
+              "$const": "double"
+            }
+          }
+        },
+        "_id": false
+      },
+      "nReturned": 519,
+      "executionTimeMillisEstimate": 5,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "highest_november_order_value": -1,
+          "customer_id": 1
+        }
+      },
+      "totalDataSizeSortedBytesEstimate": 181206,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 519,
+      "executionTimeMillisEstimate": 5,
+      "peakTrackedMemBytes": 181206
+    }
+  ],
+  "queryShapeHash": "D1B638EB06EE05374FA12011E563E37FE5711BCEC17E05AE82BF424DEDA29490",
+  "peakTrackedMemBytes": 201495,
+  "serverInfo": {
+    "host": "LAPTOP-BCMMUCP1",
+    "port": 27017,
+    "version": "9.0.2",
+    "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "command": {
+    "aggregate": "orders",
+    "pipeline": [
+      {
+        "$match": {
+          "canceled": false,
+          "order_date": {
+            "$gte": {
+              "$date": "2011-11-01T00:00:00Z"
+            },
+            "$lt": {
+              "$date": "2011-12-01T00:00:00Z"
+            }
+          },
+          "total_amount": {
+            "$gte": 100
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": "$user.user_id",
+          "name": {
+            "$first": "$user.name"
+          },
+          "highest_november_order_value": {
+            "$max": "$total_amount"
+          }
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "customer_id": "$_id",
+          "name": 1,
+          "highest_november_order_value": {
+            "$toDouble": "$highest_november_order_value"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "highest_november_order_value": -1,
+          "customer_id": 1
+        }
+      }
+    ],
+    "cursor": {},
+    "allowDiskUse": true,
+    "$db": "online_retail_optimized"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796421876,
+        "i": 9
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796421876,
+      "i": 9
+    }
+  }
+}

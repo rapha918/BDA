@@ -3,8 +3,16 @@ from decimal import Decimal
 import pymongo
 from bson.decimal128 import Decimal128
 
-client = pymongo.MongoClient("mongodb://localhost:27017/")
+# replicaSet is needed for multi-document transactions (same URI as transactions_mongodb.py)
+client = pymongo.MongoClient("mongodb://localhost:27017/?replicaSet=rs0")
 db = client["online_retail"]
+
+
+def in_transaction(operation):
+    """Runs operation(session) inside a transaction, like START TRANSACTION ... COMMIT in MySQL.
+    If anything fails, all the writes of the operation are undone (abort = ROLLBACK)."""
+    with client.start_session() as session:
+        return session.with_transaction(operation)
 
 
 def to_dec(val):
@@ -12,9 +20,9 @@ def to_dec(val):
     return Decimal128(f"{Decimal(str(val)):.2f}")
 
 
-def next_int_id(collection):
+def next_int_id(collection, session=None):
     """Simulates AUTO_INCREMENT in MongoDB (max _id + 1)."""
-    doc = collection.find_one(sort=[("_id", -1)], projection={"_id": 1})
+    doc = collection.find_one(sort=[("_id", -1)], projection={"_id": 1}, session=session)
     return (doc["_id"] + 1) if doc else 1
 
 
@@ -33,8 +41,15 @@ def op_insert_1():
         ("23152", 6),
     ]
 
-    new_order_id = next_int_id(db["orders"])
-    next_line_id = next_int_id(db["order_lines"])
+    def operation(session):
+        return insert_order(session, user_id, country_id, order_date, canceled, items_to_buy)
+
+    in_transaction(operation)
+
+
+def insert_order(session, user_id, country_id, order_date, canceled, items_to_buy):
+    new_order_id = next_int_id(db["orders"], session)
+    next_line_id = next_int_id(db["order_lines"], session)
     new_invoice_no = f"INV_{new_order_id}"
 
     order_lines_docs = []
@@ -42,7 +57,7 @@ def op_insert_1():
     total_amount = Decimal("0.00")
 
     for stock_code, qty in items_to_buy:
-        prod = db["products"].find_one({"_id": stock_code})
+        prod = db["products"].find_one({"_id": stock_code}, session=session)
         if not prod:
             raise ValueError(f"Product {stock_code} not found!")
 
@@ -76,9 +91,10 @@ def op_insert_1():
         "total_amount": to_dec(total_amount),
     }
 
-    db["orders"].insert_one(order_doc)
-    db["order_lines"].insert_many(order_lines_docs)
-    db["invoices"].insert_one(invoice_doc)
+    # the 3 writes are in the same transaction: all or nothing
+    db["orders"].insert_one(order_doc, session=session)
+    db["order_lines"].insert_many(order_lines_docs, session=session)
+    db["invoices"].insert_one(invoice_doc, session=session)
 
     print(f"Created Order _id={new_order_id} | total_items={total_items} | total_amount={total_amount:.2f}")
     print(f"Created Invoice _id={new_invoice_no} and {len(order_lines_docs)} order_lines.")
@@ -153,33 +169,40 @@ def op_update_1():
     before_order = db["orders"].find_one({"_id": order_id})
     print(f"Before -> line qty: {before_line['quantity']} | order total_items: {before_order['total_items']} | total_amount: {before_order['total_amount']}")
 
-    # Update the line
-    db["order_lines"].update_one(
-        {"order_id": order_id, "stock_code": stock_code},
-        {"$set": {"quantity": new_qty}}
-    )
+    def operation(session):
+        # Update the line
+        db["order_lines"].update_one(
+            {"order_id": order_id, "stock_code": stock_code},
+            {"$set": {"quantity": new_qty}},
+            session=session,
+        )
 
-    # Recalculate total_items and total_amount from all lines in the order
-    totals = list(db["order_lines"].aggregate([
-        {"$match": {"order_id": order_id}},
-        {"$group": {
-            "_id": None,
-            "total_items": {"$sum": "$quantity"},
-            "total_amount": {"$sum": {"$multiply": ["$quantity", "$unit_price"]}}
-        }}
-    ]))[0]
+        # Recalculate total_items and total_amount from all lines in the order
+        totals = list(db["order_lines"].aggregate([
+            {"$match": {"order_id": order_id}},
+            {"$group": {
+                "_id": None,
+                "total_items": {"$sum": "$quantity"},
+                "total_amount": {"$sum": {"$multiply": ["$quantity", "$unit_price"]}}
+            }}
+        ], session=session))[0]
 
-    new_total_items = int(totals["total_items"])
-    new_total_amount = to_dec(totals["total_amount"].to_decimal())
+        new_total_items = int(totals["total_items"])
+        new_total_amount = to_dec(totals["total_amount"].to_decimal())
 
-    db["orders"].update_one(
-        {"_id": order_id},
-        {"$set": {"total_items": new_total_items, "total_amount": new_total_amount}}
-    )
-    db["invoices"].update_one(
-        {"order_id": order_id},
-        {"$set": {"total_amount": new_total_amount}}
-    )
+        db["orders"].update_one(
+            {"_id": order_id},
+            {"$set": {"total_items": new_total_items, "total_amount": new_total_amount}},
+            session=session,
+        )
+        db["invoices"].update_one(
+            {"order_id": order_id},
+            {"$set": {"total_amount": new_total_amount}},
+            session=session,
+        )
+        return new_total_items, new_total_amount
+
+    new_total_items, new_total_amount = in_transaction(operation)
 
     print(f"After  -> line qty: {new_qty} | order total_items: {new_total_items} | total_amount: {new_total_amount}")
 
@@ -201,23 +224,29 @@ def op_update_2():
     neg_items = -abs(order["total_items"])
     neg_amount = to_dec(-abs(order["total_amount"].to_decimal()))
 
-    # 1) Update the order
-    db["orders"].update_one(
-        {"_id": order_id},
-        {"$set": {"canceled": True, "total_items": neg_items, "total_amount": neg_amount}}
-    )
+    def operation(session):
+        # 1) Update the order
+        db["orders"].update_one(
+            {"_id": order_id},
+            {"$set": {"canceled": True, "total_items": neg_items, "total_amount": neg_amount}},
+            session=session,
+        )
 
-    # 2) Make the quantities in order_lines negative
-    db["order_lines"].update_many(
-        {"order_id": order_id},
-        [{"$set": {"quantity": {"$multiply": [{"$abs": "$quantity"}, -1]}}}]
-    )
+        # 2) Make the quantities in order_lines negative
+        db["order_lines"].update_many(
+            {"order_id": order_id},
+            [{"$set": {"quantity": {"$multiply": [{"$abs": "$quantity"}, -1]}}}],
+            session=session,
+        )
 
-    # 3) Make the total_amount in invoices negative
-    db["invoices"].update_one(
-        {"order_id": order_id},
-        {"$set": {"total_amount": neg_amount}}
-    )
+        # 3) Make the total_amount in invoices negative
+        db["invoices"].update_one(
+            {"order_id": order_id},
+            {"$set": {"total_amount": neg_amount}},
+            session=session,
+        )
+
+    in_transaction(operation)
 
     after_order = db["orders"].find_one({"_id": order_id})
     print(f"After  -> canceled: {after_order['canceled']} | total_items: {after_order['total_items']} | total_amount: {after_order['total_amount']}")
@@ -251,9 +280,13 @@ def op_delete_order():
     print("\n--- DELETE: Delete Order 5644 and associated data ---")
     order_id = 5644
 
-    res_lines = db["order_lines"].delete_many({"order_id": order_id})
-    res_inv = db["invoices"].delete_one({"order_id": order_id})
-    res_ord = db["orders"].delete_one({"_id": order_id})
+    def operation(session):
+        res_lines = db["order_lines"].delete_many({"order_id": order_id}, session=session)
+        res_inv = db["invoices"].delete_one({"order_id": order_id}, session=session)
+        res_ord = db["orders"].delete_one({"_id": order_id}, session=session)
+        return res_lines, res_inv, res_ord
+
+    res_lines, res_inv, res_ord = in_transaction(operation)
 
     print(f"Deleted -> order_lines: {res_lines.deleted_count} | invoices: {res_inv.deleted_count} | orders: {res_ord.deleted_count}")
 

@@ -67,6 +67,7 @@ WITH product_month AS (
     WHERE o.canceled = 0
       AND o.order_date >= '2011-01-01'
       AND o.order_date <  '2011-12-01'
+      AND l.stock_code REGEXP '^[0-9]'   -- merchandise only (same rule as Q5)
     GROUP BY l.stock_code, MONTH(o.order_date)
 ),
 month_total AS (

@@ -1,0 +1,814 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "online_retail_optimized.orders",
+          "parsedQuery": {
+            "$and": [
+              {
+                "canceled": {
+                  "$eq": false
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2011-12-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "order_date": {
+                  "$gte": {
+                    "$date": "2011-01-01T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          },
+          "indexFilterSet": false,
+          "queryHash": "41ECB53D",
+          "planCacheShapeHash": "41ECB53D",
+          "planCacheKey": "8C85FD5A",
+          "optimizationTimeMillis": 0,
+          "optimizationTimeMicros": 295,
+          "cursorType": "regular",
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "PROJECTION_SIMPLE",
+            "transformBy": {
+              "_id": 1,
+              "items": 1,
+              "order_date": 1
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "$and": [
+                  {
+                    "canceled": {
+                      "$eq": false
+                    }
+                  },
+                  {
+                    "order_date": {
+                      "$lt": {
+                        "$date": "2011-12-01T00:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "order_date": {
+                      "$gte": {
+                        "$date": "2011-01-01T00:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "nss": "online_retail_optimized.orders",
+              "direction": "forward"
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 4221,
+          "executionTimeMillis": 417,
+          "executionTimeMicros": 417119,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 5666,
+          "executionStages": {
+            "isCached": false,
+            "stage": "PROJECTION_SIMPLE",
+            "nReturned": 4221,
+            "executionTimeMillisEstimate": 0,
+            "works": 5667,
+            "advanced": 4221,
+            "needTime": 1445,
+            "needYield": 0,
+            "saveState": 12,
+            "restoreState": 11,
+            "isEOF": 1,
+            "transformBy": {
+              "_id": 1,
+              "items": 1,
+              "order_date": 1
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "$and": [
+                  {
+                    "canceled": {
+                      "$eq": false
+                    }
+                  },
+                  {
+                    "order_date": {
+                      "$lt": {
+                        "$date": "2011-12-01T00:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "order_date": {
+                      "$gte": {
+                        "$date": "2011-01-01T00:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "nReturned": 4221,
+              "executionTimeMillisEstimate": 0,
+              "works": 5667,
+              "advanced": 4221,
+              "needTime": 1445,
+              "needYield": 0,
+              "saveState": 12,
+              "restoreState": 11,
+              "isEOF": 1,
+              "nss": "online_retail_optimized.orders",
+              "direction": "forward",
+              "docsExamined": 5666,
+              "seeks": 0
+            }
+          }
+        }
+      },
+      "nReturned": 4221,
+      "executionTimeMillisEstimate": 22
+    },
+    {
+      "$unwind": {
+        "path": "$items"
+      },
+      "nReturned": 87568,
+      "executionTimeMillisEstimate": 32
+    },
+    {
+      "$match": {
+        "items.stock_code": {
+          "$regex": "^\\d"
+        }
+      },
+      "nReturned": 87239,
+      "executionTimeMillisEstimate": 94,
+      "expressionEvaluationPeakMemoryBytes": 512
+    },
+    {
+      "$group": {
+        "_id": {
+          "stock_code": "$items.stock_code",
+          "month": {
+            "$month": {
+              "date": "$order_date"
+            }
+          }
+        },
+        "description": {
+          "$first": "$items.description"
+        },
+        "revenue": {
+          "$sum": {
+            "$multiply": [
+              "$items.quantity",
+              "$items.unit_price"
+            ]
+          }
+        },
+        "orders": {
+          "$addToSet": "$_id"
+        },
+        "$willBeMerged": false
+      },
+      "nReturned": 18740,
+      "executionTimeMillisEstimate": 351,
+      "maxAccumulatorMemoryUsageBytes": {
+        "description": 4242051,
+        "revenue": 4347680,
+        "orders": 5127968
+      },
+      "totalOutputDataSizeBytes": 13755179,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "peakTrackedMemBytes": 15366819
+    },
+    {
+      "$project": {
+        "_id": true,
+        "description": true,
+        "revenue": true,
+        "stock_code": "$_id.stock_code",
+        "month": "$_id.month",
+        "order_count": {
+          "$size": [
+            "$orders"
+          ]
+        }
+      },
+      "nReturned": 18740,
+      "executionTimeMillisEstimate": 373,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$group": {
+        "_id": "$month",
+        "month_total_revenue": {
+          "$sum": "$revenue"
+        },
+        "products": {
+          "$push": "$$ROOT"
+        },
+        "$willBeMerged": false
+      },
+      "nReturned": 11,
+      "executionTimeMillisEstimate": 384,
+      "maxAccumulatorMemoryUsageBytes": {
+        "month_total_revenue": 2552,
+        "products": 13126747
+      },
+      "totalOutputDataSizeBytes": 13128562,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "peakTrackedMemBytes": 13129475
+    },
+    {
+      "$unwind": {
+        "path": "$products"
+      },
+      "nReturned": 18740,
+      "executionTimeMillisEstimate": 384
+    },
+    {
+      "$match": {
+        "products.order_count": {
+          "$gte": 10
+        }
+      },
+      "nReturned": 2187,
+      "executionTimeMillisEstimate": 384,
+      "expressionEvaluationPeakMemoryBytes": 512
+    },
+    {
+      "$project": {
+        "_id": true,
+        "stock_code": "$products.stock_code",
+        "description": "$products.description",
+        "month": "$_id",
+        "share": {
+          "$multiply": [
+            {
+              "$const": 100
+            },
+            {
+              "$divide": [
+                "$products.revenue",
+                "$month_total_revenue"
+              ]
+            }
+          ]
+        }
+      },
+      "nReturned": 2187,
+      "executionTimeMillisEstimate": 394,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "stock_code": 1,
+          "month": 1
+        }
+      },
+      "totalDataSizeSortedBytesEstimate": 1084018,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 2187,
+      "executionTimeMillisEstimate": 404,
+      "peakTrackedMemBytes": 1084018
+    },
+    {
+      "$group": {
+        "_id": "$stock_code",
+        "description": {
+          "$first": "$description"
+        },
+        "months": {
+          "$push": {
+            "month": "$month",
+            "share": "$share"
+          }
+        },
+        "$willBeMerged": false
+      },
+      "nReturned": 715,
+      "executionTimeMillisEstimate": 404,
+      "maxAccumulatorMemoryUsageBytes": {
+        "description": 162111,
+        "months": 749135
+      },
+      "totalOutputDataSizeBytes": 880501,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "peakTrackedMemBytes": 922686
+    },
+    {
+      "$project": {
+        "_id": true,
+        "description": true,
+        "stock_code": "$_id",
+        "pairs": {
+          "$map": {
+            "input": {
+              "$range": [
+                {
+                  "$const": 1
+                },
+                {
+                  "$size": [
+                    "$months"
+                  ]
+                }
+              ]
+            },
+            "as": "i",
+            "in": {
+              "prev": {
+                "$arrayElemAt": [
+                  "$months",
+                  {
+                    "$subtract": [
+                      "$$i",
+                      {
+                        "$const": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              "curr": {
+                "$arrayElemAt": [
+                  "$months",
+                  "$$i"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "nReturned": 715,
+      "executionTimeMillisEstimate": 404,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$unwind": {
+        "path": "$pairs"
+      },
+      "nReturned": 1472,
+      "executionTimeMillisEstimate": 404
+    },
+    {
+      "$match": {
+        "$expr": {
+          "$eq": [
+            "$pairs.curr.month",
+            {
+              "$add": [
+                "$pairs.prev.month",
+                {
+                  "$const": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "nReturned": 1142,
+      "executionTimeMillisEstimate": 404,
+      "expressionEvaluationPeakMemoryBytes": 512
+    },
+    {
+      "$project": {
+        "stock_code": true,
+        "description": true,
+        "prev_month": "$pairs.prev.month",
+        "curr_month": "$pairs.curr.month",
+        "share_prev": "$pairs.prev.share",
+        "share_curr": "$pairs.curr.share",
+        "increase_pp": {
+          "$subtract": [
+            "$pairs.curr.share",
+            "$pairs.prev.share"
+          ]
+        },
+        "_id": false
+      },
+      "nReturned": 1142,
+      "executionTimeMillisEstimate": 404,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$match": {
+        "increase_pp": {
+          "$gt": 0
+        }
+      },
+      "nReturned": 556,
+      "executionTimeMillisEstimate": 415,
+      "expressionEvaluationPeakMemoryBytes": 512
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "curr_month": 1,
+          "increase_pp": -1,
+          "stock_code": 1
+        }
+      },
+      "totalDataSizeSortedBytesEstimate": 497925,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 556,
+      "executionTimeMillisEstimate": 415,
+      "peakTrackedMemBytes": 497925
+    },
+    {
+      "$group": {
+        "_id": "$curr_month",
+        "products": {
+          "$push": "$$ROOT"
+        },
+        "$willBeMerged": false
+      },
+      "nReturned": 10,
+      "executionTimeMillisEstimate": 415,
+      "maxAccumulatorMemoryUsageBytes": {
+        "products": 437413
+      },
+      "totalOutputDataSizeBytes": 438423,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "peakTrackedMemBytes": 437573
+    },
+    {
+      "$project": {
+        "_id": true,
+        "products": {
+          "$slice": [
+            "$products",
+            {
+              "$const": 10
+            }
+          ]
+        }
+      },
+      "nReturned": 10,
+      "executionTimeMillisEstimate": 415,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$unwind": {
+        "path": "$products"
+      },
+      "nReturned": 100,
+      "executionTimeMillisEstimate": 415
+    },
+    {
+      "$replaceRoot": {
+        "newRoot": "$products"
+      },
+      "nReturned": 100,
+      "executionTimeMillisEstimate": 415,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "curr_month": 1,
+          "increase_pp": -1,
+          "stock_code": 1
+        }
+      },
+      "totalDataSizeSortedBytesEstimate": 89411,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 100,
+      "executionTimeMillisEstimate": 415,
+      "peakTrackedMemBytes": 89411
+    }
+  ],
+  "queryShapeHash": "76214A27B0F9F09F1A16403D0F16BC17A501F01621B637290486827A1A11E580",
+  "peakTrackedMemBytes": 28496806,
+  "serverInfo": {
+    "host": "LAPTOP-BCMMUCP1",
+    "port": 27017,
+    "version": "9.0.2",
+    "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "command": {
+    "aggregate": "orders",
+    "pipeline": [
+      {
+        "$match": {
+          "canceled": false,
+          "order_date": {
+            "$gte": {
+              "$date": "2011-01-01T00:00:00Z"
+            },
+            "$lt": {
+              "$date": "2011-12-01T00:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$match": {
+          "items.stock_code": {
+            "$regex": "^\\d"
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": {
+            "stock_code": "$items.stock_code",
+            "month": {
+              "$month": "$order_date"
+            }
+          },
+          "description": {
+            "$first": "$items.description"
+          },
+          "revenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.quantity",
+                "$items.unit_price"
+              ]
+            }
+          },
+          "orders": {
+            "$addToSet": "$_id"
+          }
+        }
+      },
+      {
+        "$project": {
+          "stock_code": "$_id.stock_code",
+          "description": 1,
+          "month": "$_id.month",
+          "revenue": 1,
+          "order_count": {
+            "$size": "$orders"
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": "$month",
+          "month_total_revenue": {
+            "$sum": "$revenue"
+          },
+          "products": {
+            "$push": "$$ROOT"
+          }
+        }
+      },
+      {
+        "$unwind": "$products"
+      },
+      {
+        "$match": {
+          "products.order_count": {
+            "$gte": 10
+          }
+        }
+      },
+      {
+        "$project": {
+          "stock_code": "$products.stock_code",
+          "description": "$products.description",
+          "month": "$_id",
+          "share": {
+            "$multiply": [
+              100,
+              {
+                "$divide": [
+                  "$products.revenue",
+                  "$month_total_revenue"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$sort": {
+          "stock_code": 1,
+          "month": 1
+        }
+      },
+      {
+        "$group": {
+          "_id": "$stock_code",
+          "description": {
+            "$first": "$description"
+          },
+          "months": {
+            "$push": {
+              "month": "$month",
+              "share": "$share"
+            }
+          }
+        }
+      },
+      {
+        "$project": {
+          "stock_code": "$_id",
+          "description": 1,
+          "pairs": {
+            "$map": {
+              "input": {
+                "$range": [
+                  1,
+                  {
+                    "$size": "$months"
+                  }
+                ]
+              },
+              "as": "i",
+              "in": {
+                "prev": {
+                  "$arrayElemAt": [
+                    "$months",
+                    {
+                      "$subtract": [
+                        "$$i",
+                        1
+                      ]
+                    }
+                  ]
+                },
+                "curr": {
+                  "$arrayElemAt": [
+                    "$months",
+                    "$$i"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "$unwind": "$pairs"
+      },
+      {
+        "$match": {
+          "$expr": {
+            "$eq": [
+              "$pairs.curr.month",
+              {
+                "$add": [
+                  "$pairs.prev.month",
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "stock_code": 1,
+          "description": 1,
+          "prev_month": "$pairs.prev.month",
+          "curr_month": "$pairs.curr.month",
+          "share_prev": "$pairs.prev.share",
+          "share_curr": "$pairs.curr.share",
+          "increase_pp": {
+            "$subtract": [
+              "$pairs.curr.share",
+              "$pairs.prev.share"
+            ]
+          }
+        }
+      },
+      {
+        "$match": {
+          "increase_pp": {
+            "$gt": 0
+          }
+        }
+      },
+      {
+        "$sort": {
+          "curr_month": 1,
+          "increase_pp": -1,
+          "stock_code": 1
+        }
+      },
+      {
+        "$group": {
+          "_id": "$curr_month",
+          "products": {
+            "$push": "$$ROOT"
+          }
+        }
+      },
+      {
+        "$project": {
+          "products": {
+            "$slice": [
+              "$products",
+              10
+            ]
+          }
+        }
+      },
+      {
+        "$unwind": "$products"
+      },
+      {
+        "$replaceRoot": {
+          "newRoot": "$products"
+        }
+      },
+      {
+        "$sort": {
+          "curr_month": 1,
+          "increase_pp": -1,
+          "stock_code": 1
+        }
+      }
+    ],
+    "cursor": {},
+    "allowDiskUse": true,
+    "$db": "online_retail_optimized"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796421876,
+        "i": 9
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796421876,
+      "i": 9
+    }
+  }
+}

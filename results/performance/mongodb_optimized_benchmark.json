@@ -1,0 +1,307 @@
+{
+  "database": "online_retail_optimized",
+  "mongodb": "9.0.2",
+  "date": "2026-12-04T22:04:39",
+  "method": "explain(executionStats) + 1 timed run per query and phase",
+  "automatic_indexes": {
+    "countries": [
+      "_id_"
+    ],
+    "locations": [
+      "_id_"
+    ],
+    "users": [
+      "_id_"
+    ],
+    "products": [
+      "_id_"
+    ],
+    "orders": [
+      "_id_"
+    ]
+  },
+  "indexes_added": [
+    {
+      "collection": "orders",
+      "keys": [
+        [
+          "total_amount",
+          -1
+        ]
+      ],
+      "name": "idx_orders_total",
+      "why": "Q1: MAX(total_amount) is read from the end of the index."
+    },
+    {
+      "collection": "products",
+      "keys": [
+        [
+          "stock",
+          1
+        ]
+      ],
+      "name": "idx_products_stock",
+      "why": "Q2: stock < 1500, already sorted by stock."
+    },
+    {
+      "collection": "orders",
+      "keys": [
+        [
+          "order_date",
+          1
+        ]
+      ],
+      "name": "idx_orders_date",
+      "why": "Date ranges (the compound index below covers the same queries)."
+    },
+    {
+      "collection": "countries",
+      "keys": [
+        [
+          "name",
+          1
+        ]
+      ],
+      "name": "idx_countries_name",
+      "why": "Q7: country by name (31 documents, so a scan is just as fast)."
+    },
+    {
+      "collection": "orders",
+      "keys": [
+        [
+          "canceled",
+          1
+        ],
+        [
+          "order_date",
+          1
+        ]
+      ],
+      "name": "idx_orders_canceled_date",
+      "why": "Q3, Q5, Q6: canceled = false (equality) and a date range."
+    },
+    {
+      "collection": "orders",
+      "keys": [
+        [
+          "user.user_id",
+          1
+        ]
+      ],
+      "name": "idx_orders_user",
+      "why": "Index on an embedded field: orders of a user (also used by UPDATE 3, location copy)."
+    },
+    {
+      "collection": "orders",
+      "keys": [
+        [
+          "items.stock_code",
+          1
+        ]
+      ],
+      "name": "idx_orders_items_stock_code",
+      "why": "Multikey index (array items): orders that contain a product."
+    },
+    {
+      "collection": "users",
+      "keys": [
+        [
+          "location_id",
+          1
+        ]
+      ],
+      "name": "idx_users_location",
+      "why": "Q7: $lookup locations -> users."
+    },
+    {
+      "collection": "locations",
+      "keys": [
+        [
+          "country_id",
+          1
+        ]
+      ],
+      "name": "idx_locations_country",
+      "why": "Q7: $lookup of the locations of a country."
+    }
+  ],
+  "index_storage_kb": {
+    "baseline": 568.0,
+    "indexed": 1944.0
+  },
+  "baseline": {
+    "Q1": {
+      "rows": 1,
+      "ms": 2.5,
+      "plan": {
+        "scan": "COLLSCAN",
+        "indexes_used": [],
+        "docs_examined": 5666,
+        "keys_examined": 0,
+        "collection_scans": 0
+      }
+    },
+    "Q2": {
+      "rows": 170,
+      "ms": 1.82,
+      "plan": {
+        "scan": "COLLSCAN",
+        "indexes_used": [],
+        "docs_examined": 3419,
+        "keys_examined": 0,
+        "collection_scans": 0
+      }
+    },
+    "Q3": {
+      "rows": 519,
+      "ms": 4.9,
+      "plan": {
+        "scan": "COLLSCAN",
+        "indexes_used": [],
+        "docs_examined": 5666,
+        "keys_examined": 0,
+        "collection_scans": 0
+      }
+    },
+    "Q4": {
+      "rows": 6,
+      "ms": 4.6,
+      "plan": {
+        "scan": "COLLSCAN",
+        "indexes_used": [],
+        "docs_examined": 5666,
+        "keys_examined": 0,
+        "collection_scans": 0
+      }
+    },
+    "Q5": {
+      "rows": 100,
+      "ms": 413.67,
+      "plan": {
+        "scan": "COLLSCAN",
+        "indexes_used": [],
+        "docs_examined": 5666,
+        "keys_examined": 0,
+        "collection_scans": 0
+      }
+    },
+    "Q6": {
+      "rows": 1,
+      "ms": 17.75,
+      "plan": {
+        "scan": "COLLSCAN",
+        "indexes_used": [
+          "_id_"
+        ],
+        "docs_examined": 5668,
+        "keys_examined": 2,
+        "collection_scans": 0
+      }
+    },
+    "Q7": {
+      "rows": 3,
+      "ms": 3.53,
+      "plan": {
+        "scan": "COLLSCAN",
+        "indexes_used": [],
+        "docs_examined": 10512,
+        "keys_examined": 0,
+        "collection_scans": 6
+      }
+    }
+  },
+  "indexed": {
+    "Q1": {
+      "rows": 1,
+      "ms": 5.47,
+      "plan": {
+        "scan": "COLLSCAN",
+        "indexes_used": [],
+        "docs_examined": 5666,
+        "keys_examined": 0,
+        "collection_scans": 0
+      }
+    },
+    "Q2": {
+      "rows": 170,
+      "ms": 1.81,
+      "plan": {
+        "scan": "IXSCAN",
+        "indexes_used": [
+          "idx_products_stock"
+        ],
+        "docs_examined": 170,
+        "keys_examined": 170,
+        "collection_scans": 0
+      }
+    },
+    "Q3": {
+      "rows": 519,
+      "ms": 9.86,
+      "plan": {
+        "scan": "IXSCAN",
+        "indexes_used": [
+          "idx_orders_canceled_date"
+        ],
+        "docs_examined": 680,
+        "keys_examined": 680,
+        "collection_scans": 0
+      }
+    },
+    "Q4": {
+      "rows": 6,
+      "ms": 10.79,
+      "plan": {
+        "scan": "IXSCAN",
+        "indexes_used": [
+          "idx_orders_canceled_date"
+        ],
+        "docs_examined": 4757,
+        "keys_examined": 4757,
+        "collection_scans": 0
+      }
+    },
+    "Q5": {
+      "rows": 100,
+      "ms": 444.54,
+      "plan": {
+        "scan": "IXSCAN",
+        "indexes_used": [
+          "idx_orders_canceled_date"
+        ],
+        "docs_examined": 4221,
+        "keys_examined": 4221,
+        "collection_scans": 0
+      }
+    },
+    "Q6": {
+      "rows": 1,
+      "ms": 9.34,
+      "plan": {
+        "scan": "IXSCAN",
+        "indexes_used": [
+          "_id_",
+          "idx_orders_canceled_date"
+        ],
+        "docs_examined": 4549,
+        "keys_examined": 4549,
+        "collection_scans": 0
+      }
+    },
+    "Q7": {
+      "rows": 3,
+      "ms": 2.1,
+      "plan": {
+        "scan": "IXSCAN",
+        "indexes_used": [
+          "idx_countries_name",
+          "idx_locations_country",
+          "idx_users_location"
+        ],
+        "docs_examined": 315,
+        "keys_examined": 315,
+        "collection_scans": 0
+      }
+    }
+  }
+}

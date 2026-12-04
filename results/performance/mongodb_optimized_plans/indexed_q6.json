@@ -1,0 +1,682 @@
+{
+  "explainVersion": "2",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "online_retail_optimized.orders",
+          "parsedQuery": {
+            "$and": [
+              {
+                "canceled": {
+                  "$eq": false
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2011-12-01T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          },
+          "indexFilterSet": false,
+          "queryHash": "FE9F576B",
+          "planCacheShapeHash": "FE9F576B",
+          "planCacheKey": "1A7FC8E2",
+          "optimizationTimeMillis": 1,
+          "optimizationTimeMicros": 1029,
+          "cursorType": "regular",
+          "ceSamplingMetadata": {},
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "queryPlan": {
+              "stage": "GROUP",
+              "planNodeId": 6,
+              "inputStage": {
+                "stage": "MATCH",
+                "planNodeId": 5,
+                "filter": {
+                  "order_count": {
+                    "$gte": 3
+                  }
+                },
+                "inputStage": {
+                  "stage": "GROUP",
+                  "planNodeId": 4,
+                  "inputStage": {
+                    "stage": "FETCH",
+                    "planNodeId": 2,
+                    "nss": "online_retail_optimized.orders",
+                    "inputStage": {
+                      "stage": "IXSCAN",
+                      "planNodeId": 1,
+                      "nss": "online_retail_optimized.orders",
+                      "keyPattern": {
+                        "canceled": 1,
+                        "order_date": 1
+                      },
+                      "indexName": "idx_orders_canceled_date",
+                      "isMultiKey": false,
+                      "multiKeyPaths": {
+                        "canceled": [],
+                        "order_date": []
+                      },
+                      "isUnique": false,
+                      "isSparse": false,
+                      "isPartial": false,
+                      "indexVersion": 2,
+                      "direction": "forward",
+                      "indexBounds": {
+                        "canceled": [
+                          "[false, false]"
+                        ],
+                        "order_date": [
+                          "[new Date(-9223372036854775808), new Date(1322697600000))"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "slotBasedPlan": {
+              "slots": "$$RESULT=s37 env: { s5 = {\"canceled\" : 1, \"order_date\" : 1} }",
+              "stages": "[6] project [s37 = newObj(\"_id\", s34, \"customers\", s28, \"max_spending\", s35, \"min_spending\", s36)] \n[6] project [s34 = null, s35 = (s31 ?: null), s36 = (s33 ?: null)] \n[6] group [] [s28 = _internalPush::accumulate(s28, s27), s31 = max(fillType(s25, 1088, Nothing)), s33 = min(fillType(s25, 1088, Nothing))] spillSlots[s29, s30, s32] mergingExprs[_internalPush::merge(s29), max(fillType(s30, 1088, Nothing)), min(fillType(s32, 1088, Nothing))] \n[5] filter {traverseF(s20, lambda(l5.0) { ((move(l5.0) >= 3) ?: false) }, false)} \n[4] project [s27 = newObj(\"_id\", s24, \"name\", s14, \"location_id\", s16, \"total_spending\", s25, \"order_count\", s20, \"last_purchase\", s26)] \n[4] project [s25 = doubleDoubleSumFinalize(s19), s26 = (s23 ?: null)] \n[4] group [s24] [s14 = _internalFirst::accumulate(s14, s12), s16 = _internalFirst::accumulate(s16, s11), s19 = aggDoubleDoubleSum(s9), s20 = _internalCount::accumulate(s20, 1), s23 = max(fillType(s8, 1088, Nothing))] spillSlots[s15, s17, s18, s21, s22] mergingExprs[_internalFirst::merge(s15), _internalFirst::merge(s17), aggMergeDoubleDoubleSums(s18), _internalCount::merge(s21), max(fillType(s22, 1088, Nothing))] \n[4] project [s24 = (s13 ?: null)] \n[4] extract_field_paths inputs[s8 = Get(order_date)/Id, s9 = Get(total_amount)/Id, s10 = Get(user)/Id] outputs[s11 = Get(user)/Traverse/Get(location_id)/Id, s12 = Get(user)/Traverse/Get(name)/Id, s13 = Get(user)/Traverse/Get(user_id)/Id] \n[2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = order_date, s9 = total_amount, s10 = user] @\"88a74894-2035-40d0-ac52-1c2f53414435\" \n[1] ixseek seekKeyLow = KS(6E78000000000000000001) seekKeyHigh = KS(6E7880000133F6EBAC0001) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"88a74894-2035-40d0-ac52-1c2f53414435\" @\"idx_orders_canceled_date\" forward "
+            }
+          },
+          "rejectedPlans": [
+            {
+              "isCached": false,
+              "stage": "PROJECTION_DEFAULT",
+              "transformBy": {
+                "order_date": 1,
+                "total_amount": 1,
+                "user.location_id": 1,
+                "user.name": 1,
+                "user.user_id": 1,
+                "_id": 0
+              },
+              "inputStage": {
+                "stage": "FETCH",
+                "filter": {
+                  "canceled": {
+                    "$eq": false
+                  }
+                },
+                "nss": "online_retail_optimized.orders",
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "nss": "online_retail_optimized.orders",
+                  "keyPattern": {
+                    "order_date": 1
+                  },
+                  "indexName": "idx_orders_date",
+                  "isMultiKey": false,
+                  "multiKeyPaths": {
+                    "order_date": []
+                  },
+                  "isUnique": false,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "order_date": [
+                      "[new Date(-9223372036854775808), new Date(1322697600000))"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 1,
+          "executionTimeMillis": 9,
+          "executionTimeMicros": 9338,
+          "totalKeysExamined": 4547,
+          "totalDocsExamined": 4547,
+          "executionStages": {
+            "stage": "project",
+            "planNodeId": 6,
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 5,
+            "opens": 1,
+            "closes": 1,
+            "saveState": 2,
+            "restoreState": 1,
+            "isEOF": 1,
+            "projections": {
+              "37": "newObj(\"_id\", s34, \"customers\", s28, \"max_spending\", s35, \"min_spending\", s36) "
+            },
+            "inputStage": {
+              "stage": "project",
+              "planNodeId": 6,
+              "nReturned": 1,
+              "executionTimeMillisEstimate": 5,
+              "opens": 1,
+              "closes": 1,
+              "saveState": 2,
+              "restoreState": 1,
+              "isEOF": 1,
+              "projections": {
+                "34": "null ",
+                "35": "(s31 ?: null) ",
+                "36": "(s33 ?: null) "
+              },
+              "inputStage": {
+                "stage": "group",
+                "planNodeId": 6,
+                "nReturned": 1,
+                "executionTimeMillisEstimate": 5,
+                "opens": 1,
+                "closes": 1,
+                "saveState": 2,
+                "restoreState": 1,
+                "isEOF": 1,
+                "groupBySlots": [],
+                "expressions": {
+                  "28": "_internalPush::accumulate(s28, s27) ",
+                  "31": "max(fillType(s25, 1088, Nothing)) ",
+                  "33": "min(fillType(s25, 1088, Nothing)) ",
+                  "initExprs": {
+                    "28": null,
+                    "31": null,
+                    "33": null,
+                    "mergingExprs": {
+                      "29": "_internalPush::merge(s29) ",
+                      "30": "max(fillType(s30, 1088, Nothing)) ",
+                      "32": "min(fillType(s32, 1088, Nothing)) "
+                    }
+                  }
+                },
+                "usedDisk": false,
+                "spills": 0,
+                "spilledBytes": 0,
+                "spilledRecords": 0,
+                "spilledDataStorageSize": 0,
+                "peakTrackedMemBytes": 0,
+                "inputStage": {
+                  "stage": "filter",
+                  "planNodeId": 5,
+                  "nReturned": 445,
+                  "executionTimeMillisEstimate": 5,
+                  "opens": 1,
+                  "closes": 2,
+                  "saveState": 2,
+                  "restoreState": 1,
+                  "isEOF": 1,
+                  "numTested": 2272,
+                  "filter": "traverseF(s20, lambda(l5.0) { ((move(l5.0) >= 3) ?: false) }, false) ",
+                  "inputStage": {
+                    "stage": "project",
+                    "planNodeId": 4,
+                    "nReturned": 2272,
+                    "executionTimeMillisEstimate": 5,
+                    "opens": 1,
+                    "closes": 1,
+                    "saveState": 2,
+                    "restoreState": 1,
+                    "isEOF": 1,
+                    "projections": {
+                      "27": "newObj(\"_id\", s24, \"name\", s14, \"location_id\", s16, \"total_spending\", s25, \"order_count\", s20, \"last_purchase\", s26) "
+                    },
+                    "inputStage": {
+                      "stage": "project",
+                      "planNodeId": 4,
+                      "nReturned": 2272,
+                      "executionTimeMillisEstimate": 5,
+                      "opens": 1,
+                      "closes": 1,
+                      "saveState": 2,
+                      "restoreState": 1,
+                      "isEOF": 1,
+                      "projections": {
+                        "25": "doubleDoubleSumFinalize(s19) ",
+                        "26": "(s23 ?: null) "
+                      },
+                      "inputStage": {
+                        "stage": "group",
+                        "planNodeId": 4,
+                        "nReturned": 2272,
+                        "executionTimeMillisEstimate": 5,
+                        "opens": 1,
+                        "closes": 1,
+                        "saveState": 2,
+                        "restoreState": 1,
+                        "isEOF": 1,
+                        "groupBySlots": [
+                          24
+                        ],
+                        "expressions": {
+                          "14": "_internalFirst::accumulate(s14, s12) ",
+                          "16": "_internalFirst::accumulate(s16, s11) ",
+                          "19": "aggDoubleDoubleSum(s9) ",
+                          "20": "_internalCount::accumulate(s20, 1) ",
+                          "23": "max(fillType(s8, 1088, Nothing)) ",
+                          "initExprs": {
+                            "14": null,
+                            "16": null,
+                            "19": null,
+                            "20": null,
+                            "23": null,
+                            "mergingExprs": {
+                              "15": "_internalFirst::merge(s15) ",
+                              "17": "_internalFirst::merge(s17) ",
+                              "18": "aggMergeDoubleDoubleSums(s18) ",
+                              "21": "_internalCount::merge(s21) ",
+                              "22": "max(fillType(s22, 1088, Nothing)) "
+                            }
+                          }
+                        },
+                        "usedDisk": false,
+                        "spills": 0,
+                        "spilledBytes": 0,
+                        "spilledRecords": 0,
+                        "spilledDataStorageSize": 0,
+                        "peakTrackedMemBytes": 341334,
+                        "inputStage": {
+                          "stage": "project",
+                          "planNodeId": 4,
+                          "nReturned": 4547,
+                          "executionTimeMillisEstimate": 5,
+                          "opens": 1,
+                          "closes": 2,
+                          "saveState": 2,
+                          "restoreState": 1,
+                          "isEOF": 1,
+                          "projections": {
+                            "24": "(s13 ?: null) "
+                          },
+                          "inputStage": {
+                            "stage": "extract_field_paths",
+                            "planNodeId": 4,
+                            "nReturned": 4547,
+                            "executionTimeMillisEstimate": 5,
+                            "opens": 1,
+                            "closes": 2,
+                            "saveState": 2,
+                            "restoreState": 1,
+                            "isEOF": 1,
+                            "inputStage": {
+                              "stage": "fetch",
+                              "planNodeId": 2,
+                              "nReturned": 4547,
+                              "executionTimeMillisEstimate": 5,
+                              "opens": 1,
+                              "closes": 2,
+                              "saveState": 2,
+                              "restoreState": 1,
+                              "isEOF": 1,
+                              "numReads": 4547,
+                              "inputStage": {
+                                "stage": "ixseek",
+                                "planNodeId": 1,
+                                "nReturned": 4547,
+                                "executionTimeMillisEstimate": 5,
+                                "opens": 1,
+                                "closes": 2,
+                                "saveState": 2,
+                                "restoreState": 1,
+                                "isEOF": 1,
+                                "indexName": "idx_orders_canceled_date",
+                                "keysExamined": 4547,
+                                "seeks": 1,
+                                "numReads": 4548,
+                                "indexKeySlot": 3,
+                                "recordIdSlot": 1,
+                                "snapshotIdSlot": 4,
+                                "indexIdentSlot": 2,
+                                "outputSlots": [],
+                                "indexKeysToInclude": "00000000000000000000000000000000",
+                                "seekKeyLow": "KS(6E78000000000000000001) ",
+                                "seekKeyHigh": "KS(6E7880000133F6EBAC0001) "
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 6
+    },
+    {
+      "$unwind": {
+        "path": "$customers"
+      },
+      "nReturned": 445,
+      "executionTimeMillisEstimate": 6
+    },
+    {
+      "$match": {
+        "$expr": {
+          "$gt": [
+            "$customers.total_spending",
+            {
+              "$divide": [
+                {
+                  "$add": [
+                    "$max_spending",
+                    "$min_spending"
+                  ]
+                },
+                {
+                  "$const": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "nReturned": 3,
+      "executionTimeMillisEstimate": 6,
+      "expressionEvaluationPeakMemoryBytes": 512
+    },
+    {
+      "$addFields": {
+        "days_since_last_purchase": {
+          "$dateDiff": {
+            "startDate": "$customers.last_purchase",
+            "endDate": {
+              "$const": {
+                "$date": "2011-12-01T00:00:00Z"
+              }
+            },
+            "unit": {
+              "$const": "day"
+            }
+          }
+        }
+      },
+      "nReturned": 3,
+      "executionTimeMillisEstimate": 6,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$match": {
+        "days_since_last_purchase": {
+          "$gte": 60
+        }
+      },
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 6,
+      "expressionEvaluationPeakMemoryBytes": 512
+    },
+    {
+      "$lookup": {
+        "from": "locations",
+        "as": "location",
+        "localField": "customers.location_id",
+        "foreignField": "_id",
+        "unwinding": {
+          "preserveNullAndEmptyArrays": false
+        }
+      },
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 8,
+      "totalDocsExamined": 1,
+      "totalKeysExamined": 1,
+      "collectionScans": 0,
+      "indexesUsed": [
+        "_id_"
+      ],
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$lookup": {
+        "from": "countries",
+        "as": "country",
+        "localField": "location.country_id",
+        "foreignField": "_id",
+        "unwinding": {
+          "preserveNullAndEmptyArrays": false
+        }
+      },
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 8,
+      "totalDocsExamined": 1,
+      "totalKeysExamined": 1,
+      "collectionScans": 0,
+      "indexesUsed": [
+        "_id_"
+      ],
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$project": {
+        "days_since_last_purchase": true,
+        "customer_id": "$customers._id",
+        "name": "$customers.name",
+        "city": "$location.city",
+        "country": "$country.name",
+        "order_count": "$customers.order_count",
+        "total_spending": {
+          "$convert": {
+            "input": "$customers.total_spending",
+            "to": {
+              "$const": "double"
+            }
+          }
+        },
+        "_id": false
+      },
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 8,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "total_spending": -1,
+          "customer_id": 1
+        }
+      },
+      "totalDataSizeSortedBytesEstimate": 701,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 8,
+      "peakTrackedMemBytes": 701
+    }
+  ],
+  "queryShapeHash": "70B789FE38A507FFF2EB700C71A605E4714C69A35B36FE495341D0127450F795",
+  "peakTrackedMemBytes": 341334,
+  "serverInfo": {
+    "host": "LAPTOP-BCMMUCP1",
+    "port": 27017,
+    "version": "9.0.2",
+    "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "command": {
+    "aggregate": "orders",
+    "pipeline": [
+      {
+        "$match": {
+          "canceled": false,
+          "order_date": {
+            "$lt": {
+              "$date": "2011-12-01T00:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": "$user.user_id",
+          "name": {
+            "$first": "$user.name"
+          },
+          "location_id": {
+            "$first": "$user.location_id"
+          },
+          "total_spending": {
+            "$sum": "$total_amount"
+          },
+          "order_count": {
+            "$sum": 1
+          },
+          "last_purchase": {
+            "$max": "$order_date"
+          }
+        }
+      },
+      {
+        "$match": {
+          "order_count": {
+            "$gte": 3
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": null,
+          "customers": {
+            "$push": "$$ROOT"
+          },
+          "max_spending": {
+            "$max": "$total_spending"
+          },
+          "min_spending": {
+            "$min": "$total_spending"
+          }
+        }
+      },
+      {
+        "$unwind": "$customers"
+      },
+      {
+        "$match": {
+          "$expr": {
+            "$gt": [
+              "$customers.total_spending",
+              {
+                "$divide": [
+                  {
+                    "$add": [
+                      "$max_spending",
+                      "$min_spending"
+                    ]
+                  },
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$addFields": {
+          "days_since_last_purchase": {
+            "$dateDiff": {
+              "startDate": "$customers.last_purchase",
+              "endDate": {
+                "$date": "2011-12-01T00:00:00Z"
+              },
+              "unit": "day"
+            }
+          }
+        }
+      },
+      {
+        "$match": {
+          "days_since_last_purchase": {
+            "$gte": 60
+          }
+        }
+      },
+      {
+        "$lookup": {
+          "from": "locations",
+          "localField": "customers.location_id",
+          "foreignField": "_id",
+          "as": "location"
+        }
+      },
+      {
+        "$unwind": "$location"
+      },
+      {
+        "$lookup": {
+          "from": "countries",
+          "localField": "location.country_id",
+          "foreignField": "_id",
+          "as": "country"
+        }
+      },
+      {
+        "$unwind": "$country"
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "customer_id": "$customers._id",
+          "name": "$customers.name",
+          "city": "$location.city",
+          "country": "$country.name",
+          "days_since_last_purchase": 1,
+          "order_count": "$customers.order_count",
+          "total_spending": {
+            "$toDouble": "$customers.total_spending"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "total_spending": -1,
+          "customer_id": 1
+        }
+      }
+    ],
+    "cursor": {},
+    "allowDiskUse": true,
+    "$db": "online_retail_optimized"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796421878,
+        "i": 33
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796421878,
+      "i": 33
+    }
+  }
+}

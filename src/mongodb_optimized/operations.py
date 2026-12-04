@@ -10,7 +10,8 @@ import pymongo
 from bson.decimal128 import Decimal128
 
 
-client = pymongo.MongoClient("mongodb://localhost:27017/")
+# replicaSet is needed for multi-document transactions (same URI as transactions.py)
+client = pymongo.MongoClient("mongodb://localhost:27017/?replicaSet=rs0")
 db = client["online_retail_optimized"]
 
 users = db["users"]
@@ -160,33 +161,37 @@ def op_insert_2():
 # --------------------------------------------------
 
 def op_update_quantity():
-    result = orders.update_one(
-        {
-            "_id": 592,
-            "items.stock_code": "22969"
-        },
-        {
-            "$set": {"items.$.quantity": 16}
-        }
-    )
+    """
+    The order, its items and its totals are in ONE document, so a single
+    update_one changes the quantity and the totals together. A single-document
+    write is atomic in MongoDB, so no transaction is needed (in MySQL this needs
+    3 statements inside START TRANSACTION ... COMMIT).
+    arrayFilters changes every item with this stock_code, like the MySQL UPDATE
+    changes every line of the order with this product.
+    """
+    order_id, stock_code, new_quantity = 592, "22969", 16
 
-    if result.matched_count == 0:
+    order = orders.find_one({"_id": order_id, "items.stock_code": stock_code})
+    if order is None:
         raise ValueError("Order or product not found.")
 
-    order = orders.find_one({"_id": 592})
-    total_items, total_amount = calculate_totals(order["items"])
+    new_items = [
+        {**item, "quantity": new_quantity} if item["stock_code"] == stock_code else item
+        for item in order["items"]
+    ]
+    total_items, total_amount = calculate_totals(new_items)
 
     orders.update_one(
-        {"_id": 592},
-        {
-            "$set": {
-                "total_items": total_items,
-                "total_amount": total_amount
-            }
-        }
+        {"_id": order_id},
+        {"$set": {
+            "items.$[it].quantity": new_quantity,
+            "total_items": total_items,
+            "total_amount": total_amount
+        }},
+        array_filters=[{"it.stock_code": stock_code}]
     )
 
-    print("UPDATE 1: Order 592 updated.")
+    print(f"UPDATE 1: Order {order_id} updated (one atomic write).")
 
 
 # --------------------------------------------------
@@ -226,15 +231,34 @@ def op_cancel_order():
 # --------------------------------------------------
 
 def op_update_user_location():
-    result = users.update_one(
-        {"_id": 12517},
-        {"$set": {"location_id": 118}}
-    )
+    """
+    The user's location_id is copied (denormalized) into every order, in
+    orders.user.location_id. Changing it only in users would leave the old
+    value in the orders, so both are changed in the same transaction.
+    """
+    user_id, new_location_id = 12517, 118
 
-    if result.matched_count == 0:
-        raise ValueError("User 12517 does not exist.")
+    def operation(session):
+        result = users.update_one(
+            {"_id": user_id},
+            {"$set": {"location_id": new_location_id}},
+            session=session
+        )
+        if result.matched_count == 0:
+            raise ValueError(f"User {user_id} does not exist.")
 
-    print("UPDATE 3: User 12517 location updated.")
+        copies = orders.update_many(
+            {"user.user_id": user_id},
+            {"$set": {"user.location_id": new_location_id}},
+            session=session
+        )
+        return copies.modified_count
+
+    with client.start_session() as session:
+        updated_orders = session.with_transaction(operation)
+
+    print(f"UPDATE 3: User {user_id} location updated "
+          f"(and the copy in {updated_orders} orders).")
 
 
 # --------------------------------------------------

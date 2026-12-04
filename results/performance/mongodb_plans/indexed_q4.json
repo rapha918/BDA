@@ -1,0 +1,413 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "online_retail.orders",
+          "parsedQuery": {
+            "canceled": {
+              "$eq": false
+            }
+          },
+          "indexFilterSet": false,
+          "queryHash": "CD9FAC22",
+          "planCacheShapeHash": "CD9FAC22",
+          "planCacheKey": "A26A73E1",
+          "optimizationTimeMillis": 0,
+          "optimizationTimeMicros": 504,
+          "cursorType": "regular",
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "PROJECTION_SIMPLE",
+            "transformBy": {
+              "_id": 1,
+              "country_id": 1
+            },
+            "inputStage": {
+              "stage": "FETCH",
+              "nss": "online_retail.orders",
+              "inputStage": {
+                "stage": "IXSCAN",
+                "nss": "online_retail.orders",
+                "keyPattern": {
+                  "canceled": 1,
+                  "order_date": 1
+                },
+                "indexName": "idx_orders_canceled_date",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "canceled": [],
+                  "order_date": []
+                },
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "canceled": [
+                    "[false, false]"
+                  ],
+                  "order_date": [
+                    "[MinKey, MaxKey]"
+                  ]
+                }
+              }
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 4757,
+          "executionTimeMillis": 258,
+          "executionTimeMicros": 258744,
+          "totalKeysExamined": 4757,
+          "totalDocsExamined": 4757,
+          "executionStages": {
+            "isCached": false,
+            "stage": "PROJECTION_SIMPLE",
+            "nReturned": 4757,
+            "executionTimeMillisEstimate": 0,
+            "works": 4758,
+            "advanced": 4757,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 13,
+            "restoreState": 12,
+            "isEOF": 1,
+            "transformBy": {
+              "_id": 1,
+              "country_id": 1
+            },
+            "inputStage": {
+              "stage": "FETCH",
+              "nReturned": 4757,
+              "executionTimeMillisEstimate": 0,
+              "works": 4758,
+              "advanced": 4757,
+              "needTime": 0,
+              "needYield": 0,
+              "saveState": 13,
+              "restoreState": 12,
+              "isEOF": 1,
+              "nss": "online_retail.orders",
+              "docsExamined": 4757,
+              "alreadyHasObj": 0,
+              "inputStage": {
+                "stage": "IXSCAN",
+                "nReturned": 4757,
+                "executionTimeMillisEstimate": 0,
+                "works": 4758,
+                "advanced": 4757,
+                "needTime": 0,
+                "needYield": 0,
+                "saveState": 13,
+                "restoreState": 12,
+                "isEOF": 1,
+                "nss": "online_retail.orders",
+                "keyPattern": {
+                  "canceled": 1,
+                  "order_date": 1
+                },
+                "indexName": "idx_orders_canceled_date",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "canceled": [],
+                  "order_date": []
+                },
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "canceled": [
+                    "[false, false]"
+                  ],
+                  "order_date": [
+                    "[MinKey, MaxKey]"
+                  ]
+                },
+                "keysExamined": 4757,
+                "seeks": 1,
+                "dupsTested": 0,
+                "dupsDropped": 0,
+                "peakTrackedMemBytes": 0
+              }
+            }
+          }
+        }
+      },
+      "nReturned": 4757,
+      "executionTimeMillisEstimate": 1
+    },
+    {
+      "$lookup": {
+        "from": "invoices",
+        "as": "inv",
+        "localField": "_id",
+        "foreignField": "order_id",
+        "unwinding": {
+          "preserveNullAndEmptyArrays": false
+        }
+      },
+      "nReturned": 4757,
+      "executionTimeMillisEstimate": 258,
+      "totalDocsExamined": 4758,
+      "totalKeysExamined": 4758,
+      "collectionScans": 0,
+      "indexesUsed": [
+        "uq_invoices_order"
+      ],
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$group": {
+        "_id": "$country_id",
+        "invoice_count": {
+          "$sum": {
+            "$const": 1
+          }
+        },
+        "avg_invoice_value": {
+          "$avg": "$inv.total_amount"
+        },
+        "std_dev": {
+          "$stdDevPop": "$inv.total_amount"
+        },
+        "$willBeMerged": false
+      },
+      "nReturned": 30,
+      "executionTimeMillisEstimate": 258,
+      "maxAccumulatorMemoryUsageBytes": {
+        "invoice_count": 6960,
+        "avg_invoice_value": 6240,
+        "std_dev": 5520
+      },
+      "totalOutputDataSizeBytes": 9990,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "peakTrackedMemBytes": 19200
+    },
+    {
+      "$match": {
+        "invoice_count": {
+          "$gte": 20
+        }
+      },
+      "nReturned": 6,
+      "executionTimeMillisEstimate": 258,
+      "expressionEvaluationPeakMemoryBytes": 512
+    },
+    {
+      "$lookup": {
+        "from": "countries",
+        "as": "country",
+        "localField": "_id",
+        "foreignField": "_id",
+        "unwinding": {
+          "preserveNullAndEmptyArrays": false
+        }
+      },
+      "nReturned": 6,
+      "executionTimeMillisEstimate": 259,
+      "totalDocsExamined": 6,
+      "totalKeysExamined": 6,
+      "collectionScans": 0,
+      "indexesUsed": [
+        "_id_"
+      ],
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$project": {
+        "invoice_count": true,
+        "std_dev": true,
+        "country": "$country.name",
+        "avg_invoice_value": {
+          "$convert": {
+            "input": "$avg_invoice_value",
+            "to": {
+              "$const": "double"
+            }
+          }
+        },
+        "coefficient_of_variation": {
+          "$multiply": [
+            {
+              "$const": 100
+            },
+            {
+              "$divide": [
+                "$std_dev",
+                {
+                  "$convert": {
+                    "input": "$avg_invoice_value",
+                    "to": {
+                      "$const": "double"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "_id": false
+      },
+      "nReturned": 6,
+      "executionTimeMillisEstimate": 259,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "avg_invoice_value": -1,
+          "country": 1
+        }
+      },
+      "totalDataSizeSortedBytesEstimate": 2746,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 6,
+      "executionTimeMillisEstimate": 259,
+      "peakTrackedMemBytes": 2746
+    }
+  ],
+  "queryShapeHash": "C5FE411662D9EEFDC789DB050EF3778F7C6DEC61C839A45EE0E419595E74A9C5",
+  "peakTrackedMemBytes": 22458,
+  "serverInfo": {
+    "host": "LAPTOP-BCMMUCP1",
+    "port": 27017,
+    "version": "9.0.2",
+    "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "command": {
+    "aggregate": "orders",
+    "pipeline": [
+      {
+        "$match": {
+          "canceled": false
+        }
+      },
+      {
+        "$lookup": {
+          "from": "invoices",
+          "localField": "_id",
+          "foreignField": "order_id",
+          "as": "inv"
+        }
+      },
+      {
+        "$unwind": "$inv"
+      },
+      {
+        "$group": {
+          "_id": "$country_id",
+          "invoice_count": {
+            "$sum": 1
+          },
+          "avg_invoice_value": {
+            "$avg": "$inv.total_amount"
+          },
+          "std_dev": {
+            "$stdDevPop": "$inv.total_amount"
+          }
+        }
+      },
+      {
+        "$match": {
+          "invoice_count": {
+            "$gte": 20
+          }
+        }
+      },
+      {
+        "$lookup": {
+          "from": "countries",
+          "localField": "_id",
+          "foreignField": "_id",
+          "as": "country"
+        }
+      },
+      {
+        "$unwind": "$country"
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "country": "$country.name",
+          "invoice_count": 1,
+          "avg_invoice_value": {
+            "$toDouble": "$avg_invoice_value"
+          },
+          "std_dev": 1,
+          "coefficient_of_variation": {
+            "$multiply": [
+              100,
+              {
+                "$divide": [
+                  "$std_dev",
+                  {
+                    "$toDouble": "$avg_invoice_value"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$sort": {
+          "avg_invoice_value": -1,
+          "country": 1
+        }
+      }
+    ],
+    "cursor": {},
+    "allowDiskUse": true,
+    "$db": "online_retail"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796421809,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796421809,
+      "i": 3
+    }
+  }
+}
