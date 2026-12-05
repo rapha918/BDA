@@ -6,7 +6,7 @@
 flowchart LR
 
     subgraph EXTRACT["1. EXTRACT"]
-        A["Online Retail.csv <br/> 541.409 lines"]
+        A["Online Retail.csv <br/> 541.909 lines"]
         B["Names.xlsx <br/> 18.239 lines"]
         C["World Cities.csv <br/> 44.961 lines"]
     end
