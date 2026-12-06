@@ -265,6 +265,8 @@ python src/mongodb_optimized/queries.py
 python src/mongodb_optimized/operations.py
 python src/mongodb_optimized/concurrency_optimized.py
 python src/mongodb_optimized/transactions.py
+python src/mongodb_optimized/benchmark_mongo_optimized.py
+python src/mongodb_optimized/benchmark_concurrency_optimized.py
 ```
 
 The optimized scripts write their timing and validation results to `results/`, including:
