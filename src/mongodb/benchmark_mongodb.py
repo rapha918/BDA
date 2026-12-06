@@ -52,7 +52,7 @@ QUERIES = [
 
 # (collection, keys, name, why)
 INDEXES = [
-    ("invoices", [("total_amount", -1)], "idx_invoices_total",
+    ("invoices", [("total_amount", 1)], "idx_invoices_total",
      "Q1: MAX(total_amount) is read from the end of the index."),
     ("products", [("stock", 1)], "idx_products_stock",
      "Q2: stock < 1500, already sorted by stock."),
