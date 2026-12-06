@@ -17,7 +17,7 @@
             "invoices": 5667,
             "total_stock": 18867090
         },
-        "seconds": 0.0084
+        "seconds": 0.0614
     },
     "SCENARIO 2 - Insufficient stock": {
         "expected": "failure",
@@ -37,7 +37,7 @@
             "invoices": 5666,
             "total_stock": 18867102
         },
-        "seconds": 0.0021
+        "seconds": 0.0018
     },
     "SCENARIO 3 - Third product insufficient stock": {
         "expected": "failure",
@@ -57,7 +57,7 @@
             "invoices": 5666,
             "total_stock": 18867102
         },
-        "seconds": 0.0035
+        "seconds": 0.004
     },
     "SCENARIO 4 - Non-existent product": {
         "expected": "failure",
@@ -77,6 +77,6 @@
             "invoices": 5666,
             "total_stock": 18867102
         },
-        "seconds": 0.0032
+        "seconds": 0.0019
     }
 }

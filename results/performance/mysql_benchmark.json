@@ -2,10 +2,10 @@
   "environment": {
     "mysql": "8.0.46",
     "innodb_buffer_pool_mb": 128,
-    "cpus_visible": 32,
-    "python": "3.14.7",
-    "os": "Windows-11-10.0.26300-SP0",
-    "date": "2026-12-04T21:41:51",
+    "cpus_visible": 8,
+    "python": "3.14.6",
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "date": "2026-12-05T23:51:34",
     "repeat": 7,
     "dml_repeat": 3,
     "dml_ops": 2000,
@@ -121,14 +121,14 @@
         "index_bytes": 16384
       },
       "order_lines": {
-        "rows": 99982,
+        "rows": 99955,
         "data_bytes": 4734976,
-        "index_bytes": 5259264
+        "index_bytes": 5275648
       },
       "orders": {
         "rows": 5666,
         "data_bytes": 311296,
-        "index_bytes": 245760
+        "index_bytes": 262144
       },
       "products": {
         "rows": 3419,
@@ -145,170 +145,170 @@
       "Q1": {
         "rows": 1,
         "digest": "24a91270db863011601f8a489eb498e0",
-        "median_ms": 0.788,
-        "mean_ms": 0.787,
-        "min_ms": 0.691,
-        "stdev_ms": 0.053,
+        "median_ms": 0.855,
+        "mean_ms": 0.858,
+        "min_ms": 0.82,
+        "stdev_ms": 0.024,
         "runs_ms": [
-          0.829,
-          0.857,
-          0.83,
-          0.764,
-          0.753,
-          0.691,
-          0.788
+          0.855,
+          0.834,
+          0.89,
+          0.868,
+          0.85,
+          0.889,
+          0.82
         ]
       },
       "Q2": {
         "rows": 170,
         "digest": "6688b177553458110bb2a60e40f0ee31",
-        "median_ms": 0.881,
-        "mean_ms": 0.91,
+        "median_ms": 0.783,
+        "mean_ms": 0.851,
         "min_ms": 0.772,
-        "stdev_ms": 0.113,
+        "stdev_ms": 0.156,
         "runs_ms": [
-          0.881,
-          0.772,
-          0.919,
-          1.058,
-          1.082,
-          0.877,
-          0.782
+          1.232,
+          0.796,
+          0.781,
+          0.778,
+          0.783,
+          0.819,
+          0.772
         ]
       },
       "Q3": {
         "rows": 519,
         "digest": "81bd24d30ea841731b4d8fa500cfe52e",
-        "median_ms": 2.58,
-        "mean_ms": 2.654,
-        "min_ms": 2.444,
-        "stdev_ms": 0.204,
+        "median_ms": 2.936,
+        "mean_ms": 2.963,
+        "min_ms": 2.716,
+        "stdev_ms": 0.268,
         "runs_ms": [
-          3.099,
-          2.78,
-          2.58,
-          2.581,
-          2.547,
-          2.444,
-          2.548
+          3.545,
+          2.936,
+          2.762,
+          2.742,
+          2.716,
+          2.953,
+          3.084
         ]
       },
       "Q4": {
         "rows": 6,
-        "digest": "eede7ea39e2dca90ca22f148836df777",
-        "median_ms": 10.5,
-        "mean_ms": 17.141,
-        "min_ms": 9.601,
-        "stdev_ms": 8.315,
+        "digest": "a5dbc80fbee501acd5c1a06f2a6f5eba",
+        "median_ms": 8.15,
+        "mean_ms": 8.372,
+        "min_ms": 7.885,
+        "stdev_ms": 0.435,
         "runs_ms": [
-          27.11,
-          24.093,
-          9.655,
-          9.601,
-          10.5,
-          10.347,
-          28.677
+          9.02,
+          8.828,
+          8.15,
+          8.064,
+          7.936,
+          8.723,
+          7.885
         ]
       },
       "Q5": {
         "rows": 100,
         "digest": "f6f5cca2d637fa87ec3fbc45484dbc5d",
-        "median_ms": 1014.698,
-        "mean_ms": 1005.548,
-        "min_ms": 873.731,
-        "stdev_ms": 78.665,
+        "median_ms": 364.665,
+        "mean_ms": 374.354,
+        "min_ms": 354.202,
+        "stdev_ms": 24.524,
         "runs_ms": [
-          1014.698,
-          950.454,
-          1083.972,
-          1111.903,
-          1053.695,
-          950.386,
-          873.731
+          371.82,
+          354.202,
+          390.119,
+          427.195,
+          358.021,
+          354.454,
+          364.665
         ]
       },
       "Q6": {
         "rows": 1,
         "digest": "e4e07cccaa7d6aa86ab2141f45577172",
-        "median_ms": 4.969,
-        "mean_ms": 5.593,
-        "min_ms": 4.66,
-        "stdev_ms": 1.211,
+        "median_ms": 4.299,
+        "mean_ms": 4.267,
+        "min_ms": 3.946,
+        "stdev_ms": 0.161,
         "runs_ms": [
-          4.887,
-          8.43,
-          5.619,
-          5.662,
-          4.66,
-          4.969,
-          4.922
+          4.333,
+          4.282,
+          4.399,
+          4.144,
+          3.946,
+          4.468,
+          4.299
         ]
       },
       "Q7": {
         "rows": 3,
         "digest": "bdc4e1aa61da32aef93f2bda88658bfa",
-        "median_ms": 0.992,
-        "mean_ms": 1.023,
-        "min_ms": 0.925,
-        "stdev_ms": 0.101,
+        "median_ms": 0.911,
+        "mean_ms": 0.952,
+        "min_ms": 0.861,
+        "stdev_ms": 0.099,
         "runs_ms": [
-          1.038,
-          0.972,
-          0.992,
-          0.925,
-          0.995,
-          0.981,
-          1.259
+          0.968,
+          0.999,
+          0.897,
+          0.862,
+          1.165,
+          0.911,
+          0.861
         ]
       }
     },
     "dml": {
       "insert_order_with_5_lines_and_invoice": {
         "operations_per_run": 300,
-        "median_ms": 0.378,
-        "mean_ms": 0.38,
-        "min_ms": 0.362,
-        "stdev_ms": 0.016,
+        "median_ms": 0.265,
+        "mean_ms": 0.25,
+        "min_ms": 0.217,
+        "stdev_ms": 0.023,
         "runs_ms": [
-          0.401,
-          0.378,
-          0.362
+          0.267,
+          0.265,
+          0.217
         ]
       },
       "update_order_total": {
         "operations_per_run": 2000,
-        "median_ms": 0.111,
-        "mean_ms": 0.118,
-        "min_ms": 0.108,
-        "stdev_ms": 0.012,
+        "median_ms": 0.056,
+        "mean_ms": 0.057,
+        "min_ms": 0.055,
+        "stdev_ms": 0.002,
         "runs_ms": [
-          0.108,
-          0.136,
-          0.111
+          0.056,
+          0.06,
+          0.055
         ]
       },
       "update_line_quantity": {
         "operations_per_run": 2000,
-        "median_ms": 0.101,
-        "mean_ms": 0.102,
-        "min_ms": 0.099,
-        "stdev_ms": 0.002,
+        "median_ms": 0.05,
+        "mean_ms": 0.051,
+        "min_ms": 0.05,
+        "stdev_ms": 0.001,
         "runs_ms": [
-          0.105,
-          0.101,
-          0.099
+          0.051,
+          0.05,
+          0.05
         ]
       },
       "delete_line": {
         "operations_per_run": 2000,
-        "median_ms": 0.091,
-        "mean_ms": 0.089,
-        "min_ms": 0.081,
-        "stdev_ms": 0.006,
+        "median_ms": 0.049,
+        "mean_ms": 0.049,
+        "min_ms": 0.049,
+        "stdev_ms": 0.001,
         "runs_ms": [
-          0.091,
-          0.096,
-          0.081
+          0.049,
+          0.05,
+          0.049
         ]
       }
     }
@@ -368,12 +368,6 @@
         "index": "PRIMARY",
         "unique": true,
         "columns": "line_id"
-      },
-      {
-        "table": "order_lines",
-        "index": "fk_lines_order",
-        "unique": false,
-        "columns": "order_id"
       },
       {
         "table": "order_lines",
@@ -453,9 +447,9 @@
         "index_bytes": 16384
       },
       "order_lines": {
-        "rows": 99996,
+        "rows": 99955,
         "data_bytes": 4734976,
-        "index_bytes": 8945664
+        "index_bytes": 7356416
       },
       "orders": {
         "rows": 5666,
@@ -477,170 +471,170 @@
       "Q1": {
         "rows": 1,
         "digest": "24a91270db863011601f8a489eb498e0",
-        "median_ms": 0.076,
-        "mean_ms": 0.096,
-        "min_ms": 0.061,
-        "stdev_ms": 0.039,
+        "median_ms": 0.087,
+        "mean_ms": 0.086,
+        "min_ms": 0.077,
+        "stdev_ms": 0.009,
         "runs_ms": [
-          0.163,
-          0.15,
+          0.103,
+          0.091,
           0.088,
-          0.076,
-          0.069,
-          0.066,
-          0.061
+          0.079,
+          0.087,
+          0.078,
+          0.077
         ]
       },
       "Q2": {
         "rows": 170,
         "digest": "6688b177553458110bb2a60e40f0ee31",
-        "median_ms": 0.239,
-        "mean_ms": 0.263,
-        "min_ms": 0.216,
-        "stdev_ms": 0.049,
+        "median_ms": 0.229,
+        "mean_ms": 0.231,
+        "min_ms": 0.215,
+        "stdev_ms": 0.012,
         "runs_ms": [
-          0.357,
-          0.317,
-          0.253,
-          0.238,
-          0.239,
-          0.22,
-          0.216
+          0.258,
+          0.229,
+          0.225,
+          0.215,
+          0.221,
+          0.235,
+          0.232
         ]
       },
       "Q3": {
         "rows": 519,
         "digest": "81bd24d30ea841731b4d8fa500cfe52e",
-        "median_ms": 1.791,
-        "mean_ms": 1.868,
-        "min_ms": 1.658,
-        "stdev_ms": 0.23,
+        "median_ms": 1.537,
+        "mean_ms": 1.625,
+        "min_ms": 1.479,
+        "stdev_ms": 0.129,
         "runs_ms": [
-          2.413,
-          1.791,
-          1.795,
-          1.769,
-          1.776,
-          1.875,
-          1.658
+          1.751,
+          1.724,
+          1.829,
+          1.535,
+          1.537,
+          1.517,
+          1.479
         ]
       },
       "Q4": {
         "rows": 6,
-        "digest": "eede7ea39e2dca90ca22f148836df777",
-        "median_ms": 11.602,
-        "mean_ms": 15.064,
-        "min_ms": 11.342,
-        "stdev_ms": 7.151,
+        "digest": "a5dbc80fbee501acd5c1a06f2a6f5eba",
+        "median_ms": 9.082,
+        "mean_ms": 9.099,
+        "min_ms": 8.725,
+        "stdev_ms": 0.297,
         "runs_ms": [
-          12.445,
-          32.379,
-          11.342,
-          11.431,
-          11.581,
-          11.602,
-          14.669
+          9.022,
+          9.484,
+          9.546,
+          9.082,
+          8.75,
+          8.725,
+          9.085
         ]
       },
       "Q5": {
         "rows": 100,
         "digest": "f6f5cca2d637fa87ec3fbc45484dbc5d",
-        "median_ms": 771.937,
-        "mean_ms": 763.028,
-        "min_ms": 565.587,
-        "stdev_ms": 107.214,
+        "median_ms": 305.016,
+        "mean_ms": 308.63,
+        "min_ms": 299.206,
+        "stdev_ms": 7.971,
         "runs_ms": [
-          905.697,
-          704.422,
-          879.899,
-          712.804,
-          565.587,
-          800.853,
-          771.937
+          305.016,
+          299.206,
+          303.553,
+          313.714,
+          304.737,
+          325.242,
+          308.939
         ]
       },
       "Q6": {
         "rows": 1,
         "digest": "e4e07cccaa7d6aa86ab2141f45577172",
-        "median_ms": 3.604,
-        "mean_ms": 4.498,
-        "min_ms": 3.334,
-        "stdev_ms": 1.604,
+        "median_ms": 3.272,
+        "mean_ms": 3.296,
+        "min_ms": 3.089,
+        "stdev_ms": 0.239,
         "runs_ms": [
-          3.604,
-          3.444,
-          3.415,
-          6.074,
-          7.765,
-          3.847,
-          3.334
+          3.34,
+          3.356,
+          3.819,
+          3.272,
+          3.089,
+          3.111,
+          3.089
         ]
       },
       "Q7": {
         "rows": 3,
         "digest": "bdc4e1aa61da32aef93f2bda88658bfa",
-        "median_ms": 0.986,
-        "mean_ms": 1.058,
-        "min_ms": 0.94,
-        "stdev_ms": 0.131,
+        "median_ms": 0.917,
+        "mean_ms": 0.947,
+        "min_ms": 0.847,
+        "stdev_ms": 0.084,
         "runs_ms": [
-          0.986,
-          0.986,
-          0.94,
-          0.963,
-          1.008,
-          1.242,
-          1.282
+          1.031,
+          1.089,
+          0.991,
+          0.875,
+          0.847,
+          0.917,
+          0.882
         ]
       }
     },
     "dml": {
       "insert_order_with_5_lines_and_invoice": {
         "operations_per_run": 300,
-        "median_ms": 0.36,
-        "mean_ms": 0.377,
-        "min_ms": 0.353,
-        "stdev_ms": 0.03,
+        "median_ms": 0.233,
+        "mean_ms": 0.244,
+        "min_ms": 0.227,
+        "stdev_ms": 0.02,
         "runs_ms": [
-          0.353,
-          0.419,
-          0.36
+          0.272,
+          0.227,
+          0.233
         ]
       },
       "update_order_total": {
         "operations_per_run": 2000,
-        "median_ms": 0.122,
-        "mean_ms": 0.123,
-        "min_ms": 0.118,
-        "stdev_ms": 0.004,
+        "median_ms": 0.059,
+        "mean_ms": 0.059,
+        "min_ms": 0.058,
+        "stdev_ms": 0.0,
         "runs_ms": [
-          0.122,
-          0.128,
-          0.118
+          0.058,
+          0.059,
+          0.059
         ]
       },
       "update_line_quantity": {
         "operations_per_run": 2000,
-        "median_ms": 0.122,
-        "mean_ms": 0.124,
-        "min_ms": 0.115,
-        "stdev_ms": 0.008,
+        "median_ms": 0.063,
+        "mean_ms": 0.062,
+        "min_ms": 0.062,
+        "stdev_ms": 0.0,
         "runs_ms": [
-          0.122,
-          0.134,
-          0.115
+          0.063,
+          0.063,
+          0.062
         ]
       },
       "delete_line": {
         "operations_per_run": 2000,
-        "median_ms": 0.096,
-        "mean_ms": 0.094,
-        "min_ms": 0.088,
-        "stdev_ms": 0.004,
+        "median_ms": 0.05,
+        "mean_ms": 0.05,
+        "min_ms": 0.05,
+        "stdev_ms": 0.0,
         "runs_ms": [
-          0.098,
-          0.096,
-          0.088
+          0.05,
+          0.05,
+          0.05
         ]
       }
     }
@@ -700,12 +694,6 @@
         "index": "PRIMARY",
         "unique": true,
         "columns": "line_id"
-      },
-      {
-        "table": "order_lines",
-        "index": "fk_lines_order",
-        "unique": false,
-        "columns": "order_id"
       },
       {
         "table": "order_lines",
@@ -785,9 +773,9 @@
         "index_bytes": 16384
       },
       "order_lines": {
-        "rows": 99982,
+        "rows": 99968,
         "data_bytes": 4734976,
-        "index_bytes": 12763136
+        "index_bytes": 10076160
       },
       "orders": {
         "rows": 5666,
@@ -809,120 +797,120 @@
       "Q1": {
         "rows": 1,
         "digest": "24a91270db863011601f8a489eb498e0",
-        "median_ms": 0.076,
-        "mean_ms": 0.108,
-        "min_ms": 0.067,
-        "stdev_ms": 0.051,
+        "median_ms": 0.055,
+        "mean_ms": 0.059,
+        "min_ms": 0.049,
+        "stdev_ms": 0.012,
         "runs_ms": [
-          0.117,
-          0.076,
-          0.14,
-          0.076,
-          0.068,
-          0.067,
-          0.216
+          0.085,
+          0.069,
+          0.05,
+          0.056,
+          0.055,
+          0.051,
+          0.049
         ]
       },
       "Q2": {
         "rows": 170,
         "digest": "6688b177553458110bb2a60e40f0ee31",
-        "median_ms": 0.28,
-        "mean_ms": 0.286,
-        "min_ms": 0.221,
-        "stdev_ms": 0.056,
+        "median_ms": 0.193,
+        "mean_ms": 0.194,
+        "min_ms": 0.181,
+        "stdev_ms": 0.01,
         "runs_ms": [
-          0.387,
-          0.326,
-          0.318,
-          0.28,
-          0.243,
-          0.228,
-          0.221
+          0.195,
+          0.201,
+          0.193,
+          0.184,
+          0.181,
+          0.212,
+          0.192
         ]
       },
       "Q3": {
         "rows": 519,
         "digest": "81bd24d30ea841731b4d8fa500cfe52e",
-        "median_ms": 1.832,
-        "mean_ms": 1.822,
-        "min_ms": 1.648,
-        "stdev_ms": 0.094,
+        "median_ms": 1.51,
+        "mean_ms": 1.547,
+        "min_ms": 1.468,
+        "stdev_ms": 0.101,
         "runs_ms": [
-          1.735,
-          1.909,
-          1.941,
-          1.832,
-          1.817,
-          1.872,
-          1.648
+          1.789,
+          1.518,
+          1.468,
+          1.543,
+          1.499,
+          1.51,
+          1.5
         ]
       },
       "Q4": {
         "rows": 6,
-        "digest": "f1ee49b4e45582b947e4c33140bd958d",
-        "median_ms": 2.064,
-        "mean_ms": 2.119,
-        "min_ms": 1.986,
-        "stdev_ms": 0.121,
+        "digest": "47c578a7d1722de359f2261e8d815d95",
+        "median_ms": 1.719,
+        "mean_ms": 1.745,
+        "min_ms": 1.659,
+        "stdev_ms": 0.083,
         "runs_ms": [
-          2.128,
-          2.325,
-          2.271,
-          2.064,
-          1.986,
-          2.014,
-          2.05
+          1.777,
+          1.922,
+          1.765,
+          1.709,
+          1.659,
+          1.719,
+          1.664
         ]
       },
       "Q5": {
         "rows": 100,
         "digest": "f6f5cca2d637fa87ec3fbc45484dbc5d",
-        "median_ms": 355.79,
-        "mean_ms": 371.477,
-        "min_ms": 298.072,
-        "stdev_ms": 54.49,
+        "median_ms": 198.504,
+        "mean_ms": 202.059,
+        "min_ms": 195.936,
+        "stdev_ms": 7.315,
         "runs_ms": [
-          372.571,
-          452.384,
-          449.315,
-          355.79,
-          340.626,
-          298.072,
-          331.579
+          199.863,
+          197.438,
+          205.974,
+          218.443,
+          198.252,
+          198.504,
+          195.936
         ]
       },
       "Q6": {
         "rows": 1,
         "digest": "e4e07cccaa7d6aa86ab2141f45577172",
-        "median_ms": 3.311,
-        "mean_ms": 3.593,
-        "min_ms": 3.088,
-        "stdev_ms": 0.834,
+        "median_ms": 3.403,
+        "mean_ms": 3.402,
+        "min_ms": 3.304,
+        "stdev_ms": 0.085,
         "runs_ms": [
-          3.088,
-          3.204,
-          3.13,
-          3.311,
-          5.613,
-          3.487,
-          3.315
+          3.486,
+          3.541,
+          3.403,
+          3.304,
+          3.319,
+          3.324,
+          3.438
         ]
       },
       "Q7": {
         "rows": 3,
         "digest": "bdc4e1aa61da32aef93f2bda88658bfa",
-        "median_ms": 0.967,
-        "mean_ms": 0.974,
-        "min_ms": 0.954,
-        "stdev_ms": 0.017,
+        "median_ms": 0.988,
+        "mean_ms": 0.985,
+        "min_ms": 0.894,
+        "stdev_ms": 0.062,
         "runs_ms": [
-          1.012,
-          0.967,
-          0.964,
-          0.985,
-          0.967,
-          0.971,
-          0.954
+          1.041,
+          0.95,
+          0.936,
+          0.988,
+          1.093,
+          0.992,
+          0.894
         ]
       }
     },

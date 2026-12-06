@@ -1,2 +1,2 @@
--> Filter: (p.stock < 1500)  (cost=36.3 rows=170) (actual time=0.0041..0.031 rows=170 loops=1)
-    -> Covering index range scan on p using idx_products_stock over (stock < 1500)  (cost=36.3 rows=170) (actual time=0.0036..0.025 rows=170 loops=1)
+-> Filter: (p.stock < 1500)  (cost=36.3 rows=170) (actual time=0.00321..0.0308 rows=170 loops=1)
+    -> Covering index range scan on p using idx_products_stock over (stock < 1500)  (cost=36.3 rows=170) (actual time=0.00283..0.0236 rows=170 loops=1)

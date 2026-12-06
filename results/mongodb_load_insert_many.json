@@ -2,15 +2,15 @@
   "method": "insert_many",
   "batch_size": 5000,
   "load_seconds_per_table": {
-    "countries": 0.009,
-    "locations": 0.008,
-    "users": 0.021,
-    "products": 0.04,
-    "orders": 0.101,
-    "invoices": 0.107,
-    "order_lines": 1.26
+    "countries": 0.07,
+    "locations": 0.022,
+    "users": 0.045,
+    "products": 0.064,
+    "orders": 0.165,
+    "invoices": 0.143,
+    "order_lines": 1.352
   },
-  "load_seconds_total": 1.546,
+  "load_seconds_total": 1.861,
   "row_counts": {
     "countries": 31,
     "locations": 283,

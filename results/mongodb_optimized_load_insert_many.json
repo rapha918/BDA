@@ -3,13 +3,13 @@
     "load_method": "insert_many",
     "batch_size": 5000,
     "load_times_seconds": {
-        "users": 0.0191,
-        "locations": 0.0049,
-        "countries": 0.0024,
-        "products": 0.022,
-        "orders": 0.2498
+        "users": 0.0393,
+        "locations": 0.0119,
+        "countries": 0.0076,
+        "products": 0.0414,
+        "orders": 1.0772
     },
-    "total_load_time_seconds": 0.2982,
+    "total_load_time_seconds": 1.1774,
     "counts": {
         "users": 2471,
         "locations": 283,
@@ -39,5 +39,5 @@
         "invoices": true
     },
     "all_checks_passed": true,
-    "total_execution_time_seconds": 0.9372
+    "total_execution_time_seconds": 1.7675
 }

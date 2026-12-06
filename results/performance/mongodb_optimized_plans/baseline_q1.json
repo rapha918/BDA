@@ -11,7 +11,7 @@
           "planCacheShapeHash": "220BFA8E",
           "planCacheKey": "28C68FFD",
           "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 253,
+          "optimizationTimeMicros": 407,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -32,7 +32,7 @@
             },
             "slotBasedPlan": {
               "slots": "$$RESULT=s8 env: {  }",
-              "stages": "[3] project [s8 = newObj(\"_id\", s6, \"highest_invoice_amount\", s7)] \n[3] project [s6 = null, s7 = (s5 ?: null)] \n[3] group [] [s5 = max(fillType(s3, 1088, Nothing))] spillSlots[s4] mergingExprs[max(fillType(s4, 1088, Nothing))] \n[1] scan generic [s1 = record, s2 = recordId] [s3 = total_amount] @\"88a74894-2035-40d0-ac52-1c2f53414435\" "
+              "stages": "[3] project [s8 = newObj(\"_id\", s6, \"highest_invoice_amount\", s7)] \n[3] project [s6 = null, s7 = (s5 ?: null)] \n[3] group [] [s5 = max(fillType(s3, 1088, Nothing))] spillSlots[s4] mergingExprs[max(fillType(s4, 1088, Nothing))] \n[1] scan generic [s1 = record, s2 = recordId] [s3 = total_amount] @\"f7c6e8c7-3450-4054-8ebf-858dfa6c3000\" "
             }
           },
           "rejectedPlans": []
@@ -40,15 +40,15 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 1,
-          "executionTimeMillis": 3,
-          "executionTimeMicros": 3101,
+          "executionTimeMillis": 7,
+          "executionTimeMicros": 7175,
           "totalKeysExamined": 0,
           "totalDocsExamined": 5666,
           "executionStages": {
             "stage": "project",
             "planNodeId": 3,
             "nReturned": 1,
-            "executionTimeMillisEstimate": 0,
+            "executionTimeMillisEstimate": 4,
             "opens": 1,
             "closes": 1,
             "saveState": 2,
@@ -61,7 +61,7 @@
               "stage": "project",
               "planNodeId": 3,
               "nReturned": 1,
-              "executionTimeMillisEstimate": 0,
+              "executionTimeMillisEstimate": 4,
               "opens": 1,
               "closes": 1,
               "saveState": 2,
@@ -75,7 +75,7 @@
                 "stage": "group",
                 "planNodeId": 3,
                 "nReturned": 1,
-                "executionTimeMillisEstimate": 0,
+                "executionTimeMillisEstimate": 4,
                 "opens": 1,
                 "closes": 1,
                 "saveState": 2,
@@ -101,7 +101,7 @@
                   "stage": "scan",
                   "planNodeId": 1,
                   "nReturned": 5666,
-                  "executionTimeMillisEstimate": 0,
+                  "executionTimeMillisEstimate": 4,
                   "opens": 1,
                   "closes": 2,
                   "saveState": 2,
@@ -123,7 +123,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 0
+      "executionTimeMillisEstimate": 5
     },
     {
       "$project": {
@@ -138,13 +138,13 @@
         "_id": false
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 0,
+      "executionTimeMillisEstimate": 5,
       "expressionEvaluationPeakMemoryBytes": 0
     }
   ],
   "queryShapeHash": "EDB5474AE5E72EF9BCE1B74AD558F01724D0E609365E3D335DCDA964BA0396A2",
   "serverInfo": {
-    "host": "LAPTOP-BCMMUCP1",
+    "host": "Davids-Air.home",
     "port": 27017,
     "version": "9.0.2",
     "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
@@ -184,8 +184,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796421876,
-        "i": 9
+        "t": 1796514858,
+        "i": 1
       }
     },
     "signature": {
@@ -200,8 +200,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796421876,
-      "i": 9
+      "t": 1796514858,
+      "i": 1
     }
   }
 }

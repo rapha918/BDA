@@ -14,8 +14,8 @@
           "queryHash": "7CE7742C",
           "planCacheShapeHash": "7CE7742C",
           "planCacheKey": "07D9A8C2",
-          "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 490,
+          "optimizationTimeMillis": 1,
+          "optimizationTimeMicros": 1245,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -60,7 +60,7 @@
             },
             "slotBasedPlan": {
               "slots": "$$RESULT=s13 env: {  }",
-              "stages": "[4] project [s13 = makeObj(MakeObjSpec([uk_locations = Set(0)], Open, NewObj, 0), s5, s12)] \n[4] project [s12 = (s11 ?: [])] \n[4] hash_lookup [s11 = addToArray(s6)] \n    outer s9 \n        [4] project [s9 = arrayToSet(\n            if (isArray(s3) ?: false) \n            then \n                if isArrayEmpty(s3) \n                then [null] \n                else s3 \n            \n            else newArray((s3 ?: null)) \n       )] \n        [2] project [s5 = newBsonObj(\"_id\", s3)] \n        [1] filter {traverseF(s4, lambda(l2.0) { ((move(l2.0) == \"United Kingdom\") ?: false) }, false)} \n        [1] scan generic [s1 = record, s2 = recordId] [s3 = _id, s4 = name] @\"220276a4-dbbe-4e51-814c-4fb09dd73bff\" \n    inner s10 s6 \n        [4] project [s10 = arrayToSet(\n            let [\n                l5.0 = (s8 ?: null) \n            ] \n            in \n                if isArray(l5.0) \n                then concatArrays(l5.0, newArray(l5.0)) \n                else newArray(move(l5.0)) \n       )] \n        [3] scan generic [s6 = record, s7 = recordId] [s8 = country_id] @\"f319ce56-f20e-4404-ab7b-7d1bfecb70e1\" \n"
+              "stages": "[4] project [s13 = makeObj(MakeObjSpec([uk_locations = Set(0)], Open, NewObj, 0), s5, s12)] \n[4] project [s12 = (s11 ?: [])] \n[4] hash_lookup [s11 = addToArray(s6)] \n    outer s9 \n        [4] project [s9 = arrayToSet(\n            if (isArray(s3) ?: false) \n            then \n                if isArrayEmpty(s3) \n                then [null] \n                else s3 \n            \n            else newArray((s3 ?: null)) \n       )] \n        [2] project [s5 = newBsonObj(\"_id\", s3)] \n        [1] filter {traverseF(s4, lambda(l2.0) { ((move(l2.0) == \"United Kingdom\") ?: false) }, false)} \n        [1] scan generic [s1 = record, s2 = recordId] [s3 = _id, s4 = name] @\"fb287f0c-b33f-48fe-af89-406596a981ed\" \n    inner s10 s6 \n        [4] project [s10 = arrayToSet(\n            let [\n                l5.0 = (s8 ?: null) \n            ] \n            in \n                if isArray(l5.0) \n                then concatArrays(l5.0, newArray(l5.0)) \n                else newArray(move(l5.0)) \n       )] \n        [3] scan generic [s6 = record, s7 = recordId] [s8 = country_id] @\"47271af0-36ac-417c-9701-57e46cecc8ef\" \n"
             }
           },
           "rejectedPlans": []
@@ -68,8 +68,8 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 1,
-          "executionTimeMillis": 6,
-          "executionTimeMicros": 6186,
+          "executionTimeMillis": 4,
+          "executionTimeMicros": 4628,
           "totalKeysExamined": 0,
           "totalDocsExamined": 314,
           "executionStages": {
@@ -226,7 +226,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 1
+      "executionTimeMillisEstimate": 2
     },
     {
       "$addFields": {
@@ -253,7 +253,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 2,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -261,7 +261,7 @@
         "path": "$uk_locations"
       },
       "nReturned": 10,
-      "executionTimeMillisEstimate": 1
+      "executionTimeMillisEstimate": 2
     },
     {
       "$match": {
@@ -290,7 +290,7 @@
         ]
       },
       "nReturned": 9,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 2,
       "expressionEvaluationPeakMemoryBytes": 512
     },
     {
@@ -327,7 +327,7 @@
         }
       },
       "nReturned": 9,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 2,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -390,7 +390,7 @@
         }
       },
       "nReturned": 9,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 2,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -420,7 +420,7 @@
         }
       },
       "nReturned": 9,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 2,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -430,7 +430,7 @@
         }
       },
       "nReturned": 3,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 2,
       "expressionEvaluationPeakMemoryBytes": 512
     },
     {
@@ -465,8 +465,8 @@
       "nReturned": 3,
       "executionTimeMillisEstimate": 5,
       "maxAccumulatorMemoryUsageBytes": {
-        "distance_km": 528,
-        "customers": 4072
+        "distance_km": 432,
+        "customers": 3976
       },
       "totalOutputDataSizeBytes": 4399,
       "usedDisk": false,
@@ -474,7 +474,7 @@
       "spilledDataStorageSize": 0,
       "spilledBytes": 0,
       "spilledRecords": 0,
-      "peakTrackedMemBytes": 4648
+      "peakTrackedMemBytes": 4456
     },
     {
       "$project": {
@@ -512,7 +512,7 @@
   "queryShapeHash": "805FF53AC3329FCEC58E97AA26940D67D6CC40E017F471C45064D242965609E5",
   "peakTrackedMemBytes": 26578,
   "serverInfo": {
-    "host": "LAPTOP-BCMMUCP1",
+    "host": "Davids-Air.home",
     "port": 27017,
     "version": "9.0.2",
     "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
@@ -721,8 +721,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796421876,
-        "i": 9
+        "t": 1796514858,
+        "i": 1
       }
     },
     "signature": {
@@ -737,8 +737,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796421876,
-      "i": 9
+      "t": 1796514858,
+      "i": 1
     }
   }
 }

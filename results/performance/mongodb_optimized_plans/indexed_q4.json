@@ -14,8 +14,8 @@
           "queryHash": "2AE3E0ED",
           "planCacheShapeHash": "2AE3E0ED",
           "planCacheKey": "7C34FBCF",
-          "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 499,
+          "optimizationTimeMillis": 1,
+          "optimizationTimeMicros": 1188,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -71,7 +71,7 @@
             },
             "slotBasedPlan": {
               "slots": "$$RESULT=s18 env: { s5 = {\"canceled\" : 1, \"order_date\" : 1} }",
-              "stages": "[5] filter {traverseF(s10, lambda(l2.0) { ((move(l2.0) >= 20) ?: false) }, false)} \n[4] project [s18 = newObj(\"_id\", s16, \"invoice_count\", s10, \"average_invoice_value\", s12, \"standard_deviation\", s17)] \n[4] project [s17 = stdDevPopFinalize(s15)] \n[4] group [s16] [s10 = _internalCount::accumulate(s10, 1), s12 = _internalArithmeticAverage::accumulate(s12, s9), s15 = aggStdDev(s9)] spillSlots[s11, s13, s14] mergingExprs[_internalCount::merge(s11), _internalArithmeticAverage::merge(s13), aggMergeStdDevs(s14)] \n[4] project [s16 = (s8 ?: null)] \n[2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = country, s9 = total_amount] @\"88a74894-2035-40d0-ac52-1c2f53414435\" \n[1] ixseek seekKeyLow = KS(6E0A01) seekKeyHigh = KS(6EF0FE) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"88a74894-2035-40d0-ac52-1c2f53414435\" @\"idx_orders_canceled_date\" forward "
+              "stages": "[5] filter {traverseF(s10, lambda(l2.0) { ((move(l2.0) >= 20) ?: false) }, false)} \n[4] project [s18 = newObj(\"_id\", s16, \"invoice_count\", s10, \"average_invoice_value\", s12, \"standard_deviation\", s17)] \n[4] project [s17 = stdDevPopFinalize(s15)] \n[4] group [s16] [s10 = _internalCount::accumulate(s10, 1), s12 = _internalArithmeticAverage::accumulate(s12, s9), s15 = aggStdDev(s9)] spillSlots[s11, s13, s14] mergingExprs[_internalCount::merge(s11), _internalArithmeticAverage::merge(s13), aggMergeStdDevs(s14)] \n[4] project [s16 = (s8 ?: null)] \n[2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = country, s9 = total_amount] @\"f7c6e8c7-3450-4054-8ebf-858dfa6c3000\" \n[1] ixseek seekKeyLow = KS(6E0A01) seekKeyHigh = KS(6EF0FE) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"f7c6e8c7-3450-4054-8ebf-858dfa6c3000\" @\"idx_orders_canceled_date\" forward "
             }
           },
           "rejectedPlans": []
@@ -79,15 +79,15 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 6,
-          "executionTimeMillis": 13,
-          "executionTimeMicros": 13548,
+          "executionTimeMillis": 7,
+          "executionTimeMicros": 7785,
           "totalKeysExamined": 4757,
           "totalDocsExamined": 4757,
           "executionStages": {
             "stage": "filter",
             "planNodeId": 5,
             "nReturned": 6,
-            "executionTimeMillisEstimate": 4,
+            "executionTimeMillisEstimate": 3,
             "opens": 1,
             "closes": 1,
             "saveState": 2,
@@ -99,7 +99,7 @@
               "stage": "project",
               "planNodeId": 4,
               "nReturned": 30,
-              "executionTimeMillisEstimate": 4,
+              "executionTimeMillisEstimate": 3,
               "opens": 1,
               "closes": 1,
               "saveState": 2,
@@ -112,7 +112,7 @@
                 "stage": "project",
                 "planNodeId": 4,
                 "nReturned": 30,
-                "executionTimeMillisEstimate": 4,
+                "executionTimeMillisEstimate": 3,
                 "opens": 1,
                 "closes": 1,
                 "saveState": 2,
@@ -125,7 +125,7 @@
                   "stage": "group",
                   "planNodeId": 4,
                   "nReturned": 30,
-                  "executionTimeMillisEstimate": 4,
+                  "executionTimeMillisEstimate": 3,
                   "opens": 1,
                   "closes": 1,
                   "saveState": 2,
@@ -159,7 +159,7 @@
                     "stage": "project",
                     "planNodeId": 4,
                     "nReturned": 4757,
-                    "executionTimeMillisEstimate": 0,
+                    "executionTimeMillisEstimate": 3,
                     "opens": 1,
                     "closes": 2,
                     "saveState": 2,
@@ -172,7 +172,7 @@
                       "stage": "fetch",
                       "planNodeId": 2,
                       "nReturned": 4757,
-                      "executionTimeMillisEstimate": 0,
+                      "executionTimeMillisEstimate": 3,
                       "opens": 1,
                       "closes": 2,
                       "saveState": 2,
@@ -273,7 +273,7 @@
   "queryShapeHash": "EF5AB42BEC928200DB175BCE93109A16718B585BAD47F30E074E442D24B5694E",
   "peakTrackedMemBytes": 7680,
   "serverInfo": {
-    "host": "LAPTOP-BCMMUCP1",
+    "host": "Davids-Air.home",
     "port": 27017,
     "version": "9.0.2",
     "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
@@ -353,8 +353,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796421878,
-        "i": 33
+        "t": 1796514869,
+        "i": 18
       }
     },
     "signature": {
@@ -369,8 +369,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796421878,
-      "i": 33
+      "t": 1796514869,
+      "i": 18
     }
   }
 }
