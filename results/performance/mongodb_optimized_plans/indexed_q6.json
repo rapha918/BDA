@@ -26,7 +26,7 @@
           "planCacheShapeHash": "FE9F576B",
           "planCacheKey": "1A7FC8E2",
           "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 712,
+          "optimizationTimeMicros": 640,
           "cursorType": "regular",
           "ceSamplingMetadata": {},
           "maxIndexedOrSolutionsReached": false,
@@ -87,7 +87,7 @@
             },
             "slotBasedPlan": {
               "slots": "$$RESULT=s37 env: { s5 = {\"canceled\" : 1, \"order_date\" : 1} }",
-              "stages": "[6] project [s37 = newObj(\"_id\", s34, \"customers\", s28, \"max_spending\", s35, \"min_spending\", s36)] \n[6] project [s34 = null, s35 = (s31 ?: null), s36 = (s33 ?: null)] \n[6] group [] [s28 = _internalPush::accumulate(s28, s27), s31 = max(fillType(s25, 1088, Nothing)), s33 = min(fillType(s25, 1088, Nothing))] spillSlots[s29, s30, s32] mergingExprs[_internalPush::merge(s29), max(fillType(s30, 1088, Nothing)), min(fillType(s32, 1088, Nothing))] \n[5] filter {traverseF(s20, lambda(l5.0) { ((move(l5.0) >= 3) ?: false) }, false)} \n[4] project [s27 = newObj(\"_id\", s24, \"name\", s14, \"location_id\", s16, \"total_spending\", s25, \"order_count\", s20, \"last_purchase\", s26)] \n[4] project [s25 = doubleDoubleSumFinalize(s19), s26 = (s23 ?: null)] \n[4] group [s24] [s14 = _internalFirst::accumulate(s14, s12), s16 = _internalFirst::accumulate(s16, s11), s19 = aggDoubleDoubleSum(s9), s20 = _internalCount::accumulate(s20, 1), s23 = max(fillType(s8, 1088, Nothing))] spillSlots[s15, s17, s18, s21, s22] mergingExprs[_internalFirst::merge(s15), _internalFirst::merge(s17), aggMergeDoubleDoubleSums(s18), _internalCount::merge(s21), max(fillType(s22, 1088, Nothing))] \n[4] project [s24 = (s13 ?: null)] \n[4] extract_field_paths inputs[s8 = Get(order_date)/Id, s9 = Get(total_amount)/Id, s10 = Get(user)/Id] outputs[s11 = Get(user)/Traverse/Get(location_id)/Id, s12 = Get(user)/Traverse/Get(name)/Id, s13 = Get(user)/Traverse/Get(user_id)/Id] \n[2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = order_date, s9 = total_amount, s10 = user] @\"f7c6e8c7-3450-4054-8ebf-858dfa6c3000\" \n[1] ixseek seekKeyLow = KS(6E78000000000000000001) seekKeyHigh = KS(6E7880000133F6EBAC0001) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"f7c6e8c7-3450-4054-8ebf-858dfa6c3000\" @\"idx_orders_canceled_date\" forward "
+              "stages": "[6] project [s37 = newObj(\"_id\", s34, \"customers\", s28, \"max_spending\", s35, \"min_spending\", s36)] \n[6] project [s34 = null, s35 = (s31 ?: null), s36 = (s33 ?: null)] \n[6] group [] [s28 = _internalPush::accumulate(s28, s27), s31 = max(fillType(s25, 1088, Nothing)), s33 = min(fillType(s25, 1088, Nothing))] spillSlots[s29, s30, s32] mergingExprs[_internalPush::merge(s29), max(fillType(s30, 1088, Nothing)), min(fillType(s32, 1088, Nothing))] \n[5] filter {traverseF(s20, lambda(l5.0) { ((move(l5.0) >= 3) ?: false) }, false)} \n[4] project [s27 = newObj(\"_id\", s24, \"name\", s14, \"location_id\", s16, \"total_spending\", s25, \"order_count\", s20, \"last_purchase\", s26)] \n[4] project [s25 = doubleDoubleSumFinalize(s19), s26 = (s23 ?: null)] \n[4] group [s24] [s14 = _internalFirst::accumulate(s14, s12), s16 = _internalFirst::accumulate(s16, s11), s19 = aggDoubleDoubleSum(s9), s20 = _internalCount::accumulate(s20, 1), s23 = max(fillType(s8, 1088, Nothing))] spillSlots[s15, s17, s18, s21, s22] mergingExprs[_internalFirst::merge(s15), _internalFirst::merge(s17), aggMergeDoubleDoubleSums(s18), _internalCount::merge(s21), max(fillType(s22, 1088, Nothing))] \n[4] project [s24 = (s13 ?: null)] \n[4] extract_field_paths inputs[s8 = Get(order_date)/Id, s9 = Get(total_amount)/Id, s10 = Get(user)/Id] outputs[s11 = Get(user)/Traverse/Get(location_id)/Id, s12 = Get(user)/Traverse/Get(name)/Id, s13 = Get(user)/Traverse/Get(user_id)/Id] \n[2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = order_date, s9 = total_amount, s10 = user] @\"8152c126-5012-4a19-a00e-e392124ffc02\" \n[1] ixseek seekKeyLow = KS(6E78000000000000000001) seekKeyHigh = KS(6E7880000133F6EBAC0001) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"8152c126-5012-4a19-a00e-e392124ffc02\" @\"idx_orders_canceled_date\" forward "
             }
           },
           "rejectedPlans": [
@@ -139,8 +139,8 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 1,
-          "executionTimeMillis": 12,
-          "executionTimeMicros": 12412,
+          "executionTimeMillis": 7,
+          "executionTimeMicros": 7575,
           "totalKeysExamined": 4547,
           "totalDocsExamined": 4547,
           "executionStages": {
@@ -352,14 +352,14 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 3
+      "executionTimeMillisEstimate": 1
     },
     {
       "$unwind": {
         "path": "$customers"
       },
       "nReturned": 445,
-      "executionTimeMillisEstimate": 3
+      "executionTimeMillisEstimate": 1
     },
     {
       "$match": {
@@ -383,7 +383,7 @@
         }
       },
       "nReturned": 3,
-      "executionTimeMillisEstimate": 3,
+      "executionTimeMillisEstimate": 1,
       "expressionEvaluationPeakMemoryBytes": 512
     },
     {
@@ -403,7 +403,7 @@
         }
       },
       "nReturned": 3,
-      "executionTimeMillisEstimate": 3,
+      "executionTimeMillisEstimate": 1,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -413,7 +413,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 3,
+      "executionTimeMillisEstimate": 1,
       "expressionEvaluationPeakMemoryBytes": 512
     },
     {
@@ -427,7 +427,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 12,
+      "executionTimeMillisEstimate": 7,
       "totalDocsExamined": 1,
       "totalKeysExamined": 1,
       "collectionScans": 0,
@@ -447,7 +447,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 12,
+      "executionTimeMillisEstimate": 7,
       "totalDocsExamined": 1,
       "totalKeysExamined": 1,
       "collectionScans": 0,
@@ -475,7 +475,7 @@
         "_id": false
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 12,
+      "executionTimeMillisEstimate": 7,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -492,7 +492,7 @@
       "spilledRecords": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 1,
-      "executionTimeMillisEstimate": 12,
+      "executionTimeMillisEstimate": 7,
       "peakTrackedMemBytes": 701
     }
   ],
@@ -659,8 +659,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796514869,
-        "i": 18
+        "t": 1796575889,
+        "i": 13
       }
     },
     "signature": {
@@ -675,8 +675,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796514869,
-      "i": 18
+      "t": 1796575889,
+      "i": 13
     }
   }
 }

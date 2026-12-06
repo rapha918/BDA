@@ -39,8 +39,8 @@
           "queryHash": "0FB0202E",
           "planCacheShapeHash": "0FB0202E",
           "planCacheKey": "E2CD5508",
-          "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 421,
+          "optimizationTimeMillis": 2,
+          "optimizationTimeMicros": 2379,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -94,7 +94,7 @@
             },
             "slotBasedPlan": {
               "slots": "$$RESULT=s14 env: { s5 = {\"canceled\" : 1, \"order_date\" : 1} }",
-              "stages": "[4] project [s14 = newObj(\"_id\", s12, \"highest_november_order\", s13)] \n[4] project [s13 = (s11 ?: null)] \n[4] group [s12] [s11 = max(fillType(s8, 1088, Nothing))] spillSlots[s10] mergingExprs[max(fillType(s10, 1088, Nothing))] \n[4] project [s12 = (s9 ?: null)] \n[2] filter {traverseF(s8, lambda(l2.0) { ((move(l2.0) >= NumberDecimal(100)) ?: false) }, false)} \n[2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = total_amount, s9 = user_id] @\"8f931216-9ec9-4f12-ac24-59b26b2ad465\" \n[1] ixseek seekKeyLow = KS(6E78800001335C6CE40001) seekKeyHigh = KS(6E7880000133F6EBAC0001) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"8f931216-9ec9-4f12-ac24-59b26b2ad465\" @\"idx_orders_canceled_date\" forward "
+              "stages": "[4] project [s14 = newObj(\"_id\", s12, \"highest_november_order\", s13)] \n[4] project [s13 = (s11 ?: null)] \n[4] group [s12] [s11 = max(fillType(s8, 1088, Nothing))] spillSlots[s10] mergingExprs[max(fillType(s10, 1088, Nothing))] \n[4] project [s12 = (s9 ?: null)] \n[2] filter {traverseF(s8, lambda(l2.0) { ((move(l2.0) >= NumberDecimal(100)) ?: false) }, false)} \n[2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = total_amount, s9 = user_id] @\"0987f20e-bd45-4a45-b237-b136117bab1e\" \n[1] ixseek seekKeyLow = KS(6E78800001335C6CE40001) seekKeyHigh = KS(6E7880000133F6EBAC0001) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"0987f20e-bd45-4a45-b237-b136117bab1e\" @\"idx_orders_canceled_date\" forward "
             }
           },
           "rejectedPlans": []
@@ -102,8 +102,8 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 519,
-          "executionTimeMillis": 36,
-          "executionTimeMicros": 36879,
+          "executionTimeMillis": 25,
+          "executionTimeMicros": 25983,
           "totalKeysExamined": 680,
           "totalDocsExamined": 680,
           "executionStages": {
@@ -113,8 +113,8 @@
             "executionTimeMillisEstimate": 0,
             "opens": 1,
             "closes": 1,
-            "saveState": 8,
-            "restoreState": 7,
+            "saveState": 7,
+            "restoreState": 6,
             "isEOF": 1,
             "projections": {
               "14": "newObj(\"_id\", s12, \"highest_november_order\", s13) "
@@ -126,8 +126,8 @@
               "executionTimeMillisEstimate": 0,
               "opens": 1,
               "closes": 1,
-              "saveState": 8,
-              "restoreState": 7,
+              "saveState": 7,
+              "restoreState": 6,
               "isEOF": 1,
               "projections": {
                 "13": "(s11 ?: null) "
@@ -139,8 +139,8 @@
                 "executionTimeMillisEstimate": 0,
                 "opens": 1,
                 "closes": 1,
-                "saveState": 8,
-                "restoreState": 7,
+                "saveState": 7,
+                "restoreState": 6,
                 "isEOF": 1,
                 "groupBySlots": [
                   12
@@ -167,8 +167,8 @@
                   "executionTimeMillisEstimate": 0,
                   "opens": 1,
                   "closes": 2,
-                  "saveState": 8,
-                  "restoreState": 7,
+                  "saveState": 7,
+                  "restoreState": 6,
                   "isEOF": 1,
                   "projections": {
                     "12": "(s9 ?: null) "
@@ -180,8 +180,8 @@
                     "executionTimeMillisEstimate": 0,
                     "opens": 1,
                     "closes": 2,
-                    "saveState": 8,
-                    "restoreState": 7,
+                    "saveState": 7,
+                    "restoreState": 6,
                     "isEOF": 1,
                     "numTested": 680,
                     "filter": "traverseF(s8, lambda(l2.0) { ((move(l2.0) >= NumberDecimal(100)) ?: false) }, false) ",
@@ -192,8 +192,8 @@
                       "executionTimeMillisEstimate": 0,
                       "opens": 1,
                       "closes": 1,
-                      "saveState": 8,
-                      "restoreState": 7,
+                      "saveState": 7,
+                      "restoreState": 6,
                       "isEOF": 1,
                       "numReads": 680,
                       "inputStage": {
@@ -203,8 +203,8 @@
                         "executionTimeMillisEstimate": 0,
                         "opens": 1,
                         "closes": 1,
-                        "saveState": 8,
-                        "restoreState": 7,
+                        "saveState": 7,
+                        "restoreState": 6,
                         "isEOF": 1,
                         "indexName": "idx_orders_canceled_date",
                         "keysExamined": 680,
@@ -228,7 +228,7 @@
         }
       },
       "nReturned": 519,
-      "executionTimeMillisEstimate": 0
+      "executionTimeMillisEstimate": 1
     },
     {
       "$lookup": {
@@ -241,7 +241,7 @@
         }
       },
       "nReturned": 519,
-      "executionTimeMillisEstimate": 36,
+      "executionTimeMillisEstimate": 23,
       "totalDocsExamined": 519,
       "totalKeysExamined": 519,
       "collectionScans": 0,
@@ -265,7 +265,7 @@
         "_id": false
       },
       "nReturned": 519,
-      "executionTimeMillisEstimate": 36,
+      "executionTimeMillisEstimate": 23,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -282,14 +282,14 @@
       "spilledRecords": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 519,
-      "executionTimeMillisEstimate": 36,
+      "executionTimeMillisEstimate": 23,
       "peakTrackedMemBytes": 181206
     }
   ],
   "queryShapeHash": "6DAD3DF800DC6956705967304DF59B3A430A98A86E51E7202EF7D09ED90A04FB",
-  "peakTrackedMemBytes": 197389,
+  "peakTrackedMemBytes": 197427,
   "serverInfo": {
-    "host": "LAPTOP-BCMMUCP1",
+    "host": "Davids-Air.home",
     "port": 27017,
     "version": "9.0.2",
     "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
@@ -366,8 +366,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796421809,
-        "i": 3
+        "t": 1796575879,
+        "i": 28
       }
     },
     "signature": {
@@ -382,8 +382,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796421809,
-      "i": 3
+      "t": 1796575879,
+      "i": 28
     }
   }
 }

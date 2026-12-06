@@ -14,8 +14,8 @@
           "queryHash": "7CE7742C",
           "planCacheShapeHash": "7CE7742C",
           "planCacheKey": "2BBBE7E4",
-          "optimizationTimeMillis": 2,
-          "optimizationTimeMicros": 2085,
+          "optimizationTimeMillis": 1,
+          "optimizationTimeMicros": 1378,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -95,7 +95,7 @@
             },
             "slotBasedPlan": {
               "slots": "$$RESULT=s29 env: { s5 = {\"name\" : 1}, s16 = {\"country_id\" : 1} }",
-              "stages": "[6] project [s29 = makeObj(MakeObjSpec([uk_locations = Set(0)], Open, NewObj, 0), s9, s28)] \n[6] nlj inner [s9] [s20] \n    left \n        [6] project [s20 = arrayToSet(\n            if (isArray(s8) ?: false) \n            then \n                if isArrayEmpty(s8) \n                then [null] \n                else s8 \n            \n            else newArray((s8 ?: null)) \n       )] \n        [3] project [s9 = newBsonObj(\"_id\", s8)] \n        [2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = _id] @\"fb287f0c-b33f-48fe-af89-406596a981ed\" \n        [1] ixseek seekKeyLow = KS(3C556E69746564204B696E67646F6D0001) seekKeyHigh = KS(3C556E69746564204B696E67646F6D00FE) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"fb287f0c-b33f-48fe-af89-406596a981ed\" @\"idx_countries_name\" forward \n    right \n        [6] limit 1ll \n        [6] union [s28] \n            branch0 [s26] \n                [6] project [s26 = getElement(s25, 0)] \n                [6] group [] [s25 = addToArrayCapped(s17, 104857600)] spillSlots[s24] mergingExprs[aggConcatArraysCapped(s24, 104857600)] \n                [6] filter {traverseF((s19 ?: null), lambda(l9.0) { isMember(move(l9.0), s20) }, true)} \n                [6] nlj inner [] [s10, s11] \n                    left \n                        [6] project [s10 = ks(1ll, 0, s22, 1ll), s11 = ks(1ll, 0, s22, 2ll)] \n                        [6] unwind s22 = outField, s23 = outIndex, s21 = inField _preserveNullAndEmptyArrays \n                        [6] project [s21 = \n                            if traverseF(s20, lambda(l4.0) { isArray(move(l4.0)) }, false) \n                            then arrayToSet(concatArrays(s20, traverseP(s20, lambda(l5.0) { \n                                if isArray(l5.0) \n                                then (getElement(move(l5.0), 0) ?: undefined) \n                                else move(l5.0) \n                            }, 1))) \n                            else s20 \n                       ] \n                        [6] limit 1ll \n                        [6] coscan \n                    right \n                        [5] fetch s12 = seek, s17 = result, s18 = recordId, s15 = inSnapshotId, s13 = inIndexIdent, s14 = inIndexKey, s16 = inIndexKeyPattern [s19 = country_id] @\"47271af0-36ac-417c-9701-57e46cecc8ef\" \n                        [4] ixseek seekKeyLow = s10 seekKeyHigh = s11 [s14 = indexKey, s12 = recordId, s15 = snapshotId, s13 = indexIdent] [] @\"47271af0-36ac-417c-9701-57e46cecc8ef\" @\"idx_locations_country\" forward \n            branch1 [s27] \n                [6] project [s27 = []] \n                [6] limit 1ll \n                [6] coscan \n"
+              "stages": "[6] project [s29 = makeObj(MakeObjSpec([uk_locations = Set(0)], Open, NewObj, 0), s9, s28)] \n[6] nlj inner [s9] [s20] \n    left \n        [6] project [s20 = arrayToSet(\n            if (isArray(s8) ?: false) \n            then \n                if isArrayEmpty(s8) \n                then [null] \n                else s8 \n            \n            else newArray((s8 ?: null)) \n       )] \n        [3] project [s9 = newBsonObj(\"_id\", s8)] \n        [2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = _id] @\"8b5e6380-1eb3-4a35-b4c5-46d9bdc4432d\" \n        [1] ixseek seekKeyLow = KS(3C556E69746564204B696E67646F6D0001) seekKeyHigh = KS(3C556E69746564204B696E67646F6D00FE) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"8b5e6380-1eb3-4a35-b4c5-46d9bdc4432d\" @\"idx_countries_name\" forward \n    right \n        [6] limit 1ll \n        [6] union [s28] \n            branch0 [s26] \n                [6] project [s26 = getElement(s25, 0)] \n                [6] group [] [s25 = addToArrayCapped(s17, 104857600)] spillSlots[s24] mergingExprs[aggConcatArraysCapped(s24, 104857600)] \n                [6] filter {traverseF((s19 ?: null), lambda(l9.0) { isMember(move(l9.0), s20) }, true)} \n                [6] nlj inner [] [s10, s11] \n                    left \n                        [6] project [s10 = ks(1ll, 0, s22, 1ll), s11 = ks(1ll, 0, s22, 2ll)] \n                        [6] unwind s22 = outField, s23 = outIndex, s21 = inField _preserveNullAndEmptyArrays \n                        [6] project [s21 = \n                            if traverseF(s20, lambda(l4.0) { isArray(move(l4.0)) }, false) \n                            then arrayToSet(concatArrays(s20, traverseP(s20, lambda(l5.0) { \n                                if isArray(l5.0) \n                                then (getElement(move(l5.0), 0) ?: undefined) \n                                else move(l5.0) \n                            }, 1))) \n                            else s20 \n                       ] \n                        [6] limit 1ll \n                        [6] coscan \n                    right \n                        [5] fetch s12 = seek, s17 = result, s18 = recordId, s15 = inSnapshotId, s13 = inIndexIdent, s14 = inIndexKey, s16 = inIndexKeyPattern [s19 = country_id] @\"b9f2c085-f56b-4b77-ada1-33f57ba6116f\" \n                        [4] ixseek seekKeyLow = s10 seekKeyHigh = s11 [s14 = indexKey, s12 = recordId, s15 = snapshotId, s13 = indexIdent] [] @\"b9f2c085-f56b-4b77-ada1-33f57ba6116f\" @\"idx_locations_country\" forward \n            branch1 [s27] \n                [6] project [s27 = []] \n                [6] limit 1ll \n                [6] coscan \n"
             }
           },
           "rejectedPlans": []
@@ -103,8 +103,8 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 1,
-          "executionTimeMillis": 4,
-          "executionTimeMicros": 4044,
+          "executionTimeMillis": 2,
+          "executionTimeMicros": 2481,
           "totalKeysExamined": 11,
           "totalDocsExamined": 11,
           "executionStages": {
@@ -964,8 +964,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796514869,
-        "i": 18
+        "t": 1796575889,
+        "i": 13
       }
     },
     "signature": {
@@ -980,8 +980,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796514869,
-      "i": 18
+      "t": 1796575889,
+      "i": 13
     }
   }
 }

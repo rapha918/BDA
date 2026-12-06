@@ -15,7 +15,7 @@
           "planCacheShapeHash": "8B3274AB",
           "planCacheKey": "736CC979",
           "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 115,
+          "optimizationTimeMicros": 264,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -69,8 +69,8 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 170,
-          "executionTimeMillis": 0,
-          "executionTimeMicros": 738,
+          "executionTimeMillis": 2,
+          "executionTimeMicros": 2252,
           "totalKeysExamined": 170,
           "totalDocsExamined": 170,
           "executionStages": {
@@ -169,7 +169,7 @@
         }
       },
       "nReturned": 170,
-      "executionTimeMillisEstimate": 1
+      "executionTimeMillisEstimate": 2
     },
     {
       "$project": {
@@ -178,14 +178,14 @@
         "_id": false
       },
       "nReturned": 170,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 2,
       "expressionEvaluationPeakMemoryBytes": 0
     }
   ],
   "queryShapeHash": "1B972C892BEEF128968D31964D87FEFBEF807D9967825518EEB2AA65150C86E0",
   "peakTrackedMemBytes": 22990,
   "serverInfo": {
-    "host": "LAPTOP-BCMMUCP1",
+    "host": "Davids-Air.home",
     "port": 27017,
     "version": "9.0.2",
     "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
@@ -229,8 +229,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796421809,
-        "i": 3
+        "t": 1796575879,
+        "i": 28
       }
     },
     "signature": {
@@ -245,8 +245,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796421809,
-      "i": 3
+      "t": 1796575879,
+      "i": 28
     }
   }
 }

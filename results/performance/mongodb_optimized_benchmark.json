@@ -1,7 +1,7 @@
 {
   "database": "online_retail_optimized",
   "mongodb": "9.0.2",
-  "date": "2026-12-05T23:54:30",
+  "date": "2026-12-06T16:51:30",
   "method": "explain(executionStats) + 1 timed run per query and phase",
   "automatic_indexes": {
     "countries": [
@@ -127,12 +127,12 @@
   ],
   "index_storage_kb": {
     "baseline": 412.0,
-    "indexed": 1788.0
+    "indexed": 1748.0
   },
   "baseline": {
     "Q1": {
       "rows": 1,
-      "ms": 2.45,
+      "ms": 6.94,
       "plan": {
         "scan": "COLLSCAN",
         "indexes_used": [],
@@ -143,7 +143,7 @@
     },
     "Q2": {
       "rows": 170,
-      "ms": 1.49,
+      "ms": 3.79,
       "plan": {
         "scan": "COLLSCAN",
         "indexes_used": [],
@@ -154,7 +154,7 @@
     },
     "Q3": {
       "rows": 519,
-      "ms": 12.17,
+      "ms": 4.75,
       "plan": {
         "scan": "COLLSCAN",
         "indexes_used": [],
@@ -165,7 +165,7 @@
     },
     "Q4": {
       "rows": 6,
-      "ms": 7.91,
+      "ms": 4.68,
       "plan": {
         "scan": "COLLSCAN",
         "indexes_used": [],
@@ -176,7 +176,7 @@
     },
     "Q5": {
       "rows": 100,
-      "ms": 164.24,
+      "ms": 157.97,
       "plan": {
         "scan": "COLLSCAN",
         "indexes_used": [],
@@ -187,7 +187,7 @@
     },
     "Q6": {
       "rows": 1,
-      "ms": 7.63,
+      "ms": 7.35,
       "plan": {
         "scan": "COLLSCAN",
         "indexes_used": [
@@ -200,7 +200,7 @@
     },
     "Q7": {
       "rows": 3,
-      "ms": 2.5,
+      "ms": 2.27,
       "plan": {
         "scan": "COLLSCAN",
         "indexes_used": [],
@@ -213,7 +213,7 @@
   "indexed": {
     "Q1": {
       "rows": 1,
-      "ms": 3.8,
+      "ms": 6.68,
       "plan": {
         "scan": "COLLSCAN",
         "indexes_used": [],
@@ -224,7 +224,7 @@
     },
     "Q2": {
       "rows": 170,
-      "ms": 3.03,
+      "ms": 2.58,
       "plan": {
         "scan": "IXSCAN",
         "indexes_used": [
@@ -237,7 +237,7 @@
     },
     "Q3": {
       "rows": 519,
-      "ms": 2.91,
+      "ms": 7.8,
       "plan": {
         "scan": "IXSCAN",
         "indexes_used": [
@@ -250,7 +250,7 @@
     },
     "Q4": {
       "rows": 6,
-      "ms": 4.5,
+      "ms": 9.96,
       "plan": {
         "scan": "IXSCAN",
         "indexes_used": [
@@ -263,7 +263,7 @@
     },
     "Q5": {
       "rows": 100,
-      "ms": 144.36,
+      "ms": 139.94,
       "plan": {
         "scan": "IXSCAN",
         "indexes_used": [
@@ -276,7 +276,7 @@
     },
     "Q6": {
       "rows": 1,
-      "ms": 7.8,
+      "ms": 7.37,
       "plan": {
         "scan": "IXSCAN",
         "indexes_used": [
@@ -290,7 +290,7 @@
     },
     "Q7": {
       "rows": 3,
-      "ms": 1.32,
+      "ms": 1.63,
       "plan": {
         "scan": "IXSCAN",
         "indexes_used": [

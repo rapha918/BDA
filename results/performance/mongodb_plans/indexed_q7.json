@@ -15,7 +15,7 @@
           "planCacheShapeHash": "7CE7742C",
           "planCacheKey": "2BBBE7E4",
           "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 188,
+          "optimizationTimeMicros": 116,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -38,8 +38,8 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 1,
-          "executionTimeMillis": 2,
-          "executionTimeMicros": 2204,
+          "executionTimeMillis": 1,
+          "executionTimeMicros": 1194,
           "totalKeysExamined": 1,
           "totalDocsExamined": 1,
           "executionStages": {
@@ -71,7 +71,7 @@
         "foreignField": "country_id"
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 0,
       "totalDocsExamined": 10,
       "totalKeysExamined": 10,
       "collectionScans": 0,
@@ -105,7 +105,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 0,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -113,7 +113,7 @@
         "path": "$uk_locs"
       },
       "nReturned": 10,
-      "executionTimeMillisEstimate": 1
+      "executionTimeMillisEstimate": 0
     },
     {
       "$match": {
@@ -142,7 +142,7 @@
         ]
       },
       "nReturned": 9,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 0,
       "expressionEvaluationPeakMemoryBytes": 512
     },
     {
@@ -179,7 +179,7 @@
         }
       },
       "nReturned": 9,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 0,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -242,7 +242,7 @@
         }
       },
       "nReturned": 9,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 0,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -265,7 +265,7 @@
         }
       },
       "nReturned": 9,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 0,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -275,7 +275,7 @@
         }
       },
       "nReturned": 3,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 0,
       "expressionEvaluationPeakMemoryBytes": 512
     },
     {
@@ -286,7 +286,7 @@
         "foreignField": "location_id"
       },
       "nReturned": 3,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 1,
       "totalDocsExamined": 217,
       "totalKeysExamined": 217,
       "collectionScans": 0,
@@ -307,7 +307,7 @@
         "_id": false
       },
       "nReturned": 3,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 1,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -317,7 +317,7 @@
         }
       },
       "nReturned": 3,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 1,
       "expressionEvaluationPeakMemoryBytes": 512
     },
     {
@@ -334,14 +334,14 @@
       "spilledRecords": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 3,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 1,
       "peakTrackedMemBytes": 1047
     }
   ],
   "queryShapeHash": "1620876A6AF2042D8FFC1A4F0F8806AAA19A7057EDE77E04C2D521318943F10B",
   "peakTrackedMemBytes": 2583,
   "serverInfo": {
-    "host": "LAPTOP-BCMMUCP1",
+    "host": "Davids-Air.home",
     "port": 27017,
     "version": "9.0.2",
     "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
@@ -537,8 +537,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796421809,
-        "i": 3
+        "t": 1796575879,
+        "i": 28
       }
     },
     "signature": {
@@ -553,8 +553,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796421809,
-      "i": 3
+      "t": 1796575879,
+      "i": 28
     }
   }
 }

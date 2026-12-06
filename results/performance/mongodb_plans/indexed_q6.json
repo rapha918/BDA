@@ -26,7 +26,7 @@
           "planCacheShapeHash": "0DD5F516",
           "planCacheKey": "D5714380",
           "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 597,
+          "optimizationTimeMicros": 365,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -86,7 +86,7 @@
             },
             "slotBasedPlan": {
               "slots": "$$RESULT=s30 env: { s5 = {\"canceled\" : 1, \"order_date\" : 1} }",
-              "stages": "[6] project [s30 = newObj(\"_id\", s27, \"max_spending\", s28, \"min_spending\", s29, \"customers\", s25)] \n[6] project [s27 = null, s28 = (s22 ?: null), s29 = (s24 ?: null)] \n[6] group [] [s22 = max(fillType(s18, 1088, Nothing)), s24 = min(fillType(s18, 1088, Nothing)), s25 = _internalPush::accumulate(s25, s20)] spillSlots[s21, s23, s26] mergingExprs[max(fillType(s21, 1088, Nothing)), min(fillType(s23, 1088, Nothing)), _internalPush::merge(s26)] \n[5] filter {traverseF(s11, lambda(l2.0) { ((move(l2.0) >= 3) ?: false) }, false)} \n[4] project [s20 = newObj(\"_id\", s17, \"order_count\", s11, \"total_spending\", s18, \"last_order\", s19)] \n[4] project [s18 = doubleDoubleSumFinalize(s14), s19 = (s16 ?: null)] \n[4] group [s17] [s11 = _internalCount::accumulate(s11, 1), s14 = aggDoubleDoubleSum(s9), s16 = max(fillType(s8, 1088, Nothing))] spillSlots[s12, s13, s15] mergingExprs[_internalCount::merge(s12), aggMergeDoubleDoubleSums(s13), max(fillType(s15, 1088, Nothing))] \n[4] project [s17 = (s10 ?: null)] \n[2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = order_date, s9 = total_amount, s10 = user_id] @\"8f931216-9ec9-4f12-ac24-59b26b2ad465\" \n[1] ixseek seekKeyLow = KS(6E78000000000000000001) seekKeyHigh = KS(6E7880000133F6EBAC0001) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"8f931216-9ec9-4f12-ac24-59b26b2ad465\" @\"idx_orders_canceled_date\" forward "
+              "stages": "[6] project [s30 = newObj(\"_id\", s27, \"max_spending\", s28, \"min_spending\", s29, \"customers\", s25)] \n[6] project [s27 = null, s28 = (s22 ?: null), s29 = (s24 ?: null)] \n[6] group [] [s22 = max(fillType(s18, 1088, Nothing)), s24 = min(fillType(s18, 1088, Nothing)), s25 = _internalPush::accumulate(s25, s20)] spillSlots[s21, s23, s26] mergingExprs[max(fillType(s21, 1088, Nothing)), min(fillType(s23, 1088, Nothing)), _internalPush::merge(s26)] \n[5] filter {traverseF(s11, lambda(l2.0) { ((move(l2.0) >= 3) ?: false) }, false)} \n[4] project [s20 = newObj(\"_id\", s17, \"order_count\", s11, \"total_spending\", s18, \"last_order\", s19)] \n[4] project [s18 = doubleDoubleSumFinalize(s14), s19 = (s16 ?: null)] \n[4] group [s17] [s11 = _internalCount::accumulate(s11, 1), s14 = aggDoubleDoubleSum(s9), s16 = max(fillType(s8, 1088, Nothing))] spillSlots[s12, s13, s15] mergingExprs[_internalCount::merge(s12), aggMergeDoubleDoubleSums(s13), max(fillType(s15, 1088, Nothing))] \n[4] project [s17 = (s10 ?: null)] \n[2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = order_date, s9 = total_amount, s10 = user_id] @\"0987f20e-bd45-4a45-b237-b136117bab1e\" \n[1] ixseek seekKeyLow = KS(6E78000000000000000001) seekKeyHigh = KS(6E7880000133F6EBAC0001) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"0987f20e-bd45-4a45-b237-b136117bab1e\" @\"idx_orders_canceled_date\" forward "
             }
           },
           "rejectedPlans": []
@@ -94,15 +94,15 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 1,
-          "executionTimeMillis": 6,
-          "executionTimeMicros": 6954,
+          "executionTimeMillis": 5,
+          "executionTimeMicros": 5324,
           "totalKeysExamined": 4547,
           "totalDocsExamined": 4547,
           "executionStages": {
             "stage": "project",
             "planNodeId": 6,
             "nReturned": 1,
-            "executionTimeMillisEstimate": 0,
+            "executionTimeMillisEstimate": 2,
             "opens": 1,
             "closes": 1,
             "saveState": 2,
@@ -115,7 +115,7 @@
               "stage": "project",
               "planNodeId": 6,
               "nReturned": 1,
-              "executionTimeMillisEstimate": 0,
+              "executionTimeMillisEstimate": 2,
               "opens": 1,
               "closes": 1,
               "saveState": 2,
@@ -130,7 +130,7 @@
                 "stage": "group",
                 "planNodeId": 6,
                 "nReturned": 1,
-                "executionTimeMillisEstimate": 0,
+                "executionTimeMillisEstimate": 2,
                 "opens": 1,
                 "closes": 1,
                 "saveState": 2,
@@ -162,7 +162,7 @@
                   "stage": "filter",
                   "planNodeId": 5,
                   "nReturned": 445,
-                  "executionTimeMillisEstimate": 0,
+                  "executionTimeMillisEstimate": 2,
                   "opens": 1,
                   "closes": 2,
                   "saveState": 2,
@@ -174,7 +174,7 @@
                     "stage": "project",
                     "planNodeId": 4,
                     "nReturned": 2272,
-                    "executionTimeMillisEstimate": 0,
+                    "executionTimeMillisEstimate": 2,
                     "opens": 1,
                     "closes": 1,
                     "saveState": 2,
@@ -187,7 +187,7 @@
                       "stage": "project",
                       "planNodeId": 4,
                       "nReturned": 2272,
-                      "executionTimeMillisEstimate": 0,
+                      "executionTimeMillisEstimate": 2,
                       "opens": 1,
                       "closes": 1,
                       "saveState": 2,
@@ -201,7 +201,7 @@
                         "stage": "group",
                         "planNodeId": 4,
                         "nReturned": 2272,
-                        "executionTimeMillisEstimate": 0,
+                        "executionTimeMillisEstimate": 2,
                         "opens": 1,
                         "closes": 1,
                         "saveState": 2,
@@ -235,7 +235,7 @@
                           "stage": "project",
                           "planNodeId": 4,
                           "nReturned": 4547,
-                          "executionTimeMillisEstimate": 0,
+                          "executionTimeMillisEstimate": 2,
                           "opens": 1,
                           "closes": 2,
                           "saveState": 2,
@@ -248,7 +248,7 @@
                             "stage": "fetch",
                             "planNodeId": 2,
                             "nReturned": 4547,
-                            "executionTimeMillisEstimate": 0,
+                            "executionTimeMillisEstimate": 2,
                             "opens": 1,
                             "closes": 2,
                             "saveState": 2,
@@ -290,7 +290,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 1
+      "executionTimeMillisEstimate": 2
     },
     {
       "$addFields": {
@@ -323,7 +323,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 2,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -331,7 +331,7 @@
         "path": "$customers"
       },
       "nReturned": 445,
-      "executionTimeMillisEstimate": 1
+      "executionTimeMillisEstimate": 2
     },
     {
       "$match": {
@@ -350,7 +350,7 @@
         }
       },
       "nReturned": 3,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 2,
       "expressionEvaluationPeakMemoryBytes": 512
     },
     {
@@ -370,7 +370,7 @@
         }
       },
       "nReturned": 3,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 2,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -380,7 +380,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 2,
       "expressionEvaluationPeakMemoryBytes": 512
     },
     {
@@ -394,7 +394,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 7,
+      "executionTimeMillisEstimate": 5,
       "totalDocsExamined": 1,
       "totalKeysExamined": 1,
       "collectionScans": 0,
@@ -414,7 +414,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 7,
+      "executionTimeMillisEstimate": 5,
       "totalDocsExamined": 1,
       "totalKeysExamined": 1,
       "collectionScans": 0,
@@ -434,7 +434,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 7,
+      "executionTimeMillisEstimate": 5,
       "totalDocsExamined": 1,
       "totalKeysExamined": 1,
       "collectionScans": 0,
@@ -462,7 +462,7 @@
         "_id": false
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 7,
+      "executionTimeMillisEstimate": 5,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -479,14 +479,14 @@
       "spilledRecords": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 1,
-      "executionTimeMillisEstimate": 7,
+      "executionTimeMillisEstimate": 5,
       "peakTrackedMemBytes": 701
     }
   ],
   "queryShapeHash": "19B3B98D6CCAF92DDF05F480578526AFEFC92B06B0C3AB8E360E3E19AF10589E",
   "peakTrackedMemBytes": 303408,
   "serverInfo": {
-    "host": "LAPTOP-BCMMUCP1",
+    "host": "Davids-Air.home",
     "port": 27017,
     "version": "9.0.2",
     "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
@@ -658,8 +658,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796421809,
-        "i": 3
+        "t": 1796575879,
+        "i": 28
       }
     },
     "signature": {
@@ -674,8 +674,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796421809,
-      "i": 3
+      "t": 1796575879,
+      "i": 28
     }
   }
 }

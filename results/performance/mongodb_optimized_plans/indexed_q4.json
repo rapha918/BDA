@@ -14,8 +14,8 @@
           "queryHash": "2AE3E0ED",
           "planCacheShapeHash": "2AE3E0ED",
           "planCacheKey": "7C34FBCF",
-          "optimizationTimeMillis": 1,
-          "optimizationTimeMicros": 1188,
+          "optimizationTimeMillis": 0,
+          "optimizationTimeMicros": 428,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -71,7 +71,7 @@
             },
             "slotBasedPlan": {
               "slots": "$$RESULT=s18 env: { s5 = {\"canceled\" : 1, \"order_date\" : 1} }",
-              "stages": "[5] filter {traverseF(s10, lambda(l2.0) { ((move(l2.0) >= 20) ?: false) }, false)} \n[4] project [s18 = newObj(\"_id\", s16, \"invoice_count\", s10, \"average_invoice_value\", s12, \"standard_deviation\", s17)] \n[4] project [s17 = stdDevPopFinalize(s15)] \n[4] group [s16] [s10 = _internalCount::accumulate(s10, 1), s12 = _internalArithmeticAverage::accumulate(s12, s9), s15 = aggStdDev(s9)] spillSlots[s11, s13, s14] mergingExprs[_internalCount::merge(s11), _internalArithmeticAverage::merge(s13), aggMergeStdDevs(s14)] \n[4] project [s16 = (s8 ?: null)] \n[2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = country, s9 = total_amount] @\"f7c6e8c7-3450-4054-8ebf-858dfa6c3000\" \n[1] ixseek seekKeyLow = KS(6E0A01) seekKeyHigh = KS(6EF0FE) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"f7c6e8c7-3450-4054-8ebf-858dfa6c3000\" @\"idx_orders_canceled_date\" forward "
+              "stages": "[5] filter {traverseF(s10, lambda(l2.0) { ((move(l2.0) >= 20) ?: false) }, false)} \n[4] project [s18 = newObj(\"_id\", s16, \"invoice_count\", s10, \"average_invoice_value\", s12, \"standard_deviation\", s17)] \n[4] project [s17 = stdDevPopFinalize(s15)] \n[4] group [s16] [s10 = _internalCount::accumulate(s10, 1), s12 = _internalArithmeticAverage::accumulate(s12, s9), s15 = aggStdDev(s9)] spillSlots[s11, s13, s14] mergingExprs[_internalCount::merge(s11), _internalArithmeticAverage::merge(s13), aggMergeStdDevs(s14)] \n[4] project [s16 = (s8 ?: null)] \n[2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = country, s9 = total_amount] @\"8152c126-5012-4a19-a00e-e392124ffc02\" \n[1] ixseek seekKeyLow = KS(6E0A01) seekKeyHigh = KS(6EF0FE) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"8152c126-5012-4a19-a00e-e392124ffc02\" @\"idx_orders_canceled_date\" forward "
             }
           },
           "rejectedPlans": []
@@ -79,15 +79,15 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 6,
-          "executionTimeMillis": 7,
-          "executionTimeMicros": 7785,
+          "executionTimeMillis": 11,
+          "executionTimeMicros": 11136,
           "totalKeysExamined": 4757,
           "totalDocsExamined": 4757,
           "executionStages": {
             "stage": "filter",
             "planNodeId": 5,
             "nReturned": 6,
-            "executionTimeMillisEstimate": 3,
+            "executionTimeMillisEstimate": 0,
             "opens": 1,
             "closes": 1,
             "saveState": 2,
@@ -99,7 +99,7 @@
               "stage": "project",
               "planNodeId": 4,
               "nReturned": 30,
-              "executionTimeMillisEstimate": 3,
+              "executionTimeMillisEstimate": 0,
               "opens": 1,
               "closes": 1,
               "saveState": 2,
@@ -112,7 +112,7 @@
                 "stage": "project",
                 "planNodeId": 4,
                 "nReturned": 30,
-                "executionTimeMillisEstimate": 3,
+                "executionTimeMillisEstimate": 0,
                 "opens": 1,
                 "closes": 1,
                 "saveState": 2,
@@ -125,7 +125,7 @@
                   "stage": "group",
                   "planNodeId": 4,
                   "nReturned": 30,
-                  "executionTimeMillisEstimate": 3,
+                  "executionTimeMillisEstimate": 0,
                   "opens": 1,
                   "closes": 1,
                   "saveState": 2,
@@ -159,7 +159,7 @@
                     "stage": "project",
                     "planNodeId": 4,
                     "nReturned": 4757,
-                    "executionTimeMillisEstimate": 3,
+                    "executionTimeMillisEstimate": 0,
                     "opens": 1,
                     "closes": 2,
                     "saveState": 2,
@@ -172,7 +172,7 @@
                       "stage": "fetch",
                       "planNodeId": 2,
                       "nReturned": 4757,
-                      "executionTimeMillisEstimate": 3,
+                      "executionTimeMillisEstimate": 0,
                       "opens": 1,
                       "closes": 2,
                       "saveState": 2,
@@ -211,7 +211,7 @@
         }
       },
       "nReturned": 6,
-      "executionTimeMillisEstimate": 5
+      "executionTimeMillisEstimate": 1
     },
     {
       "$project": {
@@ -249,7 +249,7 @@
         "_id": false
       },
       "nReturned": 6,
-      "executionTimeMillisEstimate": 5,
+      "executionTimeMillisEstimate": 1,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -266,7 +266,7 @@
       "spilledRecords": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 6,
-      "executionTimeMillisEstimate": 5,
+      "executionTimeMillisEstimate": 1,
       "peakTrackedMemBytes": 4474
     }
   ],
@@ -353,8 +353,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796514869,
-        "i": 18
+        "t": 1796575889,
+        "i": 13
       }
     },
     "signature": {
@@ -369,8 +369,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796514869,
-      "i": 18
+      "t": 1796575889,
+      "i": 13
     }
   }
 }

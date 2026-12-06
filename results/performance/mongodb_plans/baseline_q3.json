@@ -39,8 +39,8 @@
           "queryHash": "0FB0202E",
           "planCacheShapeHash": "0FB0202E",
           "planCacheKey": "B3EA6498",
-          "optimizationTimeMillis": 1,
-          "optimizationTimeMicros": 1361,
+          "optimizationTimeMillis": 18,
+          "optimizationTimeMicros": 18540,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -90,7 +90,7 @@
             },
             "slotBasedPlan": {
               "slots": "$$RESULT=s11 env: {  }",
-              "stages": "[3] project [s11 = newObj(\"_id\", s9, \"highest_november_order\", s10)] \n[3] project [s10 = (s8 ?: null)] \n[3] group [s9] [s8 = max(fillType(s3, 1088, Nothing))] spillSlots[s7] mergingExprs[max(fillType(s7, 1088, Nothing))] \n[3] project [s9 = (s4 ?: null)] \n[1] filter {(traverseF(s5, lambda(l5.0) { ((move(l5.0) == false) ?: false) }, false) && traverseF(s6, lambda(l6.0) { ((move(l6.0) < Date(1322697600000)) ?: false) }, false) && traverseF(s6, lambda(l7.0) { ((move(l7.0) >= Date(1320105600000)) ?: false) }, false) && traverseF(s3, lambda(l8.0) { ((move(l8.0) >= NumberDecimal(100)) ?: false) }, false))} \n[1] scan generic [s1 = record, s2 = recordId] [s3 = total_amount, s4 = user_id, s5 = canceled, s6 = order_date] @\"91e3960d-b803-4f65-a912-d3cf19e54649\" "
+              "stages": "[3] project [s11 = newObj(\"_id\", s9, \"highest_november_order\", s10)] \n[3] project [s10 = (s8 ?: null)] \n[3] group [s9] [s8 = max(fillType(s3, 1088, Nothing))] spillSlots[s7] mergingExprs[max(fillType(s7, 1088, Nothing))] \n[3] project [s9 = (s4 ?: null)] \n[1] filter {(traverseF(s5, lambda(l5.0) { ((move(l5.0) == false) ?: false) }, false) && traverseF(s6, lambda(l6.0) { ((move(l6.0) < Date(1322697600000)) ?: false) }, false) && traverseF(s6, lambda(l7.0) { ((move(l7.0) >= Date(1320105600000)) ?: false) }, false) && traverseF(s3, lambda(l8.0) { ((move(l8.0) >= NumberDecimal(100)) ?: false) }, false))} \n[1] scan generic [s1 = record, s2 = recordId] [s3 = total_amount, s4 = user_id, s5 = canceled, s6 = order_date] @\"0987f20e-bd45-4a45-b237-b136117bab1e\" "
             }
           },
           "rejectedPlans": []
@@ -98,19 +98,19 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 519,
-          "executionTimeMillis": 26,
-          "executionTimeMicros": 26083,
+          "executionTimeMillis": 149,
+          "executionTimeMicros": 149063,
           "totalKeysExamined": 0,
           "totalDocsExamined": 5666,
           "executionStages": {
             "stage": "project",
             "planNodeId": 3,
             "nReturned": 519,
-            "executionTimeMillisEstimate": 0,
+            "executionTimeMillisEstimate": 6,
             "opens": 1,
             "closes": 1,
-            "saveState": 7,
-            "restoreState": 6,
+            "saveState": 10,
+            "restoreState": 9,
             "isEOF": 1,
             "projections": {
               "11": "newObj(\"_id\", s9, \"highest_november_order\", s10) "
@@ -119,11 +119,11 @@
               "stage": "project",
               "planNodeId": 3,
               "nReturned": 519,
-              "executionTimeMillisEstimate": 0,
+              "executionTimeMillisEstimate": 6,
               "opens": 1,
               "closes": 1,
-              "saveState": 7,
-              "restoreState": 6,
+              "saveState": 10,
+              "restoreState": 9,
               "isEOF": 1,
               "projections": {
                 "10": "(s8 ?: null) "
@@ -132,11 +132,11 @@
                 "stage": "group",
                 "planNodeId": 3,
                 "nReturned": 519,
-                "executionTimeMillisEstimate": 0,
+                "executionTimeMillisEstimate": 6,
                 "opens": 1,
                 "closes": 1,
-                "saveState": 7,
-                "restoreState": 6,
+                "saveState": 10,
+                "restoreState": 9,
                 "isEOF": 1,
                 "groupBySlots": [
                   9
@@ -160,11 +160,11 @@
                   "stage": "project",
                   "planNodeId": 3,
                   "nReturned": 601,
-                  "executionTimeMillisEstimate": 0,
+                  "executionTimeMillisEstimate": 6,
                   "opens": 1,
                   "closes": 2,
-                  "saveState": 7,
-                  "restoreState": 6,
+                  "saveState": 10,
+                  "restoreState": 9,
                   "isEOF": 1,
                   "projections": {
                     "9": "(s4 ?: null) "
@@ -173,11 +173,11 @@
                     "stage": "filter",
                     "planNodeId": 1,
                     "nReturned": 601,
-                    "executionTimeMillisEstimate": 0,
+                    "executionTimeMillisEstimate": 6,
                     "opens": 1,
                     "closes": 2,
-                    "saveState": 7,
-                    "restoreState": 6,
+                    "saveState": 10,
+                    "restoreState": 9,
                     "isEOF": 1,
                     "numTested": 5666,
                     "filter": "(traverseF(s5, lambda(l5.0) { ((move(l5.0) == false) ?: false) }, false) && traverseF(s6, lambda(l6.0) { ((move(l6.0) < Date(1322697600000)) ?: false) }, false) && traverseF(s6, lambda(l7.0) { ((move(l7.0) >= Date(1320105600000)) ?: false) }, false) && traverseF(s3, lambda(l8.0) { ((move(l8.0) >= NumberDecimal(100)) ?: false) }, false)) ",
@@ -185,11 +185,11 @@
                       "stage": "scan",
                       "planNodeId": 1,
                       "nReturned": 5666,
-                      "executionTimeMillisEstimate": 0,
+                      "executionTimeMillisEstimate": 6,
                       "opens": 1,
                       "closes": 1,
-                      "saveState": 7,
-                      "restoreState": 6,
+                      "saveState": 10,
+                      "restoreState": 9,
                       "isEOF": 1,
                       "numReads": 5666,
                       "recordSlot": 1,
@@ -215,7 +215,7 @@
         }
       },
       "nReturned": 519,
-      "executionTimeMillisEstimate": 0
+      "executionTimeMillisEstimate": 12
     },
     {
       "$lookup": {
@@ -228,7 +228,7 @@
         }
       },
       "nReturned": 519,
-      "executionTimeMillisEstimate": 24,
+      "executionTimeMillisEstimate": 98,
       "totalDocsExamined": 519,
       "totalKeysExamined": 519,
       "collectionScans": 0,
@@ -252,7 +252,7 @@
         "_id": false
       },
       "nReturned": 519,
-      "executionTimeMillisEstimate": 24,
+      "executionTimeMillisEstimate": 118,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -269,7 +269,7 @@
       "spilledRecords": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 519,
-      "executionTimeMillisEstimate": 24,
+      "executionTimeMillisEstimate": 118,
       "peakTrackedMemBytes": 181206
     }
   ],
@@ -353,7 +353,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796515139,
+        "t": 1796575719,
         "i": 1
       }
     },
@@ -369,7 +369,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796515139,
+      "t": 1796575719,
       "i": 1
     }
   }

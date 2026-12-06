@@ -15,7 +15,7 @@
           "planCacheShapeHash": "2AE3E0ED",
           "planCacheKey": "607D6765",
           "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 565,
+          "optimizationTimeMicros": 491,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -49,7 +49,7 @@
             },
             "slotBasedPlan": {
               "slots": "$$RESULT=s14 env: {  }",
-              "stages": "[4] filter {traverseF(s6, lambda(l4.0) { ((move(l4.0) >= 20) ?: false) }, false)} \n[3] project [s14 = newObj(\"_id\", s12, \"invoice_count\", s6, \"average_invoice_value\", s8, \"standard_deviation\", s13)] \n[3] project [s13 = stdDevPopFinalize(s11)] \n[3] group [s12] [s6 = _internalCount::accumulate(s6, 1), s8 = _internalArithmeticAverage::accumulate(s8, s4), s11 = aggStdDev(s4)] spillSlots[s7, s9, s10] mergingExprs[_internalCount::merge(s7), _internalArithmeticAverage::merge(s9), aggMergeStdDevs(s10)] \n[3] project [s12 = (s3 ?: null)] \n[1] filter {traverseF(s5, lambda(l2.0) { ((move(l2.0) == false) ?: false) }, false)} \n[1] scan generic [s1 = record, s2 = recordId] [s3 = country, s4 = total_amount, s5 = canceled] @\"f7c6e8c7-3450-4054-8ebf-858dfa6c3000\" "
+              "stages": "[4] filter {traverseF(s6, lambda(l4.0) { ((move(l4.0) >= 20) ?: false) }, false)} \n[3] project [s14 = newObj(\"_id\", s12, \"invoice_count\", s6, \"average_invoice_value\", s8, \"standard_deviation\", s13)] \n[3] project [s13 = stdDevPopFinalize(s11)] \n[3] group [s12] [s6 = _internalCount::accumulate(s6, 1), s8 = _internalArithmeticAverage::accumulate(s8, s4), s11 = aggStdDev(s4)] spillSlots[s7, s9, s10] mergingExprs[_internalCount::merge(s7), _internalArithmeticAverage::merge(s9), aggMergeStdDevs(s10)] \n[3] project [s12 = (s3 ?: null)] \n[1] filter {traverseF(s5, lambda(l2.0) { ((move(l2.0) == false) ?: false) }, false)} \n[1] scan generic [s1 = record, s2 = recordId] [s3 = country, s4 = total_amount, s5 = canceled] @\"8152c126-5012-4a19-a00e-e392124ffc02\" "
             }
           },
           "rejectedPlans": []
@@ -58,14 +58,14 @@
           "executionSuccess": true,
           "nReturned": 6,
           "executionTimeMillis": 5,
-          "executionTimeMicros": 5559,
+          "executionTimeMicros": 5051,
           "totalKeysExamined": 0,
           "totalDocsExamined": 5666,
           "executionStages": {
             "stage": "filter",
             "planNodeId": 4,
             "nReturned": 6,
-            "executionTimeMillisEstimate": 4,
+            "executionTimeMillisEstimate": 0,
             "opens": 1,
             "closes": 1,
             "saveState": 2,
@@ -77,7 +77,7 @@
               "stage": "project",
               "planNodeId": 3,
               "nReturned": 30,
-              "executionTimeMillisEstimate": 4,
+              "executionTimeMillisEstimate": 0,
               "opens": 1,
               "closes": 1,
               "saveState": 2,
@@ -90,7 +90,7 @@
                 "stage": "project",
                 "planNodeId": 3,
                 "nReturned": 30,
-                "executionTimeMillisEstimate": 4,
+                "executionTimeMillisEstimate": 0,
                 "opens": 1,
                 "closes": 1,
                 "saveState": 2,
@@ -103,7 +103,7 @@
                   "stage": "group",
                   "planNodeId": 3,
                   "nReturned": 30,
-                  "executionTimeMillisEstimate": 4,
+                  "executionTimeMillisEstimate": 0,
                   "opens": 1,
                   "closes": 1,
                   "saveState": 2,
@@ -191,7 +191,7 @@
         }
       },
       "nReturned": 6,
-      "executionTimeMillisEstimate": 4
+      "executionTimeMillisEstimate": 1
     },
     {
       "$project": {
@@ -229,7 +229,7 @@
         "_id": false
       },
       "nReturned": 6,
-      "executionTimeMillisEstimate": 4,
+      "executionTimeMillisEstimate": 1,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -246,7 +246,7 @@
       "spilledRecords": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 6,
-      "executionTimeMillisEstimate": 4,
+      "executionTimeMillisEstimate": 1,
       "peakTrackedMemBytes": 4474
     }
   ],
@@ -333,8 +333,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796514858,
-        "i": 1
+        "t": 1796575879,
+        "i": 28
       }
     },
     "signature": {
@@ -349,8 +349,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796514858,
-      "i": 1
+      "t": 1796575879,
+      "i": 28
     }
   }
 }

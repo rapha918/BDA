@@ -1,6 +1,6 @@
 # MySQL performance summary
 
-Environment: {"mysql": "8.0.46", "innodb_buffer_pool_mb": 128, "cpus_visible": 8, "python": "3.14.6", "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O", "date": "2026-12-05T23:51:34", "repeat": 7, "dml_repeat": 3, "dml_ops": 2000, "dml_orders": 300}
+Environment: {"mysql": "8.0.46", "innodb_buffer_pool_mb": 128, "cpus_visible": 8, "python": "3.14.6", "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O", "date": "2026-12-06T16:48:27", "repeat": 7, "dml_repeat": 3, "dml_ops": 2000, "dml_orders": 300}
 
 Phases: baseline = original queries and only the automatic indexes, indexed = original queries with the added indexes, optimized = rewritten queries (performance/mysql_query_optimizations.sql) with the added indexes.
 
@@ -10,22 +10,22 @@ Phases: baseline = original queries and only the automatic indexes, indexed = or
 
 | Query | rows | baseline ms | indexed ms | optimized ms | speed-up indexed | speed-up optimized | same result |
 |---|---|---|---|---|---|---|---|
-| Q1 | 1 | 0.855 | 0.087 | 0.055 | 9.83x | 15.55x | yes |
-| Q2 | 170 | 0.783 | 0.229 | 0.193 | 3.42x | 4.06x | yes |
-| Q3 | 519 | 2.936 | 1.537 | 1.510 | 1.91x | 1.94x | yes |
-| Q4 | 6 | 8.150 | 9.082 | 1.719 | 0.90x | 4.74x | yes / yes (numeric noise up to 1.4e-07) |
-| Q5 | 100 | 364.665 | 305.016 | 198.504 | 1.20x | 1.84x | yes |
-| Q6 | 1 | 4.299 | 3.272 | 3.403 | 1.31x | 1.26x | yes |
-| Q7 | 3 | 0.911 | 0.917 | 0.988 | 0.99x | 0.92x | yes |
+| Q1 | 1 | 0.959 | 0.050 | 0.056 | 19.18x | 17.12x | yes |
+| Q2 | 170 | 1.017 | 0.202 | 0.203 | 5.03x | 5.01x | yes |
+| Q3 | 519 | 3.045 | 1.772 | 1.461 | 1.72x | 2.08x | yes |
+| Q4 | 6 | 9.982 | 9.873 | 1.697 | 1.01x | 5.88x | yes / yes (numeric noise up to 1.4e-07) |
+| Q5 | 100 | 371.077 | 305.441 | 197.953 | 1.21x | 1.87x | yes |
+| Q6 | 1 | 4.355 | 3.379 | 3.419 | 1.29x | 1.27x | yes |
+| Q7 | 3 | 1.015 | 1.067 | 0.844 | 0.95x | 1.20x | yes |
 
 ## Insert / update / delete (median ms per operation)
 
 | Operation | baseline | indexed | change |
 |---|---|---|---|
-| insert_order_with_5_lines_and_invoice | 0.2650 | 0.2330 | -12.1% |
-| update_order_total | 0.0560 | 0.0590 | +5.4% |
-| update_line_quantity | 0.0500 | 0.0630 | +26.0% |
-| delete_line | 0.0490 | 0.0500 | +2.0% |
+| insert_order_with_5_lines_and_invoice | 0.2300 | 0.2600 | +13.0% |
+| update_order_total | 0.0580 | 0.0600 | +3.4% |
+| update_line_quantity | 0.0530 | 0.0640 | +20.8% |
+| delete_line | 0.0500 | 0.0500 | +0.0% |
 
 ## Storage (MB)
 
