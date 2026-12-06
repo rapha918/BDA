@@ -11,6 +11,7 @@ Reads (each plot is skipped if its file does not exist yet):
   results/performance/mongodb_benchmark.json          MongoDB initial queries (1 run), indexes, plans
   results/performance/mongodb_optimized_benchmark.json  MongoDB optimized queries (1 run), indexes, plans
   results/performance/mysql_concurrency.json          MySQL concurrency tests
+  results/performance/mongodb_optimized_concurrency.json  MongoDB optimized concurrency tests
 
 Writes:
   results/plots/*.png
@@ -46,7 +47,7 @@ C_MYSQL = "#257de0"        # blue
 C_MONGO = "#f47230"        # orange
 C_MONGO_OPT = "#00b894"    # aqua
 C_EXTRA = "#f2a600"        # yellow (4th series)
-# concurrency scenarios (all MySQL): own colors + own marker, the same in plots 7 and 8
+# concurrency scenarios: own colors + own marker, the same in plots 7 to 10
 SCENARIOS = {
     "uncontended":           ("No contention (own products)",       "#257de0", "o"),
     "contended_stock_first": ("Same product, stock updated first",  "#008a17", "D"),
@@ -122,6 +123,7 @@ mysql_bench = load(PERF / "mysql_benchmark.json")
 mongo_bench = load(PERF / "mongodb_benchmark.json")
 mongo_opt_bench = load(PERF / "mongodb_optimized_benchmark.json")
 mysql_conc = load(PERF / "mysql_concurrency.json")
+mongo_opt_conc = load(PERF / "mongodb_optimized_concurrency.json")
 
 
 # ---------------------------------------------------------
@@ -284,20 +286,26 @@ if mysql_bench and mysql_bench["baseline"].get("dml") and mysql_bench["indexed"]
         ("With the new indexes", [mysql_bench["indexed"]["dml"][o]["median_ms"] for o in ops], C_MYSQL),
     ], fmt="{:.3f}")
     ax.tick_params(axis="x", labelsize=8)
-    style(ax, "Milliseconds per operation (median)", "MySQL: indexes make writes slower")
+    style(ax, "Milliseconds per operation (median)", "MySQL: write cost before and after the new indexes")
     save(fig, "6_mysql_write_cost.png")
 
 
 # ---------------------------------------------------------
-# 7 & 8. MySQL concurrency
+# 7 to 10. Concurrency: throughput and conflicts (MySQL, MongoDB optimized)
 # ---------------------------------------------------------
-if mysql_conc:
-    data = mysql_conc["scenarios"]
+def concurrency_plots(result, system, conflicts, file_throughput, file_conflicts, labels=None):
+    """
+    result:    the JSON of a concurrency benchmark (same structure for both systems)
+    conflicts: [(scenario, function(row) -> number, label), ...] for the second plot
+    labels:    optional new legend labels for some scenarios
+    """
+    data = result["scenarios"]
     clients = sorted(int(c) for c in next(iter(data.values())).keys())
 
     fig, ax = plt.subplots(figsize=(9, 4.8))
     for key, (label, color, marker) in SCENARIOS.items():
         if key in data:
+            label = (labels or {}).get(key, label)
             y = [statistics.median(r["throughput_ops_s"] for r in data[key][str(c)]) for c in clients]
             ax.plot(clients, y, marker=marker, markersize=7, linewidth=2, label=label, color=color)
             ax.annotate(f"{y[-1]:.0f}", (clients[-1], y[-1]), xytext=(6, 0),
@@ -305,25 +313,42 @@ if mysql_conc:
     ax.set_xticks(clients)
     ax.set_xlabel("Concurrent clients")
     ax.legend(frameon=False, fontsize=8)
-    style(ax, "Operations per second (median)", "MySQL concurrency: throughput")
-    save(fig, "7_mysql_concurrency_throughput.png")
+    style(ax, "Operations per second (median)", f"{system} concurrency: throughput")
+    save(fig, file_throughput)
 
     fig, ax = plt.subplots(figsize=(9, 4.6))
-    for key, field, label in [
-        ("contended_lines_first", "deadlocks", "Deadlocks (lines inserted first)"),
-        ("contended_stock_first", "deadlocks", "Deadlocks (stock updated first)"),
-        ("invoice_numbers", "duplicate_keys", "Duplicate keys (invoice MAX + 1)"),
-    ]:
+    for key, value, label in conflicts:
         _, color, marker = SCENARIOS[key]
         if key in data:
-            y = [statistics.median(r[field] for r in data[key][str(c)]) for c in clients]
+            y = [statistics.median(value(r) for r in data[key][str(c)]) for c in clients]
             ax.plot(clients, y, marker=marker, markersize=7, linewidth=2, label=label, color=color)
             ax.annotate(f"{y[-1]:.0f}", (clients[-1], y[-1]), xytext=(6, 0),
                         textcoords="offset points", va="center", fontsize=8, color=TEXT)
     ax.set_xticks(clients)
     ax.set_xlabel("Concurrent clients")
     ax.legend(frameon=False, fontsize=8)
-    style(ax, "Conflicts per run (median)", "MySQL concurrency: deadlocks and duplicate keys")
-    save(fig, "8_mysql_concurrency_conflicts.png")
+    title = "deadlocks and duplicate keys" if system == "MySQL" else "write conflicts and duplicate keys"
+    style(ax, "Conflicts per run (median)", f"{system} concurrency: {title}")
+    save(fig, file_conflicts)
+
+
+if mysql_conc:
+    concurrency_plots(mysql_conc, "MySQL", [
+        ("contended_lines_first", lambda r: r["deadlocks"], "Deadlocks (lines inserted first)"),
+        ("contended_stock_first", lambda r: r["deadlocks"], "Deadlocks (stock updated first)"),
+        ("invoice_numbers", lambda r: r["duplicate_keys"], "Duplicate keys (invoice MAX + 1)"),
+    ], "7_mysql_concurrency_throughput.png", "8_mysql_concurrency_conflicts.png")
+
+if mongo_opt_conc:
+    # MongoDB has no deadlocks: a transaction that writes a document already
+    # written by another one fails at once with a write conflict and is retried
+    concurrency_plots(mongo_opt_conc, "MongoDB (optimized)", [
+        ("contended_lines_first", lambda r: r["write_conflicts"], "Write conflicts (order inserted first)"),
+        ("contended_stock_first", lambda r: r["write_conflicts"], "Write conflicts (stock updated first)"),
+        ("invoice_numbers", lambda r: r["write_conflicts"] + r["duplicate_keys"],
+         "Write conflicts + duplicate keys (order number MAX + 1)"),
+    ], "9_mongodb_optimized_concurrency_throughput.png", "10_mongodb_optimized_concurrency_conflicts.png",
+        labels={"contended_lines_first": "Same product, order inserted first",
+                "invoice_numbers": "Order number = MAX + 1"})
 
 print("\nPlots saved in:", OUT)
