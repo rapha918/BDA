@@ -15,7 +15,7 @@
           "planCacheShapeHash": "CD9FAC22",
           "planCacheKey": "D08DFFE2",
           "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 291,
+          "optimizationTimeMicros": 187,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -44,15 +44,15 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 4757,
-          "executionTimeMillis": 251,
-          "executionTimeMicros": 251990,
+          "executionTimeMillis": 92,
+          "executionTimeMicros": 92031,
           "totalKeysExamined": 0,
           "totalDocsExamined": 5666,
           "executionStages": {
             "isCached": false,
             "stage": "PROJECTION_SIMPLE",
             "nReturned": 4757,
-            "executionTimeMillisEstimate": 1,
+            "executionTimeMillisEstimate": 0,
             "works": 5667,
             "advanced": 4757,
             "needTime": 909,
@@ -72,7 +72,7 @@
                 }
               },
               "nReturned": 4757,
-              "executionTimeMillisEstimate": 1,
+              "executionTimeMillisEstimate": 0,
               "works": 5667,
               "advanced": 4757,
               "needTime": 909,
@@ -89,7 +89,7 @@
         }
       },
       "nReturned": 4757,
-      "executionTimeMillisEstimate": 2
+      "executionTimeMillisEstimate": 0
     },
     {
       "$lookup": {
@@ -102,7 +102,7 @@
         }
       },
       "nReturned": 4757,
-      "executionTimeMillisEstimate": 252,
+      "executionTimeMillisEstimate": 92,
       "totalDocsExamined": 4758,
       "totalKeysExamined": 4758,
       "collectionScans": 0,
@@ -128,11 +128,11 @@
         "$willBeMerged": false
       },
       "nReturned": 30,
-      "executionTimeMillisEstimate": 252,
+      "executionTimeMillisEstimate": 92,
       "maxAccumulatorMemoryUsageBytes": {
-        "invoice_count": 6960,
-        "avg_invoice_value": 6240,
-        "std_dev": 5520
+        "invoice_count": 6240,
+        "avg_invoice_value": 5280,
+        "std_dev": 4560
       },
       "totalOutputDataSizeBytes": 9990,
       "usedDisk": false,
@@ -140,7 +140,7 @@
       "spilledDataStorageSize": 0,
       "spilledBytes": 0,
       "spilledRecords": 0,
-      "peakTrackedMemBytes": 19200
+      "peakTrackedMemBytes": 16560
     },
     {
       "$match": {
@@ -149,7 +149,7 @@
         }
       },
       "nReturned": 6,
-      "executionTimeMillisEstimate": 252,
+      "executionTimeMillisEstimate": 92,
       "expressionEvaluationPeakMemoryBytes": 512
     },
     {
@@ -163,7 +163,7 @@
         }
       },
       "nReturned": 6,
-      "executionTimeMillisEstimate": 252,
+      "executionTimeMillisEstimate": 92,
       "totalDocsExamined": 6,
       "totalKeysExamined": 6,
       "collectionScans": 0,
@@ -208,7 +208,7 @@
         "_id": false
       },
       "nReturned": 6,
-      "executionTimeMillisEstimate": 252,
+      "executionTimeMillisEstimate": 92,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -225,14 +225,14 @@
       "spilledRecords": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 6,
-      "executionTimeMillisEstimate": 252,
+      "executionTimeMillisEstimate": 92,
       "peakTrackedMemBytes": 2746
     }
   ],
   "queryShapeHash": "C5FE411662D9EEFDC789DB050EF3778F7C6DEC61C839A45EE0E419595E74A9C5",
-  "peakTrackedMemBytes": 22458,
+  "peakTrackedMemBytes": 19818,
   "serverInfo": {
-    "host": "LAPTOP-BCMMUCP1",
+    "host": "Davids-Air.home",
     "port": 27017,
     "version": "9.0.2",
     "gitVersion": "c4d309807b94ac30edcca32e35e88a9598eadfc8"
@@ -334,8 +334,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796421404,
-        "i": 8
+        "t": 1796515139,
+        "i": 1
       }
     },
     "signature": {
@@ -350,8 +350,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796421404,
-      "i": 8
+      "t": 1796515139,
+      "i": 1
     }
   }
 }

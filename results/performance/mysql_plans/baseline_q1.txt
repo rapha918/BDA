@@ -1,2 +1,2 @@
--> Aggregate: max(i.total_amount)  (cost=1138 rows=1) (actual time=0.842..0.842 rows=1 loops=1)
-    -> Table scan on i  (cost=571 rows=5666) (actual time=0.0336..0.587 rows=5666 loops=1)
+-> Aggregate: max(i.total_amount)  (cost=1138 rows=1) (actual time=0.902..0.902 rows=1 loops=1)
+    -> Table scan on i  (cost=571 rows=5666) (actual time=0.0347..0.648 rows=5666 loops=1)

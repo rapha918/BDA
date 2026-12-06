@@ -8,7 +8,6 @@ locations,PRIMARY,True,location_id
 locations,idx_locations_coordinates,False,coordinates
 locations,uq_locations_country_city,True,"country_id, city"
 order_lines,PRIMARY,True,line_id
-order_lines,fk_lines_order,False,order_id
 order_lines,fk_lines_product,False,stock_code
 order_lines,idx_lines_order_cover,False,"order_id, stock_code, quantity, unit_price"
 orders,PRIMARY,True,order_id
