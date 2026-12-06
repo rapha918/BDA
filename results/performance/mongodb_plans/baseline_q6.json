@@ -25,8 +25,8 @@
           "queryHash": "0DD5F516",
           "planCacheShapeHash": "0DD5F516",
           "planCacheKey": "9C620987",
-          "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 698,
+          "optimizationTimeMillis": 1,
+          "optimizationTimeMicros": 1091,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -83,8 +83,8 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 1,
-          "executionTimeMillis": 8,
-          "executionTimeMicros": 8570,
+          "executionTimeMillis": 11,
+          "executionTimeMicros": 11903,
           "totalKeysExamined": 0,
           "totalDocsExamined": 5666,
           "executionStages": {
@@ -387,7 +387,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 8,
+      "executionTimeMillisEstimate": 7,
       "totalDocsExamined": 1,
       "totalKeysExamined": 1,
       "collectionScans": 0,
@@ -407,7 +407,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 8,
+      "executionTimeMillisEstimate": 7,
       "totalDocsExamined": 1,
       "totalKeysExamined": 1,
       "collectionScans": 0,
@@ -427,7 +427,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 8,
+      "executionTimeMillisEstimate": 7,
       "totalDocsExamined": 1,
       "totalKeysExamined": 1,
       "collectionScans": 0,
@@ -455,7 +455,7 @@
         "_id": false
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 8,
+      "executionTimeMillisEstimate": 7,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -472,7 +472,7 @@
       "spilledRecords": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 1,
-      "executionTimeMillisEstimate": 8,
+      "executionTimeMillisEstimate": 7,
       "peakTrackedMemBytes": 701
     }
   ],
@@ -651,7 +651,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796575869,
+        "t": 1796589839,
         "i": 1
       }
     },
@@ -667,7 +667,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796575869,
+      "t": 1796589839,
       "i": 1
     }
   }

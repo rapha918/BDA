@@ -14,8 +14,8 @@
           "queryHash": "7CE7742C",
           "planCacheShapeHash": "7CE7742C",
           "planCacheKey": "07D9A8C2",
-          "optimizationTimeMillis": 1,
-          "optimizationTimeMicros": 1129,
+          "optimizationTimeMillis": 0,
+          "optimizationTimeMicros": 766,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -68,8 +68,8 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 1,
-          "executionTimeMillis": 4,
-          "executionTimeMicros": 4419,
+          "executionTimeMillis": 6,
+          "executionTimeMicros": 6615,
           "totalKeysExamined": 0,
           "totalDocsExamined": 314,
           "executionStages": {
@@ -226,7 +226,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 2
+      "executionTimeMillisEstimate": 1
     },
     {
       "$addFields": {
@@ -253,7 +253,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 1,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -261,7 +261,7 @@
         "path": "$uk_locations"
       },
       "nReturned": 10,
-      "executionTimeMillisEstimate": 2
+      "executionTimeMillisEstimate": 1
     },
     {
       "$match": {
@@ -290,7 +290,7 @@
         ]
       },
       "nReturned": 9,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 1,
       "expressionEvaluationPeakMemoryBytes": 512
     },
     {
@@ -327,7 +327,7 @@
         }
       },
       "nReturned": 9,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 1,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -390,7 +390,7 @@
         }
       },
       "nReturned": 9,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 1,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -420,7 +420,7 @@
         }
       },
       "nReturned": 9,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 1,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -430,7 +430,7 @@
         }
       },
       "nReturned": 3,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 1,
       "expressionEvaluationPeakMemoryBytes": 512
     },
     {
@@ -444,7 +444,7 @@
         }
       },
       "nReturned": 217,
-      "executionTimeMillisEstimate": 4,
+      "executionTimeMillisEstimate": 6,
       "totalDocsExamined": 9884,
       "totalKeysExamined": 0,
       "collectionScans": 4,
@@ -463,7 +463,7 @@
         "$willBeMerged": false
       },
       "nReturned": 3,
-      "executionTimeMillisEstimate": 4,
+      "executionTimeMillisEstimate": 6,
       "maxAccumulatorMemoryUsageBytes": {
         "distance_km": 432,
         "customers": 3976
@@ -488,7 +488,7 @@
         "_id": false
       },
       "nReturned": 3,
-      "executionTimeMillisEstimate": 4,
+      "executionTimeMillisEstimate": 6,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -505,7 +505,7 @@
       "spilledRecords": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 3,
-      "executionTimeMillisEstimate": 4,
+      "executionTimeMillisEstimate": 6,
       "peakTrackedMemBytes": 1047
     }
   ],
@@ -721,8 +721,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796575879,
-        "i": 28
+        "t": 1796589620,
+        "i": 9
       }
     },
     "signature": {
@@ -737,8 +737,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796575879,
-      "i": 28
+      "t": 1796589620,
+      "i": 9
     }
   }
 }

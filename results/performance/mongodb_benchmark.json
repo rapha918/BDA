@@ -1,7 +1,7 @@
 {
   "database": "online_retail",
   "mongodb": "9.0.2",
-  "date": "2026-12-06T16:51:20",
+  "date": "2026-12-06T20:44:09",
   "method": "explain(executionStats) + 1 timed run per query and phase",
   "automatic_indexes": {
     "countries": [
@@ -35,7 +35,7 @@
       "keys": [
         [
           "total_amount",
-          -1
+          1
         ]
       ],
       "name": "idx_invoices_total",
@@ -132,13 +132,13 @@
     }
   ],
   "index_storage_kb": {
-    "baseline": 3764.0,
-    "indexed": 4644.0
+    "baseline": 4856.0,
+    "indexed": 5736.0
   },
   "baseline": {
     "Q1": {
       "rows": 1,
-      "ms": 5.73,
+      "ms": 6.63,
       "plan": {
         "scan": "COLLSCAN",
         "indexes_used": [],
@@ -149,7 +149,7 @@
     },
     "Q2": {
       "rows": 170,
-      "ms": 21.55,
+      "ms": 5.67,
       "plan": {
         "scan": "COLLSCAN",
         "indexes_used": [],
@@ -160,7 +160,7 @@
     },
     "Q3": {
       "rows": 519,
-      "ms": 43.14,
+      "ms": 11.64,
       "plan": {
         "scan": "COLLSCAN",
         "indexes_used": [
@@ -173,7 +173,7 @@
     },
     "Q4": {
       "rows": 6,
-      "ms": 82.19,
+      "ms": 71.2,
       "plan": {
         "scan": "COLLSCAN",
         "indexes_used": [
@@ -187,7 +187,7 @@
     },
     "Q5": {
       "rows": 100,
-      "ms": 70675.75,
+      "ms": 72162.01,
       "plan": {
         "scan": "COLLSCAN",
         "indexes_used": [
@@ -200,7 +200,7 @@
     },
     "Q6": {
       "rows": 1,
-      "ms": 5.53,
+      "ms": 5.9,
       "plan": {
         "scan": "COLLSCAN",
         "indexes_used": [
@@ -213,7 +213,7 @@
     },
     "Q7": {
       "rows": 3,
-      "ms": 1.98,
+      "ms": 2.64,
       "plan": {
         "scan": "",
         "indexes_used": [
@@ -229,7 +229,7 @@
   "indexed": {
     "Q1": {
       "rows": 1,
-      "ms": 1.7,
+      "ms": 1.14,
       "plan": {
         "scan": "IXSCAN",
         "indexes_used": [
@@ -242,7 +242,7 @@
     },
     "Q2": {
       "rows": 170,
-      "ms": 2.93,
+      "ms": 3.54,
       "plan": {
         "scan": "IXSCAN",
         "indexes_used": [
@@ -255,7 +255,7 @@
     },
     "Q3": {
       "rows": 519,
-      "ms": 17.59,
+      "ms": 18.03,
       "plan": {
         "scan": "IXSCAN",
         "indexes_used": [
@@ -269,7 +269,7 @@
     },
     "Q4": {
       "rows": 6,
-      "ms": 71.35,
+      "ms": 72.55,
       "plan": {
         "scan": "IXSCAN",
         "indexes_used": [
@@ -284,7 +284,7 @@
     },
     "Q5": {
       "rows": 100,
-      "ms": 271.71,
+      "ms": 275.58,
       "plan": {
         "scan": "IXSCAN",
         "indexes_used": [
@@ -299,7 +299,7 @@
     },
     "Q6": {
       "rows": 1,
-      "ms": 5.88,
+      "ms": 5.87,
       "plan": {
         "scan": "IXSCAN",
         "indexes_used": [
@@ -313,7 +313,7 @@
     },
     "Q7": {
       "rows": 3,
-      "ms": 0.81,
+      "ms": 0.83,
       "plan": {
         "scan": "",
         "indexes_used": [

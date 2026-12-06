@@ -39,8 +39,8 @@
           "queryHash": "0FB0202E",
           "planCacheShapeHash": "0FB0202E",
           "planCacheKey": "B3EA6498",
-          "optimizationTimeMillis": 18,
-          "optimizationTimeMicros": 18540,
+          "optimizationTimeMillis": 16,
+          "optimizationTimeMicros": 16065,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -98,19 +98,19 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 519,
-          "executionTimeMillis": 149,
-          "executionTimeMicros": 149063,
+          "executionTimeMillis": 55,
+          "executionTimeMicros": 55718,
           "totalKeysExamined": 0,
           "totalDocsExamined": 5666,
           "executionStages": {
             "stage": "project",
             "planNodeId": 3,
             "nReturned": 519,
-            "executionTimeMillisEstimate": 6,
+            "executionTimeMillisEstimate": 3,
             "opens": 1,
             "closes": 1,
-            "saveState": 10,
-            "restoreState": 9,
+            "saveState": 9,
+            "restoreState": 8,
             "isEOF": 1,
             "projections": {
               "11": "newObj(\"_id\", s9, \"highest_november_order\", s10) "
@@ -119,11 +119,11 @@
               "stage": "project",
               "planNodeId": 3,
               "nReturned": 519,
-              "executionTimeMillisEstimate": 6,
+              "executionTimeMillisEstimate": 3,
               "opens": 1,
               "closes": 1,
-              "saveState": 10,
-              "restoreState": 9,
+              "saveState": 9,
+              "restoreState": 8,
               "isEOF": 1,
               "projections": {
                 "10": "(s8 ?: null) "
@@ -132,11 +132,11 @@
                 "stage": "group",
                 "planNodeId": 3,
                 "nReturned": 519,
-                "executionTimeMillisEstimate": 6,
+                "executionTimeMillisEstimate": 3,
                 "opens": 1,
                 "closes": 1,
-                "saveState": 10,
-                "restoreState": 9,
+                "saveState": 9,
+                "restoreState": 8,
                 "isEOF": 1,
                 "groupBySlots": [
                   9
@@ -160,11 +160,11 @@
                   "stage": "project",
                   "planNodeId": 3,
                   "nReturned": 601,
-                  "executionTimeMillisEstimate": 6,
+                  "executionTimeMillisEstimate": 3,
                   "opens": 1,
                   "closes": 2,
-                  "saveState": 10,
-                  "restoreState": 9,
+                  "saveState": 9,
+                  "restoreState": 8,
                   "isEOF": 1,
                   "projections": {
                     "9": "(s4 ?: null) "
@@ -173,11 +173,11 @@
                     "stage": "filter",
                     "planNodeId": 1,
                     "nReturned": 601,
-                    "executionTimeMillisEstimate": 6,
+                    "executionTimeMillisEstimate": 3,
                     "opens": 1,
                     "closes": 2,
-                    "saveState": 10,
-                    "restoreState": 9,
+                    "saveState": 9,
+                    "restoreState": 8,
                     "isEOF": 1,
                     "numTested": 5666,
                     "filter": "(traverseF(s5, lambda(l5.0) { ((move(l5.0) == false) ?: false) }, false) && traverseF(s6, lambda(l6.0) { ((move(l6.0) < Date(1322697600000)) ?: false) }, false) && traverseF(s6, lambda(l7.0) { ((move(l7.0) >= Date(1320105600000)) ?: false) }, false) && traverseF(s3, lambda(l8.0) { ((move(l8.0) >= NumberDecimal(100)) ?: false) }, false)) ",
@@ -185,11 +185,11 @@
                       "stage": "scan",
                       "planNodeId": 1,
                       "nReturned": 5666,
-                      "executionTimeMillisEstimate": 6,
+                      "executionTimeMillisEstimate": 0,
                       "opens": 1,
                       "closes": 1,
-                      "saveState": 10,
-                      "restoreState": 9,
+                      "saveState": 9,
+                      "restoreState": 8,
                       "isEOF": 1,
                       "numReads": 5666,
                       "recordSlot": 1,
@@ -215,7 +215,7 @@
         }
       },
       "nReturned": 519,
-      "executionTimeMillisEstimate": 12
+      "executionTimeMillisEstimate": 10
     },
     {
       "$lookup": {
@@ -228,7 +228,7 @@
         }
       },
       "nReturned": 519,
-      "executionTimeMillisEstimate": 98,
+      "executionTimeMillisEstimate": 42,
       "totalDocsExamined": 519,
       "totalKeysExamined": 519,
       "collectionScans": 0,
@@ -252,7 +252,7 @@
         "_id": false
       },
       "nReturned": 519,
-      "executionTimeMillisEstimate": 118,
+      "executionTimeMillisEstimate": 42,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -269,12 +269,12 @@
       "spilledRecords": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 519,
-      "executionTimeMillisEstimate": 118,
+      "executionTimeMillisEstimate": 42,
       "peakTrackedMemBytes": 181206
     }
   ],
   "queryShapeHash": "6DAD3DF800DC6956705967304DF59B3A430A98A86E51E7202EF7D09ED90A04FB",
-  "peakTrackedMemBytes": 197389,
+  "peakTrackedMemBytes": 197427,
   "serverInfo": {
     "host": "Davids-Air.home",
     "port": 27017,
@@ -353,8 +353,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796575719,
-        "i": 1
+        "t": 1796589692,
+        "i": 8
       }
     },
     "signature": {
@@ -369,8 +369,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796575719,
-      "i": 1
+      "t": 1796589692,
+      "i": 8
     }
   }
 }

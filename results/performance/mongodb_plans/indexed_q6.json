@@ -26,7 +26,7 @@
           "planCacheShapeHash": "0DD5F516",
           "planCacheKey": "D5714380",
           "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 365,
+          "optimizationTimeMicros": 376,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -95,14 +95,14 @@
           "executionSuccess": true,
           "nReturned": 1,
           "executionTimeMillis": 5,
-          "executionTimeMicros": 5324,
+          "executionTimeMicros": 5762,
           "totalKeysExamined": 4547,
           "totalDocsExamined": 4547,
           "executionStages": {
             "stage": "project",
             "planNodeId": 6,
             "nReturned": 1,
-            "executionTimeMillisEstimate": 2,
+            "executionTimeMillisEstimate": 0,
             "opens": 1,
             "closes": 1,
             "saveState": 2,
@@ -115,7 +115,7 @@
               "stage": "project",
               "planNodeId": 6,
               "nReturned": 1,
-              "executionTimeMillisEstimate": 2,
+              "executionTimeMillisEstimate": 0,
               "opens": 1,
               "closes": 1,
               "saveState": 2,
@@ -130,7 +130,7 @@
                 "stage": "group",
                 "planNodeId": 6,
                 "nReturned": 1,
-                "executionTimeMillisEstimate": 2,
+                "executionTimeMillisEstimate": 0,
                 "opens": 1,
                 "closes": 1,
                 "saveState": 2,
@@ -162,7 +162,7 @@
                   "stage": "filter",
                   "planNodeId": 5,
                   "nReturned": 445,
-                  "executionTimeMillisEstimate": 2,
+                  "executionTimeMillisEstimate": 0,
                   "opens": 1,
                   "closes": 2,
                   "saveState": 2,
@@ -174,7 +174,7 @@
                     "stage": "project",
                     "planNodeId": 4,
                     "nReturned": 2272,
-                    "executionTimeMillisEstimate": 2,
+                    "executionTimeMillisEstimate": 0,
                     "opens": 1,
                     "closes": 1,
                     "saveState": 2,
@@ -187,7 +187,7 @@
                       "stage": "project",
                       "planNodeId": 4,
                       "nReturned": 2272,
-                      "executionTimeMillisEstimate": 2,
+                      "executionTimeMillisEstimate": 0,
                       "opens": 1,
                       "closes": 1,
                       "saveState": 2,
@@ -201,7 +201,7 @@
                         "stage": "group",
                         "planNodeId": 4,
                         "nReturned": 2272,
-                        "executionTimeMillisEstimate": 2,
+                        "executionTimeMillisEstimate": 0,
                         "opens": 1,
                         "closes": 1,
                         "saveState": 2,
@@ -235,7 +235,7 @@
                           "stage": "project",
                           "planNodeId": 4,
                           "nReturned": 4547,
-                          "executionTimeMillisEstimate": 2,
+                          "executionTimeMillisEstimate": 0,
                           "opens": 1,
                           "closes": 2,
                           "saveState": 2,
@@ -248,7 +248,7 @@
                             "stage": "fetch",
                             "planNodeId": 2,
                             "nReturned": 4547,
-                            "executionTimeMillisEstimate": 2,
+                            "executionTimeMillisEstimate": 0,
                             "opens": 1,
                             "closes": 2,
                             "saveState": 2,
@@ -290,7 +290,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 2
+      "executionTimeMillisEstimate": 0
     },
     {
       "$addFields": {
@@ -323,7 +323,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 0,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -331,7 +331,7 @@
         "path": "$customers"
       },
       "nReturned": 445,
-      "executionTimeMillisEstimate": 2
+      "executionTimeMillisEstimate": 0
     },
     {
       "$match": {
@@ -350,7 +350,7 @@
         }
       },
       "nReturned": 3,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 0,
       "expressionEvaluationPeakMemoryBytes": 512
     },
     {
@@ -370,7 +370,7 @@
         }
       },
       "nReturned": 3,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 0,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -380,7 +380,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 0,
       "expressionEvaluationPeakMemoryBytes": 512
     },
     {
@@ -658,8 +658,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796575879,
-        "i": 28
+        "t": 1796589848,
+        "i": 13
       }
     },
     "signature": {
@@ -674,8 +674,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796575879,
-      "i": 28
+      "t": 1796589848,
+      "i": 13
     }
   }
 }

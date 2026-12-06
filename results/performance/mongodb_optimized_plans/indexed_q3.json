@@ -37,8 +37,8 @@
           "queryHash": "CF08BED7",
           "planCacheShapeHash": "CF08BED7",
           "planCacheKey": "4C01ECF6",
-          "optimizationTimeMillis": 2,
-          "optimizationTimeMicros": 2531,
+          "optimizationTimeMillis": 4,
+          "optimizationTimeMicros": 4368,
           "cursorType": "regular",
           "ceSamplingMetadata": {},
           "maxIndexedOrSolutionsReached": false,
@@ -184,7 +184,7 @@
                   "stage": "IXSCAN",
                   "nss": "online_retail_optimized.orders",
                   "keyPattern": {
-                    "total_amount": -1
+                    "total_amount": 1
                   },
                   "indexName": "idx_orders_total",
                   "isMultiKey": false,
@@ -198,7 +198,7 @@
                   "direction": "forward",
                   "indexBounds": {
                     "total_amount": [
-                      "[inf, 100]"
+                      "[100, inf]"
                     ]
                   }
                 }
@@ -209,8 +209,8 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 519,
-          "executionTimeMillis": 6,
-          "executionTimeMicros": 6712,
+          "executionTimeMillis": 10,
+          "executionTimeMicros": 10437,
           "totalKeysExamined": 680,
           "totalDocsExamined": 680,
           "executionStages": {
@@ -349,7 +349,7 @@
         }
       },
       "nReturned": 519,
-      "executionTimeMillisEstimate": 6
+      "executionTimeMillisEstimate": 9
     },
     {
       "$project": {
@@ -366,7 +366,7 @@
         "_id": false
       },
       "nReturned": 519,
-      "executionTimeMillisEstimate": 6,
+      "executionTimeMillisEstimate": 9,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -383,12 +383,12 @@
       "spilledRecords": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 519,
-      "executionTimeMillisEstimate": 6,
+      "executionTimeMillisEstimate": 9,
       "peakTrackedMemBytes": 181206
     }
   ],
   "queryShapeHash": "D1B638EB06EE05374FA12011E563E37FE5711BCEC17E05AE82BF424DEDA29490",
-  "peakTrackedMemBytes": 201495,
+  "peakTrackedMemBytes": 201458,
   "serverInfo": {
     "host": "Davids-Air.home",
     "port": 27017,
@@ -457,8 +457,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796575889,
-        "i": 13
+        "t": 1796589623,
+        "i": 3
       }
     },
     "signature": {
@@ -473,8 +473,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796575889,
-      "i": 13
+      "t": 1796589623,
+      "i": 3
     }
   }
 }

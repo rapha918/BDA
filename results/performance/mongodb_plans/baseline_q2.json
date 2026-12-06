@@ -14,8 +14,8 @@
           "queryHash": "8B3274AB",
           "planCacheShapeHash": "8B3274AB",
           "planCacheKey": "33BD6F27",
-          "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 848,
+          "optimizationTimeMillis": 1,
+          "optimizationTimeMicros": 1066,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -53,15 +53,15 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 170,
-          "executionTimeMillis": 8,
-          "executionTimeMicros": 8541,
+          "executionTimeMillis": 11,
+          "executionTimeMicros": 11467,
           "totalKeysExamined": 0,
           "totalDocsExamined": 3419,
           "executionStages": {
             "isCached": false,
             "stage": "SORT",
             "nReturned": 170,
-            "executionTimeMillisEstimate": 0,
+            "executionTimeMillisEstimate": 7,
             "works": 3591,
             "advanced": 170,
             "needTime": 3420,
@@ -123,7 +123,7 @@
         }
       },
       "nReturned": 170,
-      "executionTimeMillisEstimate": 8
+      "executionTimeMillisEstimate": 9
     },
     {
       "$project": {
@@ -132,7 +132,7 @@
         "_id": false
       },
       "nReturned": 170,
-      "executionTimeMillisEstimate": 8,
+      "executionTimeMillisEstimate": 9,
       "expressionEvaluationPeakMemoryBytes": 0
     }
   ],
@@ -183,8 +183,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796575719,
-        "i": 1
+        "t": 1796589692,
+        "i": 8
       }
     },
     "signature": {
@@ -199,8 +199,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796575719,
-      "i": 1
+      "t": 1796589692,
+      "i": 8
     }
   }
 }

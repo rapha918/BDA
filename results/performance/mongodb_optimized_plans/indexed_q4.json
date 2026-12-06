@@ -15,7 +15,7 @@
           "planCacheShapeHash": "2AE3E0ED",
           "planCacheKey": "7C34FBCF",
           "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 428,
+          "optimizationTimeMicros": 533,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -80,7 +80,7 @@
           "executionSuccess": true,
           "nReturned": 6,
           "executionTimeMillis": 11,
-          "executionTimeMicros": 11136,
+          "executionTimeMicros": 11079,
           "totalKeysExamined": 4757,
           "totalDocsExamined": 4757,
           "executionStages": {
@@ -353,8 +353,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796575889,
-        "i": 13
+        "t": 1796589623,
+        "i": 3
       }
     },
     "signature": {
@@ -369,8 +369,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796575889,
-      "i": 13
+      "t": 1796589623,
+      "i": 3
     }
   }
 }

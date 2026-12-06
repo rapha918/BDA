@@ -40,7 +40,7 @@
           "planCacheShapeHash": "0FB0202E",
           "planCacheKey": "E2CD5508",
           "optimizationTimeMillis": 2,
-          "optimizationTimeMicros": 2379,
+          "optimizationTimeMicros": 2295,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -103,7 +103,7 @@
           "executionSuccess": true,
           "nReturned": 519,
           "executionTimeMillis": 25,
-          "executionTimeMicros": 25983,
+          "executionTimeMicros": 25325,
           "totalKeysExamined": 680,
           "totalDocsExamined": 680,
           "executionStages": {
@@ -228,7 +228,7 @@
         }
       },
       "nReturned": 519,
-      "executionTimeMillisEstimate": 1
+      "executionTimeMillisEstimate": 3
     },
     {
       "$lookup": {
@@ -241,7 +241,7 @@
         }
       },
       "nReturned": 519,
-      "executionTimeMillisEstimate": 23,
+      "executionTimeMillisEstimate": 24,
       "totalDocsExamined": 519,
       "totalKeysExamined": 519,
       "collectionScans": 0,
@@ -265,7 +265,7 @@
         "_id": false
       },
       "nReturned": 519,
-      "executionTimeMillisEstimate": 23,
+      "executionTimeMillisEstimate": 24,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -282,7 +282,7 @@
       "spilledRecords": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 519,
-      "executionTimeMillisEstimate": 23,
+      "executionTimeMillisEstimate": 24,
       "peakTrackedMemBytes": 181206
     }
   ],
@@ -366,8 +366,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796575879,
-        "i": 28
+        "t": 1796589848,
+        "i": 13
       }
     },
     "signature": {
@@ -382,8 +382,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796575879,
-      "i": 28
+      "t": 1796589848,
+      "i": 13
     }
   }
 }

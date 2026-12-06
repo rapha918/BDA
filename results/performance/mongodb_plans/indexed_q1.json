@@ -11,7 +11,7 @@
           "planCacheShapeHash": "7B55366C",
           "planCacheKey": "D45029AF",
           "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 282,
+          "optimizationTimeMicros": 531,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -31,7 +31,7 @@
                 "stage": "IXSCAN",
                 "nss": "online_retail.invoices",
                 "keyPattern": {
-                  "total_amount": -1
+                  "total_amount": 1
                 },
                 "indexName": "idx_invoices_total",
                 "isMultiKey": false,
@@ -42,7 +42,7 @@
                 "isSparse": false,
                 "isPartial": false,
                 "indexVersion": 2,
-                "direction": "forward",
+                "direction": "backward",
                 "indexBounds": {
                   "total_amount": [
                     "[MaxKey, MinKey]"
@@ -57,7 +57,7 @@
           "executionSuccess": true,
           "nReturned": 1,
           "executionTimeMillis": 1,
-          "executionTimeMicros": 1776,
+          "executionTimeMicros": 1654,
           "totalKeysExamined": 1,
           "totalDocsExamined": 0,
           "executionStages": {
@@ -101,7 +101,7 @@
                 "isEOF": 0,
                 "nss": "online_retail.invoices",
                 "keyPattern": {
-                  "total_amount": -1
+                  "total_amount": 1
                 },
                 "indexName": "idx_invoices_total",
                 "isMultiKey": false,
@@ -112,7 +112,7 @@
                 "isSparse": false,
                 "isPartial": false,
                 "indexVersion": 2,
-                "direction": "forward",
+                "direction": "backward",
                 "indexBounds": {
                   "total_amount": [
                     "[MaxKey, MinKey]"
@@ -190,8 +190,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796575879,
-        "i": 28
+        "t": 1796589848,
+        "i": 13
       }
     },
     "signature": {
@@ -206,8 +206,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796575879,
-      "i": 28
+      "t": 1796589848,
+      "i": 13
     }
   }
 }

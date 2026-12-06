@@ -10,8 +10,8 @@
           "queryHash": "220BFA8E",
           "planCacheShapeHash": "220BFA8E",
           "planCacheKey": "28C68FFD",
-          "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 590,
+          "optimizationTimeMillis": 33,
+          "optimizationTimeMicros": 33759,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -40,19 +40,19 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 1,
-          "executionTimeMillis": 15,
-          "executionTimeMicros": 15728,
+          "executionTimeMillis": 234,
+          "executionTimeMicros": 234156,
           "totalKeysExamined": 0,
           "totalDocsExamined": 5666,
           "executionStages": {
             "stage": "project",
             "planNodeId": 3,
             "nReturned": 1,
-            "executionTimeMillisEstimate": 13,
+            "executionTimeMillisEstimate": 179,
             "opens": 1,
             "closes": 1,
-            "saveState": 3,
-            "restoreState": 2,
+            "saveState": 9,
+            "restoreState": 8,
             "isEOF": 1,
             "projections": {
               "8": "newObj(\"_id\", s6, \"highest_invoice_amount\", s7) "
@@ -61,11 +61,11 @@
               "stage": "project",
               "planNodeId": 3,
               "nReturned": 1,
-              "executionTimeMillisEstimate": 13,
+              "executionTimeMillisEstimate": 179,
               "opens": 1,
               "closes": 1,
-              "saveState": 3,
-              "restoreState": 2,
+              "saveState": 9,
+              "restoreState": 8,
               "isEOF": 1,
               "projections": {
                 "6": "null ",
@@ -75,11 +75,11 @@
                 "stage": "group",
                 "planNodeId": 3,
                 "nReturned": 1,
-                "executionTimeMillisEstimate": 13,
+                "executionTimeMillisEstimate": 179,
                 "opens": 1,
                 "closes": 1,
-                "saveState": 3,
-                "restoreState": 2,
+                "saveState": 9,
+                "restoreState": 8,
                 "isEOF": 1,
                 "groupBySlots": [],
                 "expressions": {
@@ -101,11 +101,11 @@
                   "stage": "scan",
                   "planNodeId": 1,
                   "nReturned": 5666,
-                  "executionTimeMillisEstimate": 13,
+                  "executionTimeMillisEstimate": 179,
                   "opens": 1,
                   "closes": 2,
-                  "saveState": 3,
-                  "restoreState": 2,
+                  "saveState": 9,
+                  "restoreState": 8,
                   "isEOF": 1,
                   "numReads": 5666,
                   "recordSlot": 1,
@@ -123,7 +123,7 @@
         }
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 14
+      "executionTimeMillisEstimate": 182
     },
     {
       "$project": {
@@ -138,7 +138,7 @@
         "_id": false
       },
       "nReturned": 1,
-      "executionTimeMillisEstimate": 14,
+      "executionTimeMillisEstimate": 182,
       "expressionEvaluationPeakMemoryBytes": 0
     }
   ],
@@ -184,8 +184,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796575879,
-        "i": 28
+        "t": 1796589620,
+        "i": 9
       }
     },
     "signature": {
@@ -200,8 +200,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796575879,
-      "i": 28
+      "t": 1796589620,
+      "i": 9
     }
   }
 }

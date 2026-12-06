@@ -14,8 +14,8 @@
           "queryHash": "2AE3E0ED",
           "planCacheShapeHash": "2AE3E0ED",
           "planCacheKey": "607D6765",
-          "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 491,
+          "optimizationTimeMillis": 1,
+          "optimizationTimeMicros": 1155,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -57,8 +57,8 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 6,
-          "executionTimeMillis": 5,
-          "executionTimeMicros": 5051,
+          "executionTimeMillis": 8,
+          "executionTimeMicros": 8942,
           "totalKeysExamined": 0,
           "totalDocsExamined": 5666,
           "executionStages": {
@@ -191,7 +191,7 @@
         }
       },
       "nReturned": 6,
-      "executionTimeMillisEstimate": 1
+      "executionTimeMillisEstimate": 2
     },
     {
       "$project": {
@@ -229,7 +229,7 @@
         "_id": false
       },
       "nReturned": 6,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 2,
       "expressionEvaluationPeakMemoryBytes": 0
     },
     {
@@ -246,7 +246,7 @@
       "spilledRecords": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 6,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 2,
       "peakTrackedMemBytes": 4474
     }
   ],
@@ -333,8 +333,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796575879,
-        "i": 28
+        "t": 1796589620,
+        "i": 9
       }
     },
     "signature": {
@@ -349,8 +349,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796575879,
-      "i": 28
+      "t": 1796589620,
+      "i": 9
     }
   }
 }

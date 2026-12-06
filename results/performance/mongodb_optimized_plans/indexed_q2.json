@@ -14,8 +14,8 @@
           "queryHash": "8B3274AB",
           "planCacheShapeHash": "8B3274AB",
           "planCacheKey": "736CC979",
-          "optimizationTimeMillis": 0,
-          "optimizationTimeMicros": 228,
+          "optimizationTimeMillis": 1,
+          "optimizationTimeMicros": 1290,
           "cursorType": "regular",
           "maxIndexedOrSolutionsReached": false,
           "maxIndexedAndSolutionsReached": false,
@@ -69,8 +69,8 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 170,
-          "executionTimeMillis": 1,
-          "executionTimeMicros": 1353,
+          "executionTimeMillis": 2,
+          "executionTimeMicros": 2706,
           "totalKeysExamined": 170,
           "totalDocsExamined": 170,
           "executionStages": {
@@ -169,7 +169,7 @@
         }
       },
       "nReturned": 170,
-      "executionTimeMillisEstimate": 1
+      "executionTimeMillisEstimate": 3
     },
     {
       "$project": {
@@ -178,7 +178,7 @@
         "_id": false
       },
       "nReturned": 170,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 3,
       "expressionEvaluationPeakMemoryBytes": 0
     }
   ],
@@ -229,8 +229,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1796575889,
-        "i": 13
+        "t": 1796589623,
+        "i": 3
       }
     },
     "signature": {
@@ -245,8 +245,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1796575889,
-      "i": 13
+      "t": 1796589623,
+      "i": 3
     }
   }
 }
